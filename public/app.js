@@ -19,6 +19,7 @@ const root = document.getElementById("app");
 export const ctx = {
   recipes: new Map(), // videoId → { video, recipe, extraction }
   job: null, // the recipe being made right now (see screens/making.js)
+  cleanup: null, // set by a screen that needs to tidy up when you leave it; gets the next hash
   go(hash) {
     if (location.hash === hash) route();
     else location.hash = hash;
@@ -40,6 +41,9 @@ const routes = [
 
 function route() {
   const hash = location.hash || "#/";
+  const leaving = ctx.cleanup;
+  ctx.cleanup = null;
+  leaving?.(hash);
   for (const [pattern, show] of routes) {
     const match = pattern.exec(hash);
     if (match) {

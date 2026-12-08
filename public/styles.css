@@ -455,3 +455,118 @@ textarea { resize: vertical; margin-top: 0.75rem; font-size: var(--step--1); min
   background: linear-gradient(to top, var(--steel) 75%, transparent);
 }
 .start-bar .primary { max-width: 32rem; margin: 0 auto; }
+
+/* ---------- Cook mode ---------- */
+
+.cook { padding-bottom: 9rem; } /* room for the step buttons */
+
+.cook-top { display: flex; align-items: baseline; justify-content: space-between; }
+.cook-top .back { margin-bottom: 0.5rem; }
+.step-count { font-weight: 600; color: var(--muted); }
+
+.progress { height: 6px; border-radius: 3px; background: var(--steel-deep); overflow: hidden; margin-bottom: calc(var(--gap) * 1.5); }
+.progress span { display: block; height: 100%; background: var(--ink); }
+
+.instruction {
+  font-size: var(--step-3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 calc(var(--gap) * 1.25);
+}
+.instruction.is-long { font-size: var(--step-2); line-height: 1.2; }
+.step > .badge { margin: 0 0 0.6rem; }
+
+.uses { padding: 0.85rem var(--gap); background: var(--plate); border-radius: var(--radius); }
+.uses-label { margin: 0 0 0.35rem; font-weight: 600; color: var(--muted); font-size: var(--step--1); }
+.uses ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.uses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+.use-amount { font-family: var(--display); font-weight: 700; font-size: var(--step-1); }
+.use-amount.is-missing { font-family: var(--body); font-size: var(--step--1); color: var(--muted); }
+.use-name { font-weight: 600; }
+
+.numbers-note { margin: 0.6rem 0 0; font-size: var(--step--1); color: var(--muted); }
+
+.cue { margin: var(--gap) 0 0; font-size: var(--step-1); line-height: 1.35; }
+.cue-label { font-weight: 700; }
+
+#timer-slot:not(:empty) { margin-top: var(--gap); }
+.timer-button {
+  width: 100%;
+  min-height: var(--tap);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--plate);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--step-1);
+}
+.timer { display: flex; align-items: center; gap: var(--gap); padding: 0.6rem var(--gap); background: var(--plate); border-radius: var(--radius); }
+.timer .secondary { width: auto; font-size: var(--step-0); min-height: 2.75rem; padding: 0.3rem 1rem; }
+.timer .text-button { margin: 0; }
+.timer-time { font-family: var(--display); font-weight: 700; font-size: var(--step-4); line-height: 1; font-variant-numeric: tabular-nums; margin-right: auto; }
+.timer.is-paused .timer-time { color: var(--muted); }
+.timer.is-done .timer-time { color: var(--patta); font-size: var(--step-3); }
+
+.meanwhile { margin-top: var(--gap); padding: 0.75rem var(--gap); border-left: 6px solid var(--steel-deep); }
+.meanwhile-label { margin: 0 0 0.25rem; font-weight: 600; font-size: var(--step--1); color: var(--muted); }
+.meanwhile a { display: block; padding: 0.2rem 0; }
+
+.clip { margin-top: calc(var(--gap) * 1.5); display: grid; gap: 0.6rem; }
+.clip-frame:not(:empty) { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--ink); }
+.clip-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.clip .secondary { font-size: var(--step-0); }
+.clip-link { font-size: var(--step--1); color: var(--muted); justify-self: start; padding: 0.3rem 0; }
+
+.timer-tray { position: fixed; left: 0; right: 0; bottom: calc(5.25rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 0 var(--gap); pointer-events: none; }
+.tray-item { pointer-events: auto; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--ink); color: var(--plate); font-weight: 600; font-size: var(--step--1); text-decoration: none; font-variant-numeric: tabular-nums; }
+
+.cook-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.75rem;
+  padding: 0.75rem var(--gap) calc(0.75rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--steel) 80%, transparent);
+}
+@media (min-width: 36rem) { .cook-nav { padding-left: calc(50% - 16rem); padding-right: calc(50% - 16rem); } }
+
+.cook-done h1 { font-size: var(--step-3); margin: calc(var(--gap) * 2) 0 0.5rem; }
+.cook-done .actions { margin-top: calc(var(--gap) * 1.5); }
+
+/* ---------- Timer alarm (above every screen) ---------- */
+
+.alarm {
+  position: fixed;
+  left: var(--gap);
+  right: var(--gap);
+  top: calc(var(--gap) + env(safe-area-inset-top));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--gap);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--plate);
+  box-shadow: 0 0 0 4px var(--haldi);
+}
+.alarm p { margin: 0; }
+.alarm-title { font-family: var(--display); font-weight: 700; font-size: var(--step-1); }
+.alarm-detail { font-size: var(--step--1); opacity: 0.85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.alarm-stop {
+  flex: none;
+  min-width: 5.5rem;
+  min-height: var(--tap);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--haldi);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--step-1);
+}
