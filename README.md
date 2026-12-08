@@ -79,6 +79,15 @@ Errors always look like `{"ok": false, "error": {"code", "message", "action", "d
 npm test    # unit tests with a fake network: no real API calls, no keys needed
 ```
 
+## How servings scaling works
+
+Scaling runs in the browser (`public/lib/scale.js`): it's arithmetic, so it's instant and free, and the prep screen updates as you tap.
+
+- Amounts are rounded to what you can measure: spoons to ¼, cups and katoris to ⅓ or ¼, grams to 5 or 10, pieces to ½.
+- Salt, chilli, hing and garam masala, oil and ghee, and raising agents get a scaling tip, labelled as a tip rather than as coming from the video.
+- Whole spices (bay leaf, cloves, cardamom, cinnamon) stay at the video's amount.
+- If the video doesn't say how many it serves, amounts stay exactly as in the video.
+
 ## Known limits (POC)
 
 - **Closing the tab during extraction may still cost money.** Extraction takes about 40–70 seconds. If the page is closed mid-way, the server may stop the work, but the AI call may already be paid for and the result isn't saved. Reopening the link starts over.
@@ -104,7 +113,7 @@ src/prompts/        prompts as JS modules
 test/               unit tests (node --test)
 public/app.js       hash router: #/ home, #/making progress, #/r/<videoId> recipe
 public/screens/     one module per screen
-public/lib/         API client (reads the NDJSON stream), safe storage, wake lock, HTML escaping
+public/lib/         API client (reads the NDJSON stream), servings scaling, safe storage, wake lock, HTML escaping
 public/fixtures/    saved recipes for working on the UI offline
 spike/              throwaway feasibility tests (spike 1: YouTube → Gemini)
 wrangler.jsonc      Worker config (no secrets)
