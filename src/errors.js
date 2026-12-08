@@ -61,4 +61,20 @@ export const errors = {
     new AppError("upstream_error", `We couldn't ${what} right now. Please try again in a minute.`, { status: 502 }),
 
   badRequest: (message) => new AppError("bad_request", message, { status: 400 }),
+
+  budgetExhausted: () =>
+    new AppError(
+      "budget_exhausted",
+      "CookPal has reached today's limit for new videos. Recipes others have already opened still work; please try a new video tomorrow.",
+      { status: 503 },
+    ),
+
+  visitorLimit: (limit) =>
+    new AppError("visitor_limit", `You've opened ${limit} new videos today, which is the daily limit for this preview. Recipes you've already opened still work.`, {
+      status: 429,
+      details: { limit },
+    }),
+
+  notCached: () =>
+    new AppError("not_cached", "We don't have this recipe yet. Paste the video link to create it.", { status: 404 }),
 };

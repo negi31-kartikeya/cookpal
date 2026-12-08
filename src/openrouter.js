@@ -1,11 +1,15 @@
 // The only place the app talks to OpenRouter. Returns the parsed JSON answer
-// plus usage and cost, so every caller can log what it spent.
+// plus usage and cost, so every caller can log what it spent. Failed calls can
+// cost money too, so errors carry `costUsd` when it is known.
 
 import { errors } from "./errors.js";
 
 const OPENROUTER_API = "https://openrouter.ai/api/v1";
 
-export async function chatJson(env, { model, messages, timeoutMs = 30_000, provider = null, label = "request" }) {
+export async function chatJson(
+  env,
+  { model, messages, timeoutMs = 30_000, provider = null, label = "request", lookupMissingCost = false },
+) {
   if (!env.OPENROUTER_API_KEY) throw errors.upstream("reach the AI service (not configured)");
 
   const body = { model, messages, response_format: { type: "json_object" } };
@@ -26,7 +30,7 @@ export async function chatJson(env, { model, messages, timeoutMs = 30_000, provi
     });
   } catch (err) {
     logFailure(label, model, err.name === "TimeoutError" ? "timeout" : err.message);
-    throw errors.upstream("reach the AI service");
+    throw errors.upstream(label === "extract" ? "read this video" : "reach the AI service");
   }
 
   const payload = await res.json().catch(() => null);
@@ -40,18 +44,21 @@ export async function chatJson(env, { model, messages, timeoutMs = 30_000, provi
     costUsd: payload?.usage?.cost ?? null,
     finishReason: payload?.choices?.[0]?.finish_reason ?? null,
   };
+  if (result.costUsd == null && result.id && lookupMissingCost) {
+    result.costUsd = await lookupCost(env, result.id);
+  }
 
   const apiError = payload?.error ?? payload?.choices?.[0]?.error;
   if (!res.ok || !payload || apiError) {
     logFailure(label, model, `HTTP ${res.status}: ${apiError?.message ?? "no JSON body"}`);
-    throw errors.upstream("reach the AI service");
+    throw withCost(errors.upstream(label === "extract" ? "read this video" : "reach the AI service"), result.costUsd);
   }
 
   try {
     result.data = parseModelJson(payload.choices?.[0]?.message?.content);
   } catch (err) {
-    logFailure(label, model, err.message);
-    throw errors.upstream("read the AI's answer");
+    logFailure(label, model, `${err.message} (finish_reason: ${result.finishReason})`);
+    throw withCost(errors.upstream("read the AI's answer"), result.costUsd);
   }
   return result;
 }
@@ -65,6 +72,28 @@ export function parseModelJson(content) {
   } catch (err) {
     throw new Error(`Model output is not valid JSON: ${err.message}`);
   }
+}
+
+// Usage is sometimes missing from a response; OpenRouter's generation endpoint has the
+// cost, but it can take a moment to appear.
+async function lookupCost(env, id) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+    try {
+      const res = await fetch(`${OPENROUTER_API}/generation?id=${encodeURIComponent(id)}`, {
+        headers: { Authorization: `Bearer ${env.OPENROUTER_API_KEY}` },
+      });
+      if (res.ok) return (await res.json()).data?.total_cost ?? null;
+    } catch {
+      // retry
+    }
+  }
+  return null;
+}
+
+function withCost(err, costUsd) {
+  err.costUsd = costUsd;
+  return err;
 }
 
 function logFailure(label, model, reason) {
