@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Cloudflare local secrets
+.dev.vars
+
+# Assignment brief (contains the API key)
+Circle_Health*
