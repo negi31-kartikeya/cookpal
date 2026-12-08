@@ -4,38 +4,60 @@
 import { json, errorResponse, readJsonBody } from "./http.js";
 import { errors } from "./errors.js";
 import { precheck, publicPrecheck } from "./precheck.js";
+import { handleRecipeRequest, getCachedRecipe } from "./recipeStream.js";
+import { checkBudget, recordSpend } from "./guard.js";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const { pathname } = url;
+    const method = request.method;
 
     try {
-      if (url.pathname === "/api/health" && request.method === "GET") {
+      if (pathname === "/api/health" && method === "GET") {
         return json({
           ok: true,
           service: "cookpal",
-          // Only whether each secret is set, never its value.
-          secrets: {
-            openrouter: Boolean(env.OPENROUTER_API_KEY),
-            youtube: Boolean(env.YOUTUBE_API_KEY),
-          },
+          // Only whether each secret/binding is set, never a value.
+          secrets: { openrouter: Boolean(env.OPENROUTER_API_KEY), youtube: Boolean(env.YOUTUBE_API_KEY) },
+          kv: Boolean(env.KV),
         });
       }
 
-      if (url.pathname === "/api/precheck" && request.method === "POST") {
-        const body = await readJsonBody(request);
-        if (typeof body?.url !== "string") throw errors.badRequest('Send {"url": "<video link>"}.');
-        return json(publicPrecheck(await precheck(env, body.url)));
+      // Main flow: streams progress, then the recipe (cached or freshly extracted).
+      if (pathname === "/api/recipe" && method === "POST") {
+        return handleRecipeRequest(request, env, ctx);
       }
 
-      if (url.pathname.startsWith("/api/")) {
+      // Cached recipe only, for page reloads. Never spends money.
+      const cachedMatch = pathname.match(/^\/api\/recipe\/([^/]+)$/);
+      if (cachedMatch && method === "GET") {
+        return json(await getCachedRecipe(env, cachedMatch[1]));
+      }
+
+      // Pre-check on its own (debugging / manual checks).
+      if (pathname === "/api/precheck" && method === "POST") {
+        const body = await readJsonBody(request);
+        if (typeof body?.url !== "string") throw errors.badRequest('Send {"url": "<video link>"}.');
+        await checkBudget(env);
+        try {
+          const result = await precheck(env, body.url);
+          await recordSpend(env, result.classification.costUsd);
+          return json(publicPrecheck(result));
+        } catch (err) {
+          await recordSpend(env, err.costUsd);
+          throw err;
+        }
+      }
+
+      if (pathname.startsWith("/api/")) {
         return json({ ok: false, error: { code: "not_found", message: "Unknown API route." } }, 404);
       }
 
       return env.ASSETS.fetch(request);
     } catch (err) {
       if (!err.code) {
-        console.error(JSON.stringify({ event: "unhandled_error", path: url.pathname, message: err.message }));
+        console.error(JSON.stringify({ event: "unhandled_error", path: pathname, message: err.message }));
       }
       return errorResponse(err);
     }

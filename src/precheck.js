@@ -27,7 +27,11 @@ export async function precheck(env, link) {
   if (!meta.embeddable) warnings.push("not_embeddable");
 
   const classification = await classify(env, meta);
-  if (classification.verdict === "not_recipe") throw errors.notARecipe(classification.reason);
+  if (classification.verdict === "not_recipe") {
+    const err = errors.notARecipe(classification.reason);
+    err.costUsd = classification.costUsd; // still counts toward today's spend
+    throw err;
+  }
   if (classification.failed) warnings.push("classifier_unavailable");
 
   console.log(
@@ -72,18 +76,22 @@ async function classify(env, meta) {
 
 // What the browser gets back: enough to show "Found: <title>" before extraction.
 // The description stays on the server.
+export function publicVideo(meta) {
+  return {
+    id: meta.videoId,
+    title: meta.title,
+    channel: meta.channel,
+    thumbnail: meta.thumbnail,
+    duration_seconds: meta.durationSeconds,
+    embeddable: meta.embeddable,
+  };
+}
+
 export function publicPrecheck({ meta, classification, warnings }) {
   return {
     ok: true,
     platform: "youtube",
-    video: {
-      id: meta.videoId,
-      title: meta.title,
-      channel: meta.channel,
-      thumbnail: meta.thumbnail,
-      duration_seconds: meta.durationSeconds,
-      embeddable: meta.embeddable,
-    },
+    video: publicVideo(meta),
     likely_dish: classification.dish,
     verdict: classification.verdict,
     warnings,

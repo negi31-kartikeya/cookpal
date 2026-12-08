@@ -15,9 +15,21 @@
   // Workers Logs: lets us read the cost-per-recipe log lines in the dashboard.
   "observability": { "enabled": true },
 
+  // Recipe cache, daily spend, visitor counters and live settings.
+  // Create once with: npx wrangler kv namespace create cookpal-kv
+  // and paste the printed id below.
+  "kv_namespaces": [
+    { "binding": "KV", "id": "c114e71f94114f778d1c43dfef684993" }
+  ],
+
   // Plain settings (not secrets). Change here and redeploy.
+  // The two limits can also be changed live, without a deploy, via KV (see src/guard.js).
   "vars": {
     "MAX_VIDEO_MINUTES": "30",
+    "DAILY_SPEND_CAP_USD": "2",
+    "VISITOR_DAILY_LIMIT": "10",
+    // Optional Gemini video processing mode: "static", "agentic", or "" for Gemini's default.
+    "EXTRACT_PROCESSING": "",
     // Pre-check, personalisation and chat: cheap text-only model.
     "CHEAP_MODEL": "google/gemini-3.1-flash-lite",
     // Video extraction: reads the YouTube link directly (Google AI Studio only).
