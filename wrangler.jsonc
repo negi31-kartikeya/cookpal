@@ -13,7 +13,16 @@
   },
 
   // Workers Logs: lets us read the cost-per-recipe log lines in the dashboard.
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+
+  // Plain settings (not secrets). Change here and redeploy.
+  "vars": {
+    "MAX_VIDEO_MINUTES": "30",
+    // Pre-check, personalisation and chat: cheap text-only model.
+    "CHEAP_MODEL": "google/gemini-3.1-flash-lite",
+    // Video extraction: reads the YouTube link directly (Google AI Studio only).
+    "EXTRACT_MODEL": "google/gemini-3.8-flash"
+  }
 
   // Secrets (never in this file): OPENROUTER_API_KEY, YOUTUBE_API_KEY
   //   production: npx wrangler secret put <NAME>
