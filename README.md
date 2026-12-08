@@ -4,7 +4,7 @@ Paste a YouTube or Instagram recipe video link and get a recipe you can cook fro
 
 **Early preview (POC), built for Indian home cooks.**
 
-Live: _add the workers.dev link after the first deploy_
+Live: https://cookpal.negi31-kartikeya.workers.dev
 
 ## How it works
 
