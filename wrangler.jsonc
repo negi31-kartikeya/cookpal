@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cookpal",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Frontend: plain files from public/. Requests to /api/* go to the Worker first;
+  // everything else is served as a static file.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Workers Logs: lets us read the cost-per-recipe log lines in the dashboard.
+  "observability": { "enabled": true }
+
+  // Secrets (never in this file): OPENROUTER_API_KEY, YOUTUBE_API_KEY
+  //   production: npx wrangler secret put <NAME>
+  //   local dev:  .dev.vars (git-ignored), see .dev.vars.example
+}

@@ -164,3 +164,6 @@ Circle_Health*
 
 # macOS Finder files
 .DS_Store
+
+# Wrangler local state
+.wrangler/

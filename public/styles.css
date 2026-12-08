@@ -1,0 +1,59 @@
+/* CookPal: mobile-first. Large text and big tap targets, because the phone
+   sits on a kitchen counter and hands are often messy. */
+
+:root {
+  --bg: #fffaf3;
+  --surface: #ffffff;
+  --text: #1f1a14;
+  --muted: #6b6257;
+  --accent: #b45309;       /* turmeric */
+  --accent-soft: #fdf0dc;
+  --ok: #15803d;
+  --warn: #b45309;
+  --error: #b91c1c;
+  --radius: 14px;
+  --space: 16px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+.screen {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 1.5) var(--space) calc(var(--space) * 3);
+}
+
+.brand h1 {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.tagline { margin: 0 0 8px; }
+
+.poc-note {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status { color: var(--muted); font-size: 0.9rem; }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--error); }
