@@ -161,3 +161,6 @@ vite.config.ts.timestamp-*
 
 # Assignment brief (contains the API key)
 Circle_Health*
+
+# macOS Finder files
+.DS_Store
