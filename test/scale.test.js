@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { scaleQuantity, scalingTip, factorFor, roundForUnit, formatNumber, formatAmount } from "../public/lib/scale.js";
+import { servingsFactor, scaleQuantity, scalingTip, factorFor, roundForUnit, formatNumber, formatAmount } from "../public/lib/scale.js";
 
 test("scales numbers and ranges; leaves free text alone", () => {
   assert.equal(scaleQuantity(0.5, 2), 1);
@@ -56,4 +56,20 @@ test("whole spices keep the video's amount; everything else scales", () => {
   assert.equal(factorFor("bay leaves tej patta", 0.8), 1);
   assert.equal(factorFor("salt", 0.8), 0.8);
   assert.equal(factorFor("toor dal", 2), 2);
+});
+
+test("servings factor: scales only when the video says how many it serves", () => {
+  assert.deepEqual(servingsFactor({ servings: { value: 5 } }, { servings: 4 }), { base: 5, target: 4, factor: 0.8 });
+  assert.deepEqual(servingsFactor({ servings: { value: 5 } }, null), { base: 5, target: 5, factor: 1 });
+  assert.deepEqual(servingsFactor({ servings: { value: null } }, { servings: 4 }), { base: null, target: null, factor: 1 });
+});
+
+test("units are pluralised where English needs it", () => {
+  assert.equal(formatAmount(2, "cup"), "2 cups");
+  assert.equal(formatAmount(1.75, "cup"), "1¾ cups");
+  assert.equal(formatAmount(1, "cup"), "1 cup");
+  assert.equal(formatAmount(0.5, "cup"), "½ cup");
+  assert.equal(formatAmount("1-2", "inch"), "1–2 inches");
+  assert.equal(formatAmount(2, "tsp"), "2 tsp");
+  assert.equal(formatAmount(3, "katori"), "3 katoris");
 });

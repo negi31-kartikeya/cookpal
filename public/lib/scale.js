@@ -3,6 +3,14 @@
 
 // ---------- Scaling ----------
 
+// What the video makes, what you're cooking for, and the factor between them.
+// If the video doesn't say how many it serves, nothing is scaled.
+export function servingsFactor(recipe, prefs) {
+  const base = recipe?.servings?.value ?? null;
+  const target = base ? prefs?.servings ?? base : null;
+  return { base, target, factor: base && target ? target / base : 1 };
+}
+
 // Scales a quantity (number or "2-3" range) by `factor`. Returns the same type.
 export function scaleQuantity(quantity, factor) {
   if (quantity == null || factor === 1) return quantity;
@@ -111,6 +119,19 @@ export function formatAmount(quantity, unit, { round = false } = {}) {
   else if (typeof quantity === "number") amount = show(quantity);
   else amount = String(quantity).replace(/\s*-\s*/, "–");
 
-  const unitText = !u || COUNT_UNITS.test(u) ? "" : ` ${u}`;
+  const unitText = !u || COUNT_UNITS.test(u) ? "" : ` ${pluralUnit(u, largest(quantity))}`;
   return amount + unitText;
+}
+
+// "2 cup" → "2 cups"; tsp, tbsp, g and ml stay as they are.
+const PLURALS = { cup: "cups", katori: "katoris", glass: "glasses", inch: "inches", bowl: "bowls", handful: "handfuls" };
+function pluralUnit(unit, amount) {
+  return amount > 1 && PLURALS[unit.toLowerCase()] ? PLURALS[unit.toLowerCase()] : unit;
+}
+
+function largest(quantity) {
+  if (Array.isArray(quantity)) return quantity[1];
+  if (typeof quantity === "number") return quantity;
+  const numbers = String(quantity).match(/\d+(\.\d+)?/g);
+  return numbers ? Math.max(...numbers.map(Number)) : 0;
 }

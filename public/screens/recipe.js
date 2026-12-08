@@ -7,7 +7,7 @@
 import { html, mount, $, $$, formatClock } from "../lib/dom.js";
 import { getRecipe } from "../lib/api.js";
 import { session } from "../lib/store.js";
-import { scaleQuantity, scalingTip, factorFor, formatAmount } from "../lib/scale.js";
+import { servingsFactor, scaleQuantity, scalingTip, factorFor, formatAmount } from "../lib/scale.js";
 
 const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 20;
@@ -26,8 +26,8 @@ export async function render(root, ctx, videoId) {
   const { recipe, video } = entry;
 
   const prefs = ctx.prefsFor(videoId) ?? {};
-  const base = recipe.servings?.value ?? null;
-  let target = base ? prefs.servings ?? base : null;
+  let { base, target } = servingsFactor(recipe, prefs);
+  const lastStep = session.get(`step:${videoId}`); // where cook mode was left, if anywhere
   const checked = new Set(session.get(`checked:${videoId}`, []));
   const groups = groupByFirstUse(recipe);
 
@@ -85,7 +85,9 @@ export async function render(root, ctx, videoId) {
         ${notesSection(recipe, video)}
 
         <div class="start-bar">
-          <a class="primary button" href="#/r/${video.id}/cook/1">Start cooking</a>
+          ${lastStep > 1 && lastStep <= recipe.steps.length
+            ? html`<a class="primary button" href="#/r/${video.id}/cook/${lastStep}">Continue cooking at step ${lastStep}</a>`
+            : html`<a class="primary button" href="#/r/${video.id}/cook/1">Start cooking</a>`}
         </div>
       </main>
     `,
@@ -138,7 +140,7 @@ export async function render(root, ctx, videoId) {
 
 // ---------- Loading ----------
 
-async function loadEntry(root, ctx, videoId) {
+export async function loadEntry(root, ctx, videoId) {
   const known = ctx.recipes.get(videoId);
   if (known) return known;
   mount(root, html`<main class="screen"><p class="muted">Loading recipe…</p></main>`);
