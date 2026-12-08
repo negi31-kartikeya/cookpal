@@ -1,13 +1,15 @@
 // CookPal frontend: a tiny hash router and shared state.
 //   #/            home: paste a link, servings, changes
 //   #/making      progress while the recipe is made (or an error)
-//   #/r/<videoId> the recipe (prep screen; cook mode arrives in a later step)
+//   #/r/<videoId>          prep: ingredients, servings, checklist
+//   #/r/<videoId>/cook/<n> cook mode, step n
 //
 // Dev: /?fixture=dal-tadka opens a saved recipe without spending anything.
 
 import * as home from "./screens/home.js";
 import * as making from "./screens/making.js";
 import * as recipe from "./screens/recipe.js";
+import * as cook from "./screens/cook.js";
 import { getFixture } from "./lib/api.js";
 import { session } from "./lib/store.js";
 
@@ -33,6 +35,7 @@ const routes = [
   [/^#?\/?$/, () => home.render(root, ctx)],
   [/^#\/making$/, () => making.render(root, ctx)],
   [/^#\/r\/([A-Za-z0-9_-]{11})$/, (m) => recipe.render(root, ctx, m[1])],
+  [/^#\/r\/([A-Za-z0-9_-]{11})\/cook\/(\d+)$/, (m) => cook.render(root, ctx, m[1], Number(m[2]))],
 ];
 
 function route() {
@@ -54,7 +57,8 @@ async function start() {
     try {
       const entry = await getFixture(fixture);
       ctx.recipes.set(entry.video.id, entry);
-      history.replaceState(null, "", `/#/r/${entry.video.id}`);
+      // Keep ?fixture= in the URL so a reload loads the fixture again.
+      if (!location.hash.startsWith(`#/r/${entry.video.id}`)) history.replaceState(null, "", `/?fixture=${fixture}#/r/${entry.video.id}`);
     } catch (err) {
       console.warn(err.message);
     }
