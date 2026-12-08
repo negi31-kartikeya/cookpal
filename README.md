@@ -23,6 +23,8 @@ cp .dev.vars.example .dev.vars   # uncomment the lines and fill in real keys (gi
 npm run dev                      # http://localhost:8787
 ```
 
+To work on the screens without spending anything, open http://localhost:8787/?fixture=dal-tadka. It loads a saved recipe from `public/fixtures/`.
+
 ## Deploy
 
 ```sh
@@ -100,7 +102,10 @@ src/openrouter.js   the only code that calls OpenRouter; returns cost per call
 src/errors.js       user-facing error codes and messages
 src/prompts/        prompts as JS modules
 test/               unit tests (node --test)
-public/             frontend (index.html, styles.css, app.js)
+public/app.js       hash router: #/ home, #/making progress, #/r/<videoId> recipe
+public/screens/     one module per screen
+public/lib/         API client (reads the NDJSON stream), safe storage, wake lock, HTML escaping
+public/fixtures/    saved recipes for working on the UI offline
 spike/              throwaway feasibility tests (spike 1: YouTube → Gemini)
 wrangler.jsonc      Worker config (no secrets)
 ```
