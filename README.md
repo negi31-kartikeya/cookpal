@@ -88,11 +88,20 @@ Scaling runs in the browser (`public/lib/scale.js`): it's arithmetic, so it's in
 - Whole spices (bay leaf, cloves, cardamom, cinnamon) stay at the video's amount.
 - If the video doesn't say how many it serves, amounts stay exactly as in the video.
 
+## Cook mode
+
+- One step per screen: the instruction, what goes in (scaled), "Done when", and a timer if the video gives a duration. Arrow keys work on a laptop.
+- Timers keep running when you move to other steps; running ones show above the step buttons. When one finishes it beeps, vibrates and shows a notice on any screen, and **Stop** takes you back to that step. Timers are computed from end times, so a throttled background tab doesn't make them drift.
+- Each step's clip loads only when you tap **Watch this step** (saves data) and starts 2 s early because timestamps are approximate. If the owner blocks embedding, or a step has no timestamp, there's an "Open in YouTube at mm:ss" link instead (that link is always shown).
+- The screen stays on in cook mode and while a recipe is being made.
+- If the recipe is scaled and the instruction itself mentions an amount ("2.5 cups of water"), a note says to use the scaled list instead.
+
 ## Known limits (POC)
 
 - **Closing the tab during extraction may still cost money.** Extraction takes about 40–70 seconds. If the page is closed mid-way, the server may stop the work, but the AI call may already be paid for and the result isn't saved. Reopening the link starts over.
 - Instagram links are not fetched yet: you paste the reel's caption instead.
 - The spend cap and visitor limit are approximate: KV is eventually consistent, so two requests at the same moment can both pass. Days are UTC (they reset at 5:30 am IST).
+- Timer sound needs a tap first (browser rule; starting a timer counts). On iPhone the silent switch can mute it; the vibration (Android) and on-screen notice still work. If the phone locks or the tab is in the background, the alarm sounds when you come back to the page.
 - If two people submit the same new video at the same moment, both extractions run and are paid for; the second result overwrites the first in the cache.
 - The model's output is checked in code where possible (see `src/recipe.js`): an ingredient said to come from the video without a timestamp is shown as an estimate, duplicates are merged, and non-food items move to equipment. Each correction is listed under "uncertain".
 - Output can vary slightly between runs of the same video. The first result is cached, so a given link gives a stable recipe.
