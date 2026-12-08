@@ -1,0 +1,21 @@
+# Spike 1 test links: one YouTube URL per line.
+# Lines starting with # are ignored. Anything after the URL on the same line
+# (e.g. "  # note") is ignored too, so you can annotate each link.
+# Non-YouTube links are skipped with a message.
+
+# 1. Normal recipe, 5-10 min, with narration
+# https://www.youtube.com/watch?v=Mtrg3To4VCg   # dal tadka, hindi
+
+# 2. YouTube Short (/shorts/ URLs are fine)
+# https://www.youtube.com/shorts/qZqI4LlGh0U   # dal tadka, narration
+
+# 3. Long Hinglish video (15+ min)
+# https://www.youtube.com/watch?v=eKVFofyojmQ   # veg biryani
+
+# 4. Non-recipe video (should be rejected)
+# https://www.youtube.com/watch?v=lOIiZD4iuto  # Google Antigravity video
+
+# Optional hard cases
+# - music-only recipe with on-screen text
+# - one video with several dishes
+# - recipe only in the description, little said or shown
