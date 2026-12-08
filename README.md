@@ -19,7 +19,7 @@ Needs Node 20+.
 
 ```sh
 npm install
-cp .dev.vars.example .dev.vars   # then put real keys in .dev.vars (git-ignored)
+cp .dev.vars.example .dev.vars   # uncomment the lines and fill in real keys (git-ignored)
 npm run dev                      # http://localhost:8787
 ```
 
@@ -27,6 +27,7 @@ npm run dev                      # http://localhost:8787
 
 ```sh
 npx wrangler login               # once
+npx wrangler kv namespace create cookpal-kv   # once; paste the id into wrangler.jsonc
 npx wrangler secret put OPENROUTER_API_KEY
 npx wrangler secret put YOUTUBE_API_KEY
 npm run deploy
@@ -41,14 +42,31 @@ Plain settings live in `wrangler.jsonc` under `vars` (change, then `npm run depl
 | Setting | Default | What it does |
 |---|---|---|
 | `MAX_VIDEO_MINUTES` | 30 | Longer videos are rejected before any AI call |
+| `DAILY_SPEND_CAP_USD` | 2 | App-wide AI spend per UTC day; after that only cached recipes work |
+| `VISITOR_DAILY_LIMIT` | 10 | New (uncached) videos per visitor per UTC day |
+| `EXTRACT_PROCESSING` | "" | Gemini video mode: `static`, `agentic`, or empty for Gemini's default |
 | `CHEAP_MODEL` | google/gemini-3.1-flash-lite | Pre-check, personalisation, chat (text only) |
 | `EXTRACT_MODEL` | google/gemini-3.8-flash | Watches the YouTube video and extracts the recipe |
+
+### Changing the limits without a deploy
+
+The spend cap and visitor limit are read from KV first, so they can be changed live:
+
+```sh
+npx wrangler kv key put --binding=KV --remote "config:daily_spend_cap_usd" "5"
+npx wrangler kv key put --binding=KV --remote "config:visitor_daily_limit" "20"
+npx wrangler kv key get --binding=KV --remote "spend:$(date -u +%F)"   # today's spend so far
+```
+
+Delete a `config:` key to fall back to the value in `wrangler.jsonc`. Changes can take up to a minute to reach every Cloudflare location.
 
 ## API
 
 | Route | What it does |
 |---|---|
 | `GET /api/health` | Up check; shows which secrets are set (never their values) |
+| `POST /api/recipe` `{"url": "..."}` | Main flow. Streams newline-delimited JSON events: `status`, `video` (after the pre-check), `heartbeat` (every 5 s), then `recipe` or `error`. Cached videos return immediately and cost nothing. |
+| `GET /api/recipe/<videoId>` | The cached recipe, for page reloads. Never triggers an extraction. |
 | `POST /api/precheck` `{"url": "..."}` | Free/cheap checks before extraction: link type, private/deleted, live, length, and a text-only "is this a recipe?" check on the title and description. Rejects only clear non-recipes. Instagram links return `instagram_paste_caption`. |
 
 Errors always look like `{"ok": false, "error": {"code", "message", "action", "details"}}`; `message` is written for the user.
@@ -63,12 +81,19 @@ npm test    # unit tests with a fake network: no real API calls, no keys needed
 
 - **Closing the tab during extraction may still cost money.** Extraction takes about 40–70 seconds. If the page is closed mid-way, the server may stop the work, but the AI call may already be paid for and the result isn't saved. Reopening the link starts over.
 - Instagram links are not fetched yet: you paste the reel's caption instead.
+- The spend cap and visitor limit are approximate: KV is eventually consistent, so two requests at the same moment can both pass. Days are UTC (they reset at 5:30 am IST).
+- If two people submit the same new video at the same moment, both extractions run and are paid for; the second result overwrites the first in the cache.
+- The model's output is checked in code where possible (see `src/recipe.js`): an ingredient said to come from the video without a timestamp is shown as an estimate, duplicates are merged, and non-food items move to equipment. Each correction is listed under "uncertain".
 - Output can vary slightly between runs of the same video. The first result is cached, so a given link gives a stable recipe.
 
 ## Project layout
 
 ```
 src/index.js        API router
+src/recipeStream.js POST /api/recipe: cache → budget → pre-check → visitor limit → extraction
+src/extract.js      Gemini extraction + KV cache
+src/recipe.js       cleans and checks the model's recipe JSON
+src/guard.js        daily spend cap, visitor limit, live settings
 src/precheck.js     checks before extraction
 src/youtube.js      link parsing, YouTube metadata (Data API, oEmbed fallback)
 src/openrouter.js   the only code that calls OpenRouter; returns cost per call
