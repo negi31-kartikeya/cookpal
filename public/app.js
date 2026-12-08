@@ -1,15 +1,66 @@
-// CookPal frontend entry point. For now it only checks that the API is up;
-// the real screens arrive in later steps.
+// CookPal frontend: a tiny hash router and shared state.
+//   #/            home: paste a link, servings, changes
+//   #/making      progress while the recipe is made (or an error)
+//   #/r/<videoId> the recipe (prep screen; cook mode arrives in a later step)
+//
+// Dev: /?fixture=dal-tadka opens a saved recipe without spending anything.
 
-const status = document.getElementById("status");
+import * as home from "./screens/home.js";
+import * as making from "./screens/making.js";
+import * as recipe from "./screens/recipe.js";
+import { getFixture } from "./lib/api.js";
+import { session } from "./lib/store.js";
 
-try {
-  const res = await fetch("/api/health");
-  const health = await res.json();
-  if (!res.ok || !health.ok) throw new Error(`HTTP ${res.status}`);
-  status.textContent = "Server is up.";
-  status.className = "status ok";
-} catch (err) {
-  status.textContent = `Server not reachable (${err.message}).`;
-  status.className = "status error";
+const root = document.getElementById("app");
+
+// Shared across screens for this page load.
+export const ctx = {
+  recipes: new Map(), // videoId → { video, recipe, extraction }
+  job: null, // the recipe being made right now (see screens/making.js)
+  go(hash) {
+    if (location.hash === hash) route();
+    else location.hash = hash;
+  },
+  prefsFor(videoId) {
+    return session.get(`prefs:${videoId}`);
+  },
+  savePrefs(videoId, prefs) {
+    session.set(`prefs:${videoId}`, prefs);
+  },
+};
+
+const routes = [
+  [/^#?\/?$/, () => home.render(root, ctx)],
+  [/^#\/making$/, () => making.render(root, ctx)],
+  [/^#\/r\/([A-Za-z0-9_-]{11})$/, (m) => recipe.render(root, ctx, m[1])],
+];
+
+function route() {
+  const hash = location.hash || "#/";
+  for (const [pattern, show] of routes) {
+    const match = pattern.exec(hash);
+    if (match) {
+      window.scrollTo(0, 0);
+      show(match);
+      return;
+    }
+  }
+  ctx.go("#/");
 }
+
+async function start() {
+  const fixture = new URLSearchParams(location.search).get("fixture");
+  if (fixture) {
+    try {
+      const entry = await getFixture(fixture);
+      ctx.recipes.set(entry.video.id, entry);
+      history.replaceState(null, "", `/#/r/${entry.video.id}`);
+    } catch (err) {
+      console.warn(err.message);
+    }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+}
+
+start();
