@@ -1,0 +1,477 @@
+{
+  "run_id": "2026-12-08T11-08-06",
+  "video_id": "qZqI4LlGh0U",
+  "input_url": "https://www.youtube.com/shorts/qZqI4LlGh0U",
+  "video_url": "https://www.youtube.com/watch?v=qZqI4LlGh0U",
+  "model": "google/gemini-3.8-flash",
+  "processing": "default",
+  "prompt_version": "627a2d3f",
+  "status": "ok",
+  "error": null,
+  "latency_s": 26.6,
+  "http_status": 200,
+  "generation_id": "gen-1796728147-Vu0rbLGceOkHl833EZVQ",
+  "provider": "Google AI Studio",
+  "finish_reason": "stop",
+  "recipe": {
+    "is_recipe": true,
+    "rejection_reason": null,
+    "dish": "Dal Tadka",
+    "language": "Hinglish",
+    "has_narration": true,
+    "servings": {
+      "value": 3,
+      "source": "ai_estimate"
+    },
+    "total_time_minutes": null,
+    "ingredients": [
+      {
+        "name": "mixed lentils",
+        "local_name": "dal",
+        "quantity": 1,
+        "unit": "cup",
+        "source": "on_screen",
+        "first_seen": "00:08"
+      },
+      {
+        "name": "salt",
+        "local_name": "namak",
+        "quantity": null,
+        "unit": "to taste",
+        "source": "on_screen",
+        "first_seen": "00:11"
+      },
+      {
+        "name": "turmeric powder",
+        "local_name": "haldi",
+        "quantity": 0.75,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:11"
+      },
+      {
+        "name": "water",
+        "local_name": "pani",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "00:13"
+      },
+      {
+        "name": "oil",
+        "local_name": "tel",
+        "quantity": 1,
+        "unit": "tbsp",
+        "source": "on_screen",
+        "first_seen": "00:21"
+      },
+      {
+        "name": "cumin seeds",
+        "local_name": "jeera",
+        "quantity": 1,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:21"
+      },
+      {
+        "name": "onion",
+        "local_name": "pyaz",
+        "quantity": 1,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "00:23"
+      },
+      {
+        "name": "ginger",
+        "local_name": "adrak",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "00:23"
+      },
+      {
+        "name": "garlic",
+        "local_name": "lehsun",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "00:23"
+      },
+      {
+        "name": "green chilli",
+        "local_name": "hari mirch",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "00:23"
+      },
+      {
+        "name": "tomato",
+        "local_name": "tamatar",
+        "quantity": 1,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "00:30"
+      },
+      {
+        "name": "coriander powder",
+        "local_name": "dhaniya powder",
+        "quantity": 1,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:33"
+      },
+      {
+        "name": "Kashmiri red chilli powder",
+        "local_name": "lal mirch powder",
+        "quantity": 1,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:33"
+      },
+      {
+        "name": "garam masala",
+        "local_name": "garam masala",
+        "quantity": 1,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:33"
+      },
+      {
+        "name": "ghee",
+        "local_name": "ghee",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:50"
+      },
+      {
+        "name": "dry red chilli",
+        "local_name": "sukhi lal mirch",
+        "quantity": 2,
+        "unit": "piece",
+        "source": "visual",
+        "first_seen": "00:50"
+      },
+      {
+        "name": "fresh coriander leaves",
+        "local_name": "dhaniya patta",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "00:50"
+      }
+    ],
+    "equipment": [
+      "pressure cooker",
+      "pan",
+      "tadka pan",
+      "ladle"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "instruction": "Add washed mixed lentils, salt, 1/4 tsp turmeric powder, and 3 cups of water to a pressure cooker.",
+        "start": "00:08",
+        "end": "00:15",
+        "uses": [
+          {
+            "ingredient": "mixed lentils",
+            "quantity": 1,
+            "unit": "cup"
+          },
+          {
+            "ingredient": "salt",
+            "quantity": null,
+            "unit": "to taste"
+          },
+          {
+            "ingredient": "turmeric powder",
+            "quantity": 0.25,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "water",
+            "quantity": 3,
+            "unit": "cup"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "on_screen"
+      },
+      {
+        "n": 2,
+        "instruction": "Close the pressure cooker lid and cook for 3 to 4 whistles, then lightly mash the cooked lentils if desired.",
+        "start": "00:15",
+        "end": "00:20",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "3 to 4 whistles",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 3,
+        "instruction": "Heat 1 tbsp oil in a pan and add cumin seeds.",
+        "start": "00:20",
+        "end": "00:23",
+        "uses": [
+          {
+            "ingredient": "oil",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "cumin seeds",
+            "quantity": 1,
+            "unit": "tsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Seeds begin to crackle",
+        "parallel_with": [],
+        "source": "on_screen"
+      },
+      {
+        "n": 4,
+        "instruction": "Add chopped onion, chopped ginger, chopped garlic, and chopped green chillies. Sauté well.",
+        "start": "00:23",
+        "end": "00:29",
+        "uses": [
+          {
+            "ingredient": "onion",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "ginger",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "garlic",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "green chilli",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Onions turn light golden brown",
+        "parallel_with": [],
+        "source": "on_screen"
+      },
+      {
+        "n": 5,
+        "instruction": "Add chopped tomato, salt to taste, coriander powder, Kashmiri red chilli powder, 1/2 tsp turmeric powder, and garam masala. Sauté well.",
+        "start": "00:30",
+        "end": "00:38",
+        "uses": [
+          {
+            "ingredient": "tomato",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "salt",
+            "quantity": null,
+            "unit": "to taste"
+          },
+          {
+            "ingredient": "coriander powder",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "Kashmiri red chilli powder",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "turmeric powder",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "garam masala",
+            "quantity": 1,
+            "unit": "tsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "on_screen"
+      },
+      {
+        "n": 6,
+        "instruction": "Splash a little water into the spices and sauté until the masala is thoroughly cooked and oil separates.",
+        "start": "00:39",
+        "end": "00:44",
+        "uses": [
+          {
+            "ingredient": "water",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Oil separates and masala does not burn",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 7,
+        "instruction": "Pour the cooked dal into the pan and mix well with the masala.",
+        "start": "00:45",
+        "end": "00:48",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "Dal is well incorporated and simmering",
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 8,
+        "instruction": "In a separate tadka pan, heat ghee and add dry red chillies, julienned ginger, and fresh coriander leaves.",
+        "start": "00:49",
+        "end": "00:53",
+        "uses": [
+          {
+            "ingredient": "ghee",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "dry red chilli",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "ginger",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "fresh coriander leaves",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Aromatics sizzle in the hot ghee",
+        "parallel_with": [],
+        "source": "on_screen"
+      },
+      {
+        "n": 9,
+        "instruction": "Pour the hot tadka over the dal, garnish with additional coriander leaves, mix well, and serve.",
+        "start": "00:54",
+        "end": "01:00",
+        "uses": [
+          {
+            "ingredient": "fresh coriander leaves",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "visual"
+      }
+    ],
+    "tips": [
+      "Splash water while cooking the dry spices so they do not burn and turn bitter."
+    ],
+    "uncertain": [
+      "Servings estimated from 1 cup dry lentils yield.",
+      "Quantities for chopped ginger, garlic, green chillies, and coriander leaves are not stated.",
+      "Water: 3 cups for pressure cooking, additional unmeasured splash for sautéing masala."
+    ]
+  },
+  "prompt_tokens": 7109,
+  "completion_tokens": 3599,
+  "cost_usd": 0.018828,
+  "cost_source": "usage",
+  "raw_response": {
+    "id": "gen-1796728147-Vu0rbLGceOkHl833EZVQ",
+    "object": "chat.completion",
+    "created": 1796728147,
+    "model": "google/gemini-3.8-flash",
+    "provider": "Google AI Studio",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"is_recipe\": true,\n  \"rejection_reason\": null,\n  \"dish\": \"Dal Tadka\",\n  \"language\": \"Hinglish\",\n  \"has_narration\": true,\n  \"servings\": {\n    \"value\": 3,\n    \"source\": \"ai_estimate\"\n  },\n  \"total_time_minutes\": null,\n  \"ingredients\": [\n    {\n      \"name\": \"mixed lentils\",\n      \"local_name\": \"dal\",\n      \"quantity\": 1,\n      \"unit\": \"cup\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:08\"\n    },\n    {\n      \"name\": \"salt\",\n      \"local_name\": \"namak\",\n      \"quantity\": null,\n      \"unit\": \"to taste\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:11\"\n    },\n    {\n      \"name\": \"turmeric powder\",\n      \"local_name\": \"haldi\",\n      \"quantity\": 0.75,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:11\"\n    },\n    {\n      \"name\": \"water\",\n      \"local_name\": \"pani\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:13\"\n    },\n    {\n      \"name\": \"oil\",\n      \"local_name\": \"tel\",\n      \"quantity\": 1,\n      \"unit\": \"tbsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:21\"\n    },\n    {\n      \"name\": \"cumin seeds\",\n      \"local_name\": \"jeera\",\n      \"quantity\": 1,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:21\"\n    },\n    {\n      \"name\": \"onion\",\n      \"local_name\": \"pyaz\",\n      \"quantity\": 1,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:23\"\n    },\n    {\n      \"name\": \"ginger\",\n      \"local_name\": \"adrak\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:23\"\n    },\n    {\n      \"name\": \"garlic\",\n      \"local_name\": \"lehsun\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:23\"\n    },\n    {\n      \"name\": \"green chilli\",\n      \"local_name\": \"hari mirch\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:23\"\n    },\n    {\n      \"name\": \"tomato\",\n      \"local_name\": \"tamatar\",\n      \"quantity\": 1,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:30\"\n    },\n    {\n      \"name\": \"coriander powder\",\n      \"local_name\": \"dhaniya powder\",\n      \"quantity\": 1,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:33\"\n    },\n    {\n      \"name\": \"Kashmiri red chilli powder\",\n      \"local_name\": \"lal mirch powder\",\n      \"quantity\": 1,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:33\"\n    },\n    {\n      \"name\": \"garam masala\",\n      \"local_name\": \"garam masala\",\n      \"quantity\": 1,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:33\"\n    },\n    {\n      \"name\": \"ghee\",\n      \"local_name\": \"ghee\",\n      \"quantity\": 0.5,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:50\"\n    },\n    {\n      \"name\": \"dry red chilli\",\n      \"local_name\": \"sukhi lal mirch\",\n      \"quantity\": 2,\n      \"unit\": \"piece\",\n      \"source\": \"visual\",\n      \"first_seen\": \"00:50\"\n    },\n    {\n      \"name\": \"fresh coriander leaves\",\n      \"local_name\": \"dhaniya patta\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:50\"\n    }\n  ],\n  \"equipment\": [\n    \"pressure cooker\",\n    \"pan\",\n    \"tadka pan\",\n    \"ladle\"\n  ],\n  \"steps\": [\n    {\n      \"n\": 1,\n      \"instruction\": \"Add washed mixed lentils, salt, 1/4 tsp turmeric powder, and 3 cups of water to a pressure cooker.\",\n      \"start\": \"00:08\",\n      \"end\": \"00:15\",\n      \"uses\": [\n        { \"ingredient\": \"mixed lentils\", \"quantity\": 1, \"unit\": \"cup\" },\n        { \"ingredient\": \"salt\", \"quantity\": null, \"unit\": \"to taste\" },\n        { \"ingredient\": \"turmeric powder\", \"quantity\": 0.25, \"unit\": \"tsp\" },\n        { \"ingredient\": \"water\", \"quantity\": 3, \"unit\": \"cup\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"on_screen\"\n    },\n    {\n      \"n\": 2,\n      \"instruction\": \"Close the pressure cooker lid and cook for 3 to 4 whistles, then lightly mash the cooked lentils if desired.\",\n      \"start\": \"00:15\",\n      \"end\": \"00:20\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"3 to 4 whistles\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 3,\n      \"instruction\": \"Heat 1 tbsp oil in a pan and add cumin seeds.\",\n      \"start\": \"00:20\",\n      \"end\": \"00:23\",\n      \"uses\": [\n        { \"ingredient\": \"oil\", \"quantity\": 1, \"unit\": \"tbsp\" },\n        { \"ingredient\": \"cumin seeds\", \"quantity\": 1, \"unit\": \"tsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Seeds begin to crackle\",\n      \"parallel_with\": [],\n      \"source\": \"on_screen\"\n    },\n    {\n      \"n\": 4,\n      \"instruction\": \"Add chopped onion, chopped ginger, chopped garlic, and chopped green chillies. Sauté well.\",\n      \"start\": \"00:23\",\n      \"end\": \"00:29\",\n      \"uses\": [\n        { \"ingredient\": \"onion\", \"quantity\": 1, \"unit\": \"piece\" },\n        { \"ingredient\": \"ginger\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"garlic\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"green chilli\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Onions turn light golden brown\",\n      \"parallel_with\": [],\n      \"source\": \"on_screen\"\n    },\n    {\n      \"n\": 5,\n      \"instruction\": \"Add chopped tomato, salt to taste, coriander powder, Kashmiri red chilli powder, 1/2 tsp turmeric powder, and garam masala. Sauté well.\",\n      \"start\": \"00:30\",\n      \"end\": \"00:38\",\n      \"uses\": [\n        { \"ingredient\": \"tomato\", \"quantity\": 1, \"unit\": \"piece\" },\n        { \"ingredient\": \"salt\", \"quantity\": null, \"unit\": \"to taste\" },\n        { \"ingredient\": \"coriander powder\", \"quantity\": 1, \"unit\": \"tsp\" },\n        { \"ingredient\": \"Kashmiri red chilli powder\", \"quantity\": 1, \"unit\": \"tsp\" },\n        { \"ingredient\": \"turmeric powder\", \"quantity\": 0.5, \"unit\": \"tsp\" },\n        { \"ingredient\": \"garam masala\", \"quantity\": 1, \"unit\": \"tsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"on_screen\"\n    },\n    {\n      \"n\": 6,\n      \"instruction\": \"Splash a little water into the spices and sauté until the masala is thoroughly cooked and oil separates.\",\n      \"start\": \"00:39\",\n      \"end\": \"00:44\",\n      \"uses\": [\n        { \"ingredient\": \"water\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Oil separates and masala does not burn\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 7,\n      \"instruction\": \"Pour the cooked dal into the pan and mix well with the masala.\",\n      \"start\": \"00:45\",\n      \"end\": \"00:48\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Dal is well incorporated and simmering\",\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 8,\n      \"instruction\": \"In a separate tadka pan, heat ghee and add dry red chillies, julienned ginger, and fresh coriander leaves.\",\n      \"start\": \"00:49\",\n      \"end\": \"00:53\",\n      \"uses\": [\n        { \"ingredient\": \"ghee\", \"quantity\": 0.5, \"unit\": \"tsp\" },\n        { \"ingredient\": \"dry red chilli\", \"quantity\": 2, \"unit\": \"piece\" },\n        { \"ingredient\": \"ginger\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"fresh coriander leaves\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Aromatics sizzle in the hot ghee\",\n      \"parallel_with\": [],\n      \"source\": \"on_screen\"\n    },\n    {\n      \"n\": 9,\n      \"instruction\": \"Pour the hot tadka over the dal, garnish with additional coriander leaves, mix well, and serve.\",\n      \"start\": \"00:54\",\n      \"end\": \"01:00\",\n      \"uses\": [\n        { \"ingredient\": \"fresh coriander leaves\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    }\n  ],\n  \"tips\": [\n    \"Splash water while cooking the dry spices so they do not burn and turn bitter.\"\n  ],\n  \"uncertain\": [\n    \"Servings estimated from 1 cup dry lentils yield.\",\n    \"Quantities for chopped ginger, garlic, green chillies, and coriander leaves are not stated.\",\n    \"Water: 3 cups for pressure cooking, additional unmeasured splash for sautéing masala.\"\n  ]\n}",
+          "refusal": null,
+          "reasoning": "**Extracting Recipe Information**\n\nI'm currently focused on extracting the recipe for Dal Tadka from the video. It's in Hindi/Hinglish, with narration. The serving size isn't stated, so I'll need to estimate it. I'm aiming to parse this into a structured JSON format.\n\n\n**Quantifying Dal Tadka Ingredients**\n\nI've made headway on ingredient quantification. I have a list of ingredients and specified quantities from the video, including mixed lentils (1 cup), turmeric (0.75 tsp total), oil (1 tbsp), cumin seeds (1 tsp), and onion (1 small). \"Salt to taste\" and the amounts of ginger, garlic, and green chili are still not quantified. Water amounts are partially described.\n\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "**Extracting Recipe Information**\n\nI'm currently focused on extracting the recipe for Dal Tadka from the video. It's in Hindi/Hinglish, with narration. The serving size isn't stated, so I'll need to estimate it. I'm aiming to parse this into a structured JSON format.\n\n\n**Quantifying Dal Tadka Ingredients**\n\nI've made headway on ingredient quantification. I have a list of ingredients and specified quantities from the video, including mixed lentils (1 cup), turmeric (0.75 tsp total), oil (1 tbsp), cumin seeds (1 tsp), and onion (1 small). \"Salt to taste\" and the amounts of ginger, garlic, and green chili are still not quantified. Water amounts are partially described.\n\n\n",
+              "format": "google-gemini-v1",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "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.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLWFpLXN0dWRpbyJ9",
+              "format": "google-gemini-v1",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 7109,
+      "completion_tokens": 3599,
+      "total_tokens": 10708,
+      "cost": 0.018828,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 5459
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.018828,
+        "upstream_inference_prompt_cost": 0.00533175,
+        "upstream_inference_completions_cost": 0.01349625
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 711,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "is_recipe": true,
+  "dish": "Dal Tadka",
+  "language": "Hinglish",
+  "has_narration": true,
+  "n_ingredients": 17,
+  "n_ingredients_missing_or_estimated": 0,
+  "n_duplicate_ingredients": 0,
+  "n_ingredients_without_evidence": 0,
+  "n_non_food_in_ingredients": 0,
+  "n_steps": 9,
+  "n_steps_with_timestamps": 9,
+  "n_step_uses_unmatched": 0,
+  "n_timers": 0,
+  "n_uncertain": 3,
+  "result_file": "2026-12-08T11-08-06_qZqI4LlGh0U_google-gemini-3.8-flash_default_p627a2d3f.json"
+}

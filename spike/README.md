@@ -60,11 +60,26 @@ Each video prints one line while running, e.g.
 - `n_steps_with_timestamps` vs `n_steps`: every step should have a start time.
 - `n_timers`, `n_uncertain`: timers only where a duration was stated; uncertain items should be honest, not empty by default.
 - `finish_reason`: `length` means the output was cut off.
+- `prompt_version`: short hash of `extraction-prompt.md`. Compare runs with different versions to see whether a prompt change helped.
+
+Automatic rule checks. These should all be 0; anything else is also flagged with ⚠ on the console line:
+
+| Column | Prompt rule it checks |
+|---|---|
+| `n_duplicate_ingredients` | One line per ingredient, total across uses |
+| `n_ingredients_without_evidence` | `audio` / `on_screen` / `visual` must come with a `first_seen` timestamp |
+| `n_non_food_in_ingredients` | Charcoal, foil, skewers etc. go under equipment (keyword check, so not exhaustive) |
+| `n_step_uses_unmatched` | Each step's `uses` names an ingredient from the list |
+
+If the columns change between script versions, the old `summary.csv` is kept as `summary-before-<run>.csv` and a fresh one is started.
 
 ## Review by hand (per video, with the video open)
 
 - [ ] **Quantities:** pick 4–5 ingredients and check them against the video. Any quantity marked `audio` or `on_screen` that wasn't actually said or shown is an invented quantity, which is the worst failure.
 - [ ] **Missing is honest:** ingredients marked `missing` really aren't stated in the video.
+- [ ] **Evidence:** jump to 2–3 ingredients' `first_seen`. Is the ingredient shown or mentioned there?
+- [ ] **Merged totals:** for an ingredient used twice (salt, oil), the total equals the sum of the step `uses`, or is null with an `uncertain` line if a part wasn't stated.
+- [ ] **Only this video:** nothing in the ingredients or steps that isn't in the video (e.g. kasuri methi added because butter chicken "usually" has it).
 - [ ] **Timestamps:** jump to 2–3 step `start` times. Does the action happen there, within ~5 seconds?
 - [ ] **Steps:** in the right order, one action each, nothing important skipped.
 - [ ] **Timers:** each `timer_seconds` matches a duration actually said or shown; whistles appear as doneness cues, not timers.

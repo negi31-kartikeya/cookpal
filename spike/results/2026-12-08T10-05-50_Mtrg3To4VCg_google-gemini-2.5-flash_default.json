@@ -1,0 +1,36 @@
+{
+  "run_id": "2026-12-08T10-05-50",
+  "video_id": "Mtrg3To4VCg",
+  "input_url": "https://www.youtube.com/watch?v=Mtrg3To4VCg",
+  "video_url": "https://www.youtube.com/watch?v=Mtrg3To4VCg",
+  "model": "google/gemini-2.5-flash",
+  "processing": "default",
+  "status": "error",
+  "error": "HTTP 401: Missing Authentication header",
+  "latency_s": 0.2,
+  "http_status": 401,
+  "generation_id": null,
+  "provider": null,
+  "finish_reason": null,
+  "prompt_tokens": null,
+  "completion_tokens": null,
+  "cost_usd": null,
+  "cost_source": "unknown",
+  "raw_response": {
+    "error": {
+      "message": "Missing Authentication header",
+      "code": 401
+    }
+  },
+  "is_recipe": null,
+  "dish": null,
+  "language": null,
+  "has_narration": null,
+  "n_ingredients": 0,
+  "n_ingredients_missing_or_estimated": 0,
+  "n_steps": 0,
+  "n_steps_with_timestamps": 0,
+  "n_timers": 0,
+  "n_uncertain": 0,
+  "result_file": "2026-12-08T10-05-50_Mtrg3To4VCg_google-gemini-2.5-flash_default.json"
+}

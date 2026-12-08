@@ -1,0 +1,109 @@
+{
+  "run_id": "2026-12-08T11-08-06",
+  "video_id": "lOIiZD4iuto",
+  "input_url": "https://www.youtube.com/watch?v=lOIiZD4iuto",
+  "video_url": "https://www.youtube.com/watch?v=lOIiZD4iuto",
+  "model": "google/gemini-3.8-flash",
+  "processing": "default",
+  "prompt_version": "627a2d3f",
+  "status": "ok",
+  "error": null,
+  "latency_s": 13.3,
+  "http_status": 200,
+  "generation_id": "gen-1796728246-m2SMeiEdudZXvoqarhMW",
+  "provider": "Google AI Studio",
+  "finish_reason": "stop",
+  "recipe": {
+    "is_recipe": false,
+    "rejection_reason": "The video is a technology review and tutorial about Google's AI app Antigravity and does not contain a cooking recipe.",
+    "dish": null,
+    "language": null,
+    "has_narration": null,
+    "servings": null,
+    "total_time_minutes": null,
+    "ingredients": [],
+    "equipment": [],
+    "steps": [],
+    "tips": [],
+    "uncertain": []
+  },
+  "prompt_tokens": 153351,
+  "completion_tokens": 396,
+  "cost_usd": 0.11649825,
+  "cost_source": "usage",
+  "raw_response": {
+    "id": "gen-1796728246-m2SMeiEdudZXvoqarhMW",
+    "object": "chat.completion",
+    "created": 1796728246,
+    "model": "google/gemini-3.8-flash",
+    "provider": "Google AI Studio",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"is_recipe\": false,\n  \"rejection_reason\": \"The video is a technology review and tutorial about Google's AI app Antigravity and does not contain a cooking recipe.\",\n  \"dish\": null,\n  \"language\": null,\n  \"has_narration\": null,\n  \"servings\": null,\n  \"total_time_minutes\": null,\n  \"ingredients\": [],\n  \"equipment\": [],\n  \"steps\": [],\n  \"tips\": [],\n  \"uncertain\": []\n}",
+          "refusal": null,
+          "reasoning": "**Analyzing Video Content**\n\nI'm currently focused on extracting a recipe, if any, from the video content. I'm assessing the video's focus, and, after determining the title, am ready to look closely for relevant information. It seems like the content is actually about Google's updates to an AI app.\n\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "**Analyzing Video Content**\n\nI'm currently focused on extracting a recipe, if any, from the video content. I'm assessing the video's focus, and, after determining the title, am ready to look closely for relevant information. It seems like the content is actually about Google's updates to an AI app.\n\n\n",
+              "format": "google-gemini-v1",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "Ev4KCvsKAVjVB3tskh/8BWAX6k6ChfzbHiX/rXm6IgAAZqqklsvYlyc6LLtZilRUCGlijZVeMk9YfHK9qqohBhrdK1ZSoAhzOvEAC2LxgEYzVAuH8WlV4qGdQTAp71m08Vf2ubwLcBvlJGS3DaJLte6rOEeEF6yhc8AARMj16GuW52BuKo3tNo8WWjx0nNgryD0RKusaNz7Ma7AO8cJrjdk4bNnxJSHeOerv2en/ul2+Lw6BeSHdQ7IgSG1GlpS86gtWI95sBTGzyWI2b6K8+09OOsnuatJCQJq4pX3fGHXaErmOwdeiBzDpfieKCemP0LabBCQGLiy13nfLzc4IyUCZf6IRaOjg3COvllRaQZr0UQwsT+wVkkihUsD5LOWFP0tGJg7AtvPr+7IB10UY7PSa3BiBhs42JIuEjr0G67jUkSFN2ozVaAGiQxb5OGIRwg4BP7fHp4vCrzPSix/z7LTEbzK5Vy0RUAwG0O9vAXfbYhbnzYcbhlT/86vfeNKfC9ll287aWqdUVvqd3dtmUiwLT/krmSAqFT5xkNvxcvN2+ukCtC2E/nyow2WgHGryuDMnV3Dp3XrvVk7po6QV5qwDjNaTd+G84aHtVzW4shxur1mm+K2wZVo2IsXY7SEQX1SnwA7XAcs2NGznOoQZIjTDk95/vJi5ZZEj7TC+rDiHzfZ837FAYDh3I1d34iFv4277nV3+aCJvCbvx6Bm5mfSIscGh+vmPcA3BiU/MxYtVYrn28id44AkQnWm8bkhIb1pVr3eSUv4xU7z7BiOsF2U5zKVJUat8kkbmsgLHANiXP256eWZozT3FYqJoRKApe7tQVI44ThwiMt4Mp7Lh1NpLMDa3eqEs2Ku8WAs5vZ8XBpSzB4vOXla66DmCYVR/k/z1YQOSoy6+7ZMvn+8f2o+4VVQXheQoUFoNNgQRpNHVX9/Qkfr833JofAH//SBKOQw7uydSIImubDkJGeN9SlNDKVXL1PT2nhfOL+CntW2kh6b/i78O8x4QDic5iOmeg1TYh4JG1Xqth760oAQ8ikGlPobkvAJf9Z3x38nTubEcFYxPIRQIoviJnIo74Lw9RtmtbCfWTHRmJJWy6r4DxB3jg1jmV30nk0kFgHgzyd/VdkfPFMovVLPgdwsNcA9mFm2jBpVmicGQalJ2jrQ6OUUEmVyD8fsP8HenGWwPtpdROjlsj20TO+NBbZTBxWiEKoC+dE8KmYMT2HQCloxOBcPr+j9TkRtV9c4AAr0PBuQ3C7F1VVeVebfeM0/e9vcpC+qBvqDwyCf0TBI2f1X6rwFWbELiQNbw4oEnVDrVBtd8Fzn0FRcuxSrEroKqdmrw9FB0O4ufwL52FawPEsFaKGqonz7BYB+V9uE4KZteZ8i7nz5m5BGf3wpENLffwRE6inagO+Dmrg55MKQFOEtH2Ebjb1SqDmsveHy9LoNKihUx7pEO+DdCX1gF7VFi1s0u0196tR+z5og1gqU+W/rnDmemLNUgOxjUE0G8AThCrC6/P32+RH1tMMcWaFvH1FqD2MeR/Xmk5fsYm1MYrk25epbl2AZEPg8avLH3EFIknIqSh0w1rZiLmtxrlqDnUjCCdPRrGd+DqGvrv9MF1eDq1Ifw5n4CKYAwnijkrJkwufEGXT/IA1CZxlrCZlIQgaTH4QN+oMZhY49ABxh9yIMA8B2VFlyqelkbmWrEY2zj+jysAL3s6YGVOzMIV/ToQipBRG1as/B7Gb50bHqNtQM5gtUorWR/k9zZ9hfFs21TCSizcdwvkfgTupIvFxCvdNRVty1iGneGHG8XRjV8wa3ZUysC8/MeZgp91K3JNimeXIXrelesYkA9gikc5VV9giBlFWELr6eoVlec9jrL/rgbcgg=.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLWFpLXN0dWRpbyJ9",
+              "format": "google-gemini-v1",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 153351,
+      "completion_tokens": 396,
+      "total_tokens": 153747,
+      "cost": 0.11649825,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 151701
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.11649825,
+        "upstream_inference_prompt_cost": 0.11501325,
+        "upstream_inference_completions_cost": 0.001485
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 277,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "is_recipe": false,
+  "dish": null,
+  "language": null,
+  "has_narration": null,
+  "n_ingredients": 0,
+  "n_ingredients_missing_or_estimated": 0,
+  "n_duplicate_ingredients": 0,
+  "n_ingredients_without_evidence": 0,
+  "n_non_food_in_ingredients": 0,
+  "n_steps": 0,
+  "n_steps_with_timestamps": 0,
+  "n_step_uses_unmatched": 0,
+  "n_timers": 0,
+  "n_uncertain": 0,
+  "result_file": "2026-12-08T11-08-06_lOIiZD4iuto_google-gemini-3.8-flash_default_p627a2d3f.json"
+}

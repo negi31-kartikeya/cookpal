@@ -8,7 +8,8 @@
 //   node --env-file=.env spike/youtube-gemini.mjs [--model <id>] [--processing static|agentic] [url ...]
 // With no URLs, it reads spike/links.txt.
 
-import { readFile, writeFile, appendFile, mkdir, access } from "node:fs/promises";
+import { readFile, writeFile, appendFile, mkdir, rename } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -29,13 +30,18 @@ const REQUEST_TIMEOUT_MS = 5 * 60 * 1000;
 // so Google models are pinned to that provider with no fallback.
 const YOUTUBE_CAPABLE_PROVIDER = "google-ai-studio";
 
+// Things that are used to cook but not eaten. They should be under equipment;
+// finding one under ingredients means the prompt rule was ignored.
+const NON_FOOD_WORDS = /\b(charcoal|coal|foil|skewers?|toothpicks?|parchment|butter paper|cling ?film|muslin|cheesecloth|string|twine)\b/i;
+
 const CSV_COLUMNS = [
-  "run_id", "video_id", "input_url", "model", "processing",
+  "run_id", "video_id", "input_url", "model", "processing", "prompt_version",
   "status", "error", "latency_s",
   "prompt_tokens", "completion_tokens", "cost_usd", "cost_source", "provider", "finish_reason",
   "is_recipe", "dish", "language", "has_narration",
   "n_ingredients", "n_ingredients_missing_or_estimated",
-  "n_steps", "n_steps_with_timestamps", "n_timers", "n_uncertain",
+  "n_duplicate_ingredients", "n_ingredients_without_evidence", "n_non_food_in_ingredients",
+  "n_steps", "n_steps_with_timestamps", "n_step_uses_unmatched", "n_timers", "n_uncertain",
   "result_file",
 ];
 
@@ -72,6 +78,8 @@ const authHeaders = { Authorization: `Bearer ${API_KEY}` };
 
 const runId = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
 const prompt = await readFile(PROMPT_FILE, "utf8");
+// Short hash of the prompt text, so results from different prompt versions can be told apart.
+const promptVersion = createHash("sha256").update(prompt).digest("hex").slice(0, 8);
 const urls = positionals.length > 0 ? positionals : await readLinksFile();
 
 const videos = [];
@@ -87,7 +95,9 @@ if (videos.length === 0) {
 
 await mkdir(RESULTS_DIR, { recursive: true });
 
-console.log(`Run ${runId} · model ${MODEL} · processing ${PROCESSING ?? "default"} · ${videos.length} video(s)\n`);
+await prepareSummaryCsv();
+
+console.log(`Run ${runId} · model ${MODEL} · processing ${PROCESSING ?? "default"} · prompt ${promptVersion} · ${videos.length} video(s)\n`);
 
 let totalCost = 0;
 for (const [i, video] of videos.entries()) {
@@ -112,6 +122,7 @@ async function processVideo({ url, videoId }) {
     video_url: videoUrl,
     model: MODEL,
     processing: PROCESSING ?? "default",
+    prompt_version: promptVersion,
     status: "ok",
     error: null,
   };
@@ -158,7 +169,7 @@ async function processVideo({ url, videoId }) {
 
   Object.assign(record, qualitySignals(record.recipe));
 
-  const fileName = `${runId}_${videoId}_${slug(MODEL)}_${record.processing}.json`;
+  const fileName = `${runId}_${videoId}_${slug(MODEL)}_${record.processing}_p${promptVersion}.json`;
   record.result_file = fileName;
   await writeFile(path.join(RESULTS_DIR, fileName), JSON.stringify(record, null, 2));
   await appendSummaryRow(record);
@@ -246,9 +257,15 @@ async function printRemainingCredit() {
 
 // ---------- Quality signals ----------
 
+// Counts that can be checked without watching the video. Each one maps to a
+// prompt rule; a non-zero value on the rule checks means the model ignored it.
 function qualitySignals(recipe) {
   const ingredients = Array.isArray(recipe?.ingredients) ? recipe.ingredients : [];
   const steps = Array.isArray(recipe?.steps) ? recipe.steps : [];
+  const names = ingredients.map((ing) => normalizeName(ing.name));
+  const nameSet = new Set(names);
+  const stepUses = steps.flatMap((s) => (Array.isArray(s.uses) ? s.uses : []));
+
   return {
     is_recipe: recipe?.is_recipe ?? null,
     dish: recipe?.dish ?? null,
@@ -258,11 +275,25 @@ function qualitySignals(recipe) {
     n_ingredients_missing_or_estimated: ingredients.filter(
       (ing) => ing.source === "missing" || ing.source === "ai_estimate",
     ).length,
+    // Rule: one line per ingredient.
+    n_duplicate_ingredients: names.length - nameSet.size,
+    // Rule: audio / on_screen / visual must come with a first_seen timestamp.
+    n_ingredients_without_evidence: ingredients.filter(
+      (ing) => ["audio", "on_screen", "visual"].includes(ing.source) && !isTimestamp(ing.first_seen),
+    ).length,
+    // Rule: what isn't eaten goes under equipment.
+    n_non_food_in_ingredients: ingredients.filter((ing) => NON_FOOD_WORDS.test(ing.name ?? "")).length,
     n_steps: steps.length,
     n_steps_with_timestamps: steps.filter((s) => isTimestamp(s.start)).length,
+    // Rule: each step use must name an ingredient from the list.
+    n_step_uses_unmatched: stepUses.filter((use) => !nameSet.has(normalizeName(use.ingredient))).length,
     n_timers: steps.filter((s) => Number(s.timer_seconds) > 0).length,
     n_uncertain: Array.isArray(recipe?.uncertain) ? recipe.uncertain.length : 0,
   };
+}
+
+function normalizeName(name) {
+  return String(name ?? "").trim().toLowerCase();
 }
 
 function isTimestamp(value) {
@@ -283,14 +314,36 @@ function printLine(n, total, r) {
       `✓ ${prefix}  ${r.dish ?? "?"} · ${r.language ?? "?"} · ` +
       `${r.n_ingredients} ingr (${r.n_ingredients_missing_or_estimated} missing/est) · ` +
       `${r.n_steps} steps (${r.n_steps_with_timestamps} timed) · ${r.n_timers} timers · ` +
-      `${r.n_uncertain} uncertain · ${r.latency_s}s · ${cost}`,
+      `${r.n_uncertain} uncertain · ${r.latency_s}s · ${cost}${ruleWarnings(r)}`,
     );
   }
 }
 
+function ruleWarnings(r) {
+  const broken = [
+    [r.n_duplicate_ingredients, "duplicate ingr"],
+    [r.n_ingredients_without_evidence, "ingr without evidence"],
+    [r.n_non_food_in_ingredients, "non-food in ingr"],
+    [r.n_step_uses_unmatched, "step uses unmatched"],
+  ].filter(([count]) => count > 0);
+  return broken.length ? `  ⚠ ${broken.map(([count, label]) => `${count} ${label}`).join(", ")}` : "";
+}
+
+// Make sure summary.csv exists with the current columns. If an older run wrote
+// different columns, keep that file under a new name instead of mixing the two.
+async function prepareSummaryCsv() {
+  const header = CSV_COLUMNS.join(",");
+  const existing = await readFile(SUMMARY_CSV, "utf8").catch(() => null);
+  if (existing !== null && existing.split("\n")[0] === header) return;
+  if (existing !== null) {
+    const oldName = `summary-before-${runId}.csv`;
+    await rename(SUMMARY_CSV, path.join(RESULTS_DIR, oldName));
+    console.log(`summary.csv columns changed; previous rows kept in results/${oldName}`);
+  }
+  await writeFile(SUMMARY_CSV, header + "\n");
+}
+
 async function appendSummaryRow(record) {
-  const exists = await access(SUMMARY_CSV).then(() => true, () => false);
-  if (!exists) await writeFile(SUMMARY_CSV, CSV_COLUMNS.join(",") + "\n");
   await appendFile(SUMMARY_CSV, CSV_COLUMNS.map((col) => csvCell(record[col])).join(",") + "\n");
 }
 

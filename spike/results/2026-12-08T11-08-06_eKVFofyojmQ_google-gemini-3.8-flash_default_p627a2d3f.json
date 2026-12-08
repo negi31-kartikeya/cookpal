@@ -1,0 +1,901 @@
+{
+  "run_id": "2026-12-08T11-08-06",
+  "video_id": "eKVFofyojmQ",
+  "input_url": "https://www.youtube.com/watch?v=eKVFofyojmQ",
+  "video_url": "https://www.youtube.com/watch?v=eKVFofyojmQ",
+  "model": "google/gemini-3.8-flash",
+  "processing": "default",
+  "prompt_version": "627a2d3f",
+  "status": "ok",
+  "error": null,
+  "latency_s": 72,
+  "http_status": 200,
+  "generation_id": "gen-1796728174-fNndnsrL46GCJooxakyv",
+  "provider": "Google AI Studio",
+  "finish_reason": "stop",
+  "recipe": {
+    "is_recipe": true,
+    "rejection_reason": null,
+    "dish": "Veg Dum Biryani",
+    "language": "Hinglish",
+    "has_narration": true,
+    "servings": {
+      "value": "4-5",
+      "source": "audio"
+    },
+    "total_time_minutes": 115,
+    "ingredients": [
+      {
+        "name": "basmati rice",
+        "local_name": "basmati chawal",
+        "quantity": 500,
+        "unit": "g",
+        "source": "on_screen",
+        "first_seen": "01:32"
+      },
+      {
+        "name": "water",
+        "local_name": "pani",
+        "quantity": null,
+        "unit": "as needed",
+        "source": "on_screen",
+        "first_seen": "01:40"
+      },
+      {
+        "name": "onion",
+        "local_name": "pyaz",
+        "quantity": 6,
+        "unit": "medium sized",
+        "source": "on_screen",
+        "first_seen": "03:07"
+      },
+      {
+        "name": "garlic",
+        "local_name": "lahsun",
+        "quantity": "20-25",
+        "unit": "cloves",
+        "source": "on_screen",
+        "first_seen": "04:11"
+      },
+      {
+        "name": "ginger",
+        "local_name": "adrak",
+        "quantity": 2,
+        "unit": "inch",
+        "source": "on_screen",
+        "first_seen": "04:13"
+      },
+      {
+        "name": "green chilli",
+        "local_name": "hari mirch",
+        "quantity": "4-5",
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "04:14"
+      },
+      {
+        "name": "tomato",
+        "local_name": "tamatar",
+        "quantity": 1,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "04:21"
+      },
+      {
+        "name": "fresh coriander",
+        "local_name": "hara dhaniya",
+        "quantity": null,
+        "unit": "large handful",
+        "source": "on_screen",
+        "first_seen": "04:28"
+      },
+      {
+        "name": "mint leaves",
+        "local_name": "pudina",
+        "quantity": null,
+        "unit": "large handful",
+        "source": "on_screen",
+        "first_seen": "04:29"
+      },
+      {
+        "name": "carrot",
+        "local_name": "gajar",
+        "quantity": 2,
+        "unit": "medium sized",
+        "source": "on_screen",
+        "first_seen": "05:46"
+      },
+      {
+        "name": "French beans",
+        "local_name": "french beans",
+        "quantity": 15,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "06:11"
+      },
+      {
+        "name": "cauliflower",
+        "local_name": "phool gobhi",
+        "quantity": 0.5,
+        "unit": "medium sized",
+        "source": "on_screen",
+        "first_seen": "06:28"
+      },
+      {
+        "name": "potato",
+        "local_name": "aloo",
+        "quantity": 2,
+        "unit": "medium sized",
+        "source": "on_screen",
+        "first_seen": "06:48"
+      },
+      {
+        "name": "oil",
+        "local_name": "tel",
+        "quantity": "3-4",
+        "unit": "tbsp",
+        "source": "on_screen",
+        "first_seen": "10:21"
+      },
+      {
+        "name": "turmeric powder",
+        "local_name": "haldi powder",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "11:01"
+      },
+      {
+        "name": "Kashmiri red chilli powder",
+        "local_name": "kashmiri lal mirch powder",
+        "quantity": 1,
+        "unit": "tbsp",
+        "source": "on_screen",
+        "first_seen": "11:03"
+      },
+      {
+        "name": "spicy red chilli powder",
+        "local_name": "teekhi lal mirch powder",
+        "quantity": 1,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "11:05"
+      },
+      {
+        "name": "coriander powder",
+        "local_name": "dhaniya powder",
+        "quantity": 2,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "11:08"
+      },
+      {
+        "name": "biryani masala",
+        "local_name": "biryani masala",
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "source": "on_screen",
+        "first_seen": "11:09"
+      },
+      {
+        "name": "curd",
+        "local_name": "dahi",
+        "quantity": 200,
+        "unit": "g",
+        "source": "on_screen",
+        "first_seen": "11:42"
+      },
+      {
+        "name": "salt",
+        "local_name": "namak",
+        "quantity": null,
+        "unit": "to taste",
+        "source": "on_screen",
+        "first_seen": "11:53"
+      },
+      {
+        "name": "green peas",
+        "local_name": "hari matar",
+        "quantity": 1,
+        "unit": "cup",
+        "source": "on_screen",
+        "first_seen": "12:40"
+      },
+      {
+        "name": "whole spices",
+        "local_name": "khada masala",
+        "quantity": null,
+        "unit": null,
+        "source": "audio",
+        "first_seen": "14:13"
+      },
+      {
+        "name": "lemon juice",
+        "local_name": "nimbu ka ras",
+        "quantity": 2,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "14:24"
+      },
+      {
+        "name": "ghee",
+        "local_name": "ghee",
+        "quantity": 2,
+        "unit": "tbsp",
+        "source": "on_screen",
+        "first_seen": "16:28"
+      }
+    ],
+    "equipment": [
+      "food chopper",
+      "mixing bowls",
+      "colander / sieve",
+      "heavy-bottom handi or kadai with lid",
+      "deep pot for boiling rice",
+      "slotted skimmer (jhara)",
+      "strainer",
+      "clean kitchen cloth",
+      "flat tawa",
+      "heavy weight (sil batta / mortar)"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "instruction": "Transfer the basmati rice to a large bowl, wash gently 3 to 5 times with water until the rinse water runs clear, then submerge in water and soak for 1 hour.",
+        "start": "01:30",
+        "end": "02:10",
+        "uses": [
+          {
+            "ingredient": "basmati rice",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "ingredient": "water",
+            "quantity": null,
+            "unit": "as needed"
+          }
+        ],
+        "timer_seconds": 3600,
+        "doneness_cue": "Rinse water turns clear of excess loose starch.",
+        "parallel_with": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "source": "audio"
+      },
+      {
+        "n": 2,
+        "instruction": "Roughly chop the onions, place them into an electric chopper, and chop until finely minced.",
+        "start": "03:04",
+        "end": "03:20",
+        "uses": [
+          {
+            "ingredient": "onion",
+            "quantity": 6,
+            "unit": "medium sized"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Onions are uniformly finely chopped.",
+        "parallel_with": [
+          1
+        ],
+        "source": "visual"
+      },
+      {
+        "n": 3,
+        "instruction": "Add garlic cloves, ginger, and 3-4 green chillies to the chopper and mince finely.",
+        "start": "04:10",
+        "end": "04:20",
+        "uses": [
+          {
+            "ingredient": "garlic",
+            "quantity": "20-25",
+            "unit": "cloves"
+          },
+          {
+            "ingredient": "ginger",
+            "quantity": 2,
+            "unit": "inch"
+          },
+          {
+            "ingredient": "green chilli",
+            "quantity": "3-4",
+            "unit": "piece"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Ginger, garlic, and chillies are finely minced.",
+        "parallel_with": [
+          1
+        ],
+        "source": "visual"
+      },
+      {
+        "n": 4,
+        "instruction": "Chop the tomato roughly and run it through the chopper until finely minced.",
+        "start": "04:21",
+        "end": "04:26",
+        "uses": [
+          {
+            "ingredient": "tomato",
+            "quantity": 1,
+            "unit": "piece"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [
+          1
+        ],
+        "source": "visual"
+      },
+      {
+        "n": 5,
+        "instruction": "Add a large handful each of fresh coriander and mint leaves into the chopper and pulse until finely chopped.",
+        "start": "04:27",
+        "end": "04:38",
+        "uses": [
+          {
+            "ingredient": "fresh coriander",
+            "quantity": null,
+            "unit": "large handful"
+          },
+          {
+            "ingredient": "mint leaves",
+            "quantity": null,
+            "unit": "large handful"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [
+          1
+        ],
+        "source": "visual"
+      },
+      {
+        "n": 6,
+        "instruction": "Peel and cut carrots into thick semi-circles. Trim and cut French beans into medium segments. Cut cauliflower into medium-sized florets and wash thoroughly.",
+        "start": "05:45",
+        "end": "06:47",
+        "uses": [
+          {
+            "ingredient": "carrot",
+            "quantity": 2,
+            "unit": "medium sized"
+          },
+          {
+            "ingredient": "French beans",
+            "quantity": 15,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "cauliflower",
+            "quantity": 0.5,
+            "unit": "medium sized"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Vegetables are cut into medium thick bite-sized pieces so they do not disintegrate during dum cooking.",
+        "parallel_with": [
+          1
+        ],
+        "source": "audio"
+      },
+      {
+        "n": 7,
+        "instruction": "Peel the potatoes, cut each into thick quarters, and place them in a bowl with water.",
+        "start": "06:48",
+        "end": "07:01",
+        "uses": [
+          {
+            "ingredient": "potato",
+            "quantity": 2,
+            "unit": "medium sized"
+          },
+          {
+            "ingredient": "water",
+            "quantity": null,
+            "unit": "as needed"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [
+          1
+        ],
+        "source": "visual"
+      },
+      {
+        "n": 8,
+        "instruction": "Heat 3-4 tbsp oil in a wide, heavy-bottomed handi.",
+        "start": "10:20",
+        "end": "10:24",
+        "uses": [
+          {
+            "ingredient": "oil",
+            "quantity": "3-4",
+            "unit": "tbsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Oil is hot.",
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 9,
+        "instruction": "Add the chopped onions and sauté, stirring continuously, until they turn golden brown.",
+        "start": "10:25",
+        "end": "10:50",
+        "uses": [
+          {
+            "ingredient": "onion",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Onions turn uniformly golden brown.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 10,
+        "instruction": "Add the minced ginger-garlic-chilli mixture to the browned onions and sauté briefly until raw aroma dissipates.",
+        "start": "10:51",
+        "end": "10:56",
+        "uses": [
+          {
+            "ingredient": "garlic",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "ginger",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "green chilli",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Raw smell of ginger and garlic fades.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 11,
+        "instruction": "Lower the flame and add turmeric powder, Kashmiri red chilli powder, spicy red chilli powder, coriander powder, and biryani masala.",
+        "start": "10:57",
+        "end": "11:17",
+        "uses": [
+          {
+            "ingredient": "turmeric powder",
+            "quantity": 0.25,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "Kashmiri red chilli powder",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "spicy red chilli powder",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "coriander powder",
+            "quantity": 2,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "biryani masala",
+            "quantity": 1.5,
+            "unit": "tbsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 12,
+        "instruction": "Add a splash of hot water, mix well, and cook the spices briefly so they do not burn.",
+        "start": "11:18",
+        "end": "11:35",
+        "uses": [
+          {
+            "ingredient": "water",
+            "quantity": null,
+            "unit": "as needed"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Oil begins separating and aromatic fragrance releases.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 13,
+        "instruction": "Reduce flame to low, add chopped tomato, whisked curd, and salt to taste. Turn heat back up and stir cook until curd and tomatoes lose their rawness.",
+        "start": "11:36",
+        "end": "12:05",
+        "uses": [
+          {
+            "ingredient": "tomato",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "curd",
+            "quantity": 200,
+            "unit": "g"
+          },
+          {
+            "ingredient": "salt",
+            "quantity": null,
+            "unit": "to taste"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Rawness of tomatoes and curd is gone and masala is cohesive.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 14,
+        "instruction": "Add the potato quarters to the masala, mix to coat well, cover with a lid, and cook for 4-5 minutes on medium heat.",
+        "start": "12:06",
+        "end": "12:35",
+        "uses": [
+          {
+            "ingredient": "potato",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": 300,
+        "doneness_cue": "Potatoes are roughly 60-70% cooked when pierced with a fork.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 15,
+        "instruction": "Remove lid, add carrots, beans, cauliflower, green peas, and a portion of the chopped mint and coriander. Stir to combine.",
+        "start": "12:36",
+        "end": "12:51",
+        "uses": [
+          {
+            "ingredient": "carrot",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "French beans",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "cauliflower",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "green peas",
+            "quantity": 1,
+            "unit": "cup"
+          },
+          {
+            "ingredient": "fresh coriander",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "mint leaves",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 16,
+        "instruction": "Pour in hot water as needed to create a semi-thick coating gravy. Taste and adjust salt, stir once, spread the vegetable masala evenly at the bottom of the handi, turn off the flame, and cover with lid.",
+        "start": "12:52",
+        "end": "13:20",
+        "uses": [
+          {
+            "ingredient": "water",
+            "quantity": null,
+            "unit": "as needed"
+          },
+          {
+            "ingredient": "salt",
+            "quantity": null,
+            "unit": "to taste"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "A thick, coating (latpati) consistency is achieved; do not overcook vegetables at this stage.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 17,
+        "instruction": "In a separate large pot, bring plenty of water to a rolling boil.",
+        "start": "14:03",
+        "end": "14:09",
+        "uses": [
+          {
+            "ingredient": "water",
+            "quantity": null,
+            "unit": "as needed"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Water is bubbling and at a rolling boil.",
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 18,
+        "instruction": "Add whole spices (cloves, cardamom, peppercorns, star anise, shahi jeera, cinnamon, bay leaf), 1 slit green chilli, 2 tsp lemon juice with the rind, and generous salt (enough to make the water taste salty like seawater).",
+        "start": "14:10",
+        "end": "14:39",
+        "uses": [
+          {
+            "ingredient": "whole spices",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "green chilli",
+            "quantity": 1,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "lemon juice",
+            "quantity": 2,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "salt",
+            "quantity": null,
+            "unit": "as needed"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Water boils vigorously and absorbs the aroma of the spices.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 19,
+        "instruction": "Use a small strainer to scoop out and discard all whole spices and the chilli from the boiling water.",
+        "start": "15:00",
+        "end": "15:12",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "Whole spices are completely removed from water.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 20,
+        "instruction": "Drain the soaking water from the rice and gently add the rice into the rapidly boiling infused water. Stir once with a wooden spoon.",
+        "start": "15:13",
+        "end": "15:28",
+        "uses": [
+          {
+            "ingredient": "basmati rice",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 21,
+        "instruction": "Boil the rice for 4-5 minutes until the grains elongate and are 70-80% cooked.",
+        "start": "15:29",
+        "end": "16:02",
+        "uses": [],
+        "timer_seconds": 300,
+        "doneness_cue": "Grain breaks when pressed between fingers but retains a slight bite (kasar).",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 22,
+        "instruction": "Turn off heat. Using a slotted skimmer, immediately lift the hot rice from the water and spread it evenly on top of the vegetable masala layer in the handi.",
+        "start": "16:03",
+        "end": "16:26",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "All rice is layered uniformly over the vegetables.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 23,
+        "instruction": "Drizzle 2 tbsp melted ghee evenly over the rice, then scatter the remaining chopped fresh coriander and mint.",
+        "start": "16:27",
+        "end": "16:39",
+        "uses": [
+          {
+            "ingredient": "ghee",
+            "quantity": 2,
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "fresh coriander",
+            "quantity": null,
+            "unit": null
+          },
+          {
+            "ingredient": "mint leaves",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 24,
+        "instruction": "Wrap the lid securely in a clean cotton kitchen towel. Place the lid tightly onto the handi. Heat a flat tawa on the stove, transfer the sealed handi onto the tawa, and place a heavy stone weight on top of the lid.",
+        "start": "16:40",
+        "end": "17:00",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "Towel absorbs steam preventing moisture droplets from dripping back onto rice.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 25,
+        "instruction": "Cook on high flame for 5-7 minutes, then lower the heat and cook on dum for 15-20 minutes.",
+        "start": "17:01",
+        "end": "17:15",
+        "uses": [],
+        "timer_seconds": 1500,
+        "doneness_cue": "Pot is hot and steam is trapped within.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 26,
+        "instruction": "Carefully remove the lid and insert the handle of a spoon straight down into the center to check the base for water.",
+        "start": "18:22",
+        "end": "18:39",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "Spoon handle comes out clean with oil, showing no watery gravy remains at the bottom.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 27,
+        "instruction": "Cover the handi again, turn off the flame, and let the biryani rest undisturbed for 20 to 25 minutes before serving.",
+        "start": "18:40",
+        "end": "19:05",
+        "uses": [],
+        "timer_seconds": 1500,
+        "doneness_cue": "Steam settles and rice grains firm up to prevent breaking during serving.",
+        "parallel_with": [],
+        "source": "audio"
+      }
+    ],
+    "tips": [
+      "Soak basmati rice for at least 1 hour (up to 1.5 hours) for maximum grain elongation.",
+      "Do not overcook the mixed vegetables before dum cooking; they finish cooking and absorb flavours during the dum process.",
+      "Wrapping the lid in a clean kitchen towel absorbs condensing steam and prevents water from falling back onto the rice.",
+      "Always let the cooked biryani rest for 20-25 minutes off the heat so grains settle and don't break when scooped.",
+      "When serving, scoop from bottom to top to preserve separate layers of spiced rice and white rice rather than mixing everything like pulao."
+    ],
+    "uncertain": [
+      "Total time estimated from 60 min soaking + ~30 min prep/cooking + ~25 min dum + 20-25 min resting.",
+      "Green chilli: 3-4 chopped in masala, 1 slit in boiling water.",
+      "Salt: added to taste in gravy, adjusted later, and added in unspecified quantity to rice boiling water."
+    ]
+  },
+  "prompt_tokens": 125586,
+  "completion_tokens": 8657,
+  "cost_usd": 0.12665325,
+  "cost_source": "usage",
+  "raw_response": {
+    "id": "gen-1796728174-fNndnsrL46GCJooxakyv",
+    "object": "chat.completion",
+    "created": 1796728174,
+    "model": "google/gemini-3.8-flash",
+    "provider": "Google AI Studio",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"is_recipe\": true,\n  \"rejection_reason\": null,\n  \"dish\": \"Veg Dum Biryani\",\n  \"language\": \"Hinglish\",\n  \"has_narration\": true,\n  \"servings\": {\n    \"value\": \"4-5\",\n    \"source\": \"audio\"\n  },\n  \"total_time_minutes\": 115,\n  \"ingredients\": [\n    {\n      \"name\": \"basmati rice\",\n      \"local_name\": \"basmati chawal\",\n      \"quantity\": 500,\n      \"unit\": \"g\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:32\"\n    },\n    {\n      \"name\": \"water\",\n      \"local_name\": \"pani\",\n      \"quantity\": null,\n      \"unit\": \"as needed\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:40\"\n    },\n    {\n      \"name\": \"onion\",\n      \"local_name\": \"pyaz\",\n      \"quantity\": 6,\n      \"unit\": \"medium sized\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"03:07\"\n    },\n    {\n      \"name\": \"garlic\",\n      \"local_name\": \"lahsun\",\n      \"quantity\": \"20-25\",\n      \"unit\": \"cloves\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:11\"\n    },\n    {\n      \"name\": \"ginger\",\n      \"local_name\": \"adrak\",\n      \"quantity\": 2,\n      \"unit\": \"inch\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:13\"\n    },\n    {\n      \"name\": \"green chilli\",\n      \"local_name\": \"hari mirch\",\n      \"quantity\": \"4-5\",\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:14\"\n    },\n    {\n      \"name\": \"tomato\",\n      \"local_name\": \"tamatar\",\n      \"quantity\": 1,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:21\"\n    },\n    {\n      \"name\": \"fresh coriander\",\n      \"local_name\": \"hara dhaniya\",\n      \"quantity\": null,\n      \"unit\": \"large handful\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:28\"\n    },\n    {\n      \"name\": \"mint leaves\",\n      \"local_name\": \"pudina\",\n      \"quantity\": null,\n      \"unit\": \"large handful\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:29\"\n    },\n    {\n      \"name\": \"carrot\",\n      \"local_name\": \"gajar\",\n      \"quantity\": 2,\n      \"unit\": \"medium sized\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"05:46\"\n    },\n    {\n      \"name\": \"French beans\",\n      \"local_name\": \"french beans\",\n      \"quantity\": 15,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"06:11\"\n    },\n    {\n      \"name\": \"cauliflower\",\n      \"local_name\": \"phool gobhi\",\n      \"quantity\": 0.5,\n      \"unit\": \"medium sized\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"06:28\"\n    },\n    {\n      \"name\": \"potato\",\n      \"local_name\": \"aloo\",\n      \"quantity\": 2,\n      \"unit\": \"medium sized\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"06:48\"\n    },\n    {\n      \"name\": \"oil\",\n      \"local_name\": \"tel\",\n      \"quantity\": \"3-4\",\n      \"unit\": \"tbsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"10:21\"\n    },\n    {\n      \"name\": \"turmeric powder\",\n      \"local_name\": \"haldi powder\",\n      \"quantity\": 0.25,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:01\"\n    },\n    {\n      \"name\": \"Kashmiri red chilli powder\",\n      \"local_name\": \"kashmiri lal mirch powder\",\n      \"quantity\": 1,\n      \"unit\": \"tbsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:03\"\n    },\n    {\n      \"name\": \"spicy red chilli powder\",\n      \"local_name\": \"teekhi lal mirch powder\",\n      \"quantity\": 1,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:05\"\n    },\n    {\n      \"name\": \"coriander powder\",\n      \"local_name\": \"dhaniya powder\",\n      \"quantity\": 2,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:08\"\n    },\n    {\n      \"name\": \"biryani masala\",\n      \"local_name\": \"biryani masala\",\n      \"quantity\": 1.5,\n      \"unit\": \"tbsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:09\"\n    },\n    {\n      \"name\": \"curd\",\n      \"local_name\": \"dahi\",\n      \"quantity\": 200,\n      \"unit\": \"g\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:42\"\n    },\n    {\n      \"name\": \"salt\",\n      \"local_name\": \"namak\",\n      \"quantity\": null,\n      \"unit\": \"to taste\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"11:53\"\n    },\n    {\n      \"name\": \"green peas\",\n      \"local_name\": \"hari matar\",\n      \"quantity\": 1,\n      \"unit\": \"cup\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"12:40\"\n    },\n    {\n      \"name\": \"whole spices\",\n      \"local_name\": \"khada masala\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"audio\",\n      \"first_seen\": \"14:13\"\n    },\n    {\n      \"name\": \"lemon juice\",\n      \"local_name\": \"nimbu ka ras\",\n      \"quantity\": 2,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"14:24\"\n    },\n    {\n      \"name\": \"ghee\",\n      \"local_name\": \"ghee\",\n      \"quantity\": 2,\n      \"unit\": \"tbsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"16:28\"\n    }\n  ],\n  \"equipment\": [\n    \"food chopper\",\n    \"mixing bowls\",\n    \"colander / sieve\",\n    \"heavy-bottom handi or kadai with lid\",\n    \"deep pot for boiling rice\",\n    \"slotted skimmer (jhara)\",\n    \"strainer\",\n    \"clean kitchen cloth\",\n    \"flat tawa\",\n    \"heavy weight (sil batta / mortar)\"\n  ],\n  \"steps\": [\n    {\n      \"n\": 1,\n      \"instruction\": \"Transfer the basmati rice to a large bowl, wash gently 3 to 5 times with water until the rinse water runs clear, then submerge in water and soak for 1 hour.\",\n      \"start\": \"01:30\",\n      \"end\": \"02:10\",\n      \"uses\": [\n        { \"ingredient\": \"basmati rice\", \"quantity\": 500, \"unit\": \"g\" },\n        { \"ingredient\": \"water\", \"quantity\": null, \"unit\": \"as needed\" }\n      ],\n      \"timer_seconds\": 3600,\n      \"doneness_cue\": \"Rinse water turns clear of excess loose starch.\",\n      \"parallel_with\": [2, 3, 4, 5, 6, 7],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 2,\n      \"instruction\": \"Roughly chop the onions, place them into an electric chopper, and chop until finely minced.\",\n      \"start\": \"03:04\",\n      \"end\": \"03:20\",\n      \"uses\": [\n        { \"ingredient\": \"onion\", \"quantity\": 6, \"unit\": \"medium sized\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Onions are uniformly finely chopped.\",\n      \"parallel_with\": [1],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 3,\n      \"instruction\": \"Add garlic cloves, ginger, and 3-4 green chillies to the chopper and mince finely.\",\n      \"start\": \"04:10\",\n      \"end\": \"04:20\",\n      \"uses\": [\n        { \"ingredient\": \"garlic\", \"quantity\": \"20-25\", \"unit\": \"cloves\" },\n        { \"ingredient\": \"ginger\", \"quantity\": 2, \"unit\": \"inch\" },\n        { \"ingredient\": \"green chilli\", \"quantity\": \"3-4\", \"unit\": \"piece\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Ginger, garlic, and chillies are finely minced.\",\n      \"parallel_with\": [1],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 4,\n      \"instruction\": \"Chop the tomato roughly and run it through the chopper until finely minced.\",\n      \"start\": \"04:21\",\n      \"end\": \"04:26\",\n      \"uses\": [\n        { \"ingredient\": \"tomato\", \"quantity\": 1, \"unit\": \"piece\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [1],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 5,\n      \"instruction\": \"Add a large handful each of fresh coriander and mint leaves into the chopper and pulse until finely chopped.\",\n      \"start\": \"04:27\",\n      \"end\": \"04:38\",\n      \"uses\": [\n        { \"ingredient\": \"fresh coriander\", \"quantity\": null, \"unit\": \"large handful\" },\n        { \"ingredient\": \"mint leaves\", \"quantity\": null, \"unit\": \"large handful\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [1],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 6,\n      \"instruction\": \"Peel and cut carrots into thick semi-circles. Trim and cut French beans into medium segments. Cut cauliflower into medium-sized florets and wash thoroughly.\",\n      \"start\": \"05:45\",\n      \"end\": \"06:47\",\n      \"uses\": [\n        { \"ingredient\": \"carrot\", \"quantity\": 2, \"unit\": \"medium sized\" },\n        { \"ingredient\": \"French beans\", \"quantity\": 15, \"unit\": \"piece\" },\n        { \"ingredient\": \"cauliflower\", \"quantity\": 0.5, \"unit\": \"medium sized\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Vegetables are cut into medium thick bite-sized pieces so they do not disintegrate during dum cooking.\",\n      \"parallel_with\": [1],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 7,\n      \"instruction\": \"Peel the potatoes, cut each into thick quarters, and place them in a bowl with water.\",\n      \"start\": \"06:48\",\n      \"end\": \"07:01\",\n      \"uses\": [\n        { \"ingredient\": \"potato\", \"quantity\": 2, \"unit\": \"medium sized\" },\n        { \"ingredient\": \"water\", \"quantity\": null, \"unit\": \"as needed\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [1],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 8,\n      \"instruction\": \"Heat 3-4 tbsp oil in a wide, heavy-bottomed handi.\",\n      \"start\": \"10:20\",\n      \"end\": \"10:24\",\n      \"uses\": [\n        { \"ingredient\": \"oil\", \"quantity\": \"3-4\", \"unit\": \"tbsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Oil is hot.\",\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 9,\n      \"instruction\": \"Add the chopped onions and sauté, stirring continuously, until they turn golden brown.\",\n      \"start\": \"10:25\",\n      \"end\": \"10:50\",\n      \"uses\": [\n        { \"ingredient\": \"onion\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Onions turn uniformly golden brown.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 10,\n      \"instruction\": \"Add the minced ginger-garlic-chilli mixture to the browned onions and sauté briefly until raw aroma dissipates.\",\n      \"start\": \"10:51\",\n      \"end\": \"10:56\",\n      \"uses\": [\n        { \"ingredient\": \"garlic\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"ginger\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"green chilli\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Raw smell of ginger and garlic fades.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 11,\n      \"instruction\": \"Lower the flame and add turmeric powder, Kashmiri red chilli powder, spicy red chilli powder, coriander powder, and biryani masala.\",\n      \"start\": \"10:57\",\n      \"end\": \"11:17\",\n      \"uses\": [\n        { \"ingredient\": \"turmeric powder\", \"quantity\": 0.25, \"unit\": \"tsp\" },\n        { \"ingredient\": \"Kashmiri red chilli powder\", \"quantity\": 1, \"unit\": \"tbsp\" },\n        { \"ingredient\": \"spicy red chilli powder\", \"quantity\": 1, \"unit\": \"tsp\" },\n        { \"ingredient\": \"coriander powder\", \"quantity\": 2, \"unit\": \"tsp\" },\n        { \"ingredient\": \"biryani masala\", \"quantity\": 1.5, \"unit\": \"tbsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 12,\n      \"instruction\": \"Add a splash of hot water, mix well, and cook the spices briefly so they do not burn.\",\n      \"start\": \"11:18\",\n      \"end\": \"11:35\",\n      \"uses\": [\n        { \"ingredient\": \"water\", \"quantity\": null, \"unit\": \"as needed\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Oil begins separating and aromatic fragrance releases.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 13,\n      \"instruction\": \"Reduce flame to low, add chopped tomato, whisked curd, and salt to taste. Turn heat back up and stir cook until curd and tomatoes lose their rawness.\",\n      \"start\": \"11:36\",\n      \"end\": \"12:05\",\n      \"uses\": [\n        { \"ingredient\": \"tomato\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"curd\", \"quantity\": 200, \"unit\": \"g\" },\n        { \"ingredient\": \"salt\", \"quantity\": null, \"unit\": \"to taste\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Rawness of tomatoes and curd is gone and masala is cohesive.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 14,\n      \"instruction\": \"Add the potato quarters to the masala, mix to coat well, cover with a lid, and cook for 4-5 minutes on medium heat.\",\n      \"start\": \"12:06\",\n      \"end\": \"12:35\",\n      \"uses\": [\n        { \"ingredient\": \"potato\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": 300,\n      \"doneness_cue\": \"Potatoes are roughly 60-70% cooked when pierced with a fork.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 15,\n      \"instruction\": \"Remove lid, add carrots, beans, cauliflower, green peas, and a portion of the chopped mint and coriander. Stir to combine.\",\n      \"start\": \"12:36\",\n      \"end\": \"12:51\",\n      \"uses\": [\n        { \"ingredient\": \"carrot\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"French beans\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"cauliflower\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"green peas\", \"quantity\": 1, \"unit\": \"cup\" },\n        { \"ingredient\": \"fresh coriander\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"mint leaves\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 16,\n      \"instruction\": \"Pour in hot water as needed to create a semi-thick coating gravy. Taste and adjust salt, stir once, spread the vegetable masala evenly at the bottom of the handi, turn off the flame, and cover with lid.\",\n      \"start\": \"12:52\",\n      \"end\": \"13:20\",\n      \"uses\": [\n        { \"ingredient\": \"water\", \"quantity\": null, \"unit\": \"as needed\" },\n        { \"ingredient\": \"salt\", \"quantity\": null, \"unit\": \"to taste\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"A thick, coating (latpati) consistency is achieved; do not overcook vegetables at this stage.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 17,\n      \"instruction\": \"In a separate large pot, bring plenty of water to a rolling boil.\",\n      \"start\": \"14:03\",\n      \"end\": \"14:09\",\n      \"uses\": [\n        { \"ingredient\": \"water\", \"quantity\": null, \"unit\": \"as needed\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Water is bubbling and at a rolling boil.\",\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 18,\n      \"instruction\": \"Add whole spices (cloves, cardamom, peppercorns, star anise, shahi jeera, cinnamon, bay leaf), 1 slit green chilli, 2 tsp lemon juice with the rind, and generous salt (enough to make the water taste salty like seawater).\",\n      \"start\": \"14:10\",\n      \"end\": \"14:39\",\n      \"uses\": [\n        { \"ingredient\": \"whole spices\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"green chilli\", \"quantity\": 1, \"unit\": \"piece\" },\n        { \"ingredient\": \"lemon juice\", \"quantity\": 2, \"unit\": \"tsp\" },\n        { \"ingredient\": \"salt\", \"quantity\": null, \"unit\": \"as needed\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Water boils vigorously and absorbs the aroma of the spices.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 19,\n      \"instruction\": \"Use a small strainer to scoop out and discard all whole spices and the chilli from the boiling water.\",\n      \"start\": \"15:00\",\n      \"end\": \"15:12\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Whole spices are completely removed from water.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 20,\n      \"instruction\": \"Drain the soaking water from the rice and gently add the rice into the rapidly boiling infused water. Stir once with a wooden spoon.\",\n      \"start\": \"15:13\",\n      \"end\": \"15:28\",\n      \"uses\": [\n        { \"ingredient\": \"basmati rice\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 21,\n      \"instruction\": \"Boil the rice for 4-5 minutes until the grains elongate and are 70-80% cooked.\",\n      \"start\": \"15:29\",\n      \"end\": \"16:02\",\n      \"uses\": [],\n      \"timer_seconds\": 300,\n      \"doneness_cue\": \"Grain breaks when pressed between fingers but retains a slight bite (kasar).\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 22,\n      \"instruction\": \"Turn off heat. Using a slotted skimmer, immediately lift the hot rice from the water and spread it evenly on top of the vegetable masala layer in the handi.\",\n      \"start\": \"16:03\",\n      \"end\": \"16:26\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"All rice is layered uniformly over the vegetables.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 23,\n      \"instruction\": \"Drizzle 2 tbsp melted ghee evenly over the rice, then scatter the remaining chopped fresh coriander and mint.\",\n      \"start\": \"16:27\",\n      \"end\": \"16:39\",\n      \"uses\": [\n        { \"ingredient\": \"ghee\", \"quantity\": 2, \"unit\": \"tbsp\" },\n        { \"ingredient\": \"fresh coriander\", \"quantity\": null, \"unit\": null },\n        { \"ingredient\": \"mint leaves\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 24,\n      \"instruction\": \"Wrap the lid securely in a clean cotton kitchen towel. Place the lid tightly onto the handi. Heat a flat tawa on the stove, transfer the sealed handi onto the tawa, and place a heavy stone weight on top of the lid.\",\n      \"start\": \"16:40\",\n      \"end\": \"17:00\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Towel absorbs steam preventing moisture droplets from dripping back onto rice.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 25,\n      \"instruction\": \"Cook on high flame for 5-7 minutes, then lower the heat and cook on dum for 15-20 minutes.\",\n      \"start\": \"17:01\",\n      \"end\": \"17:15\",\n      \"uses\": [],\n      \"timer_seconds\": 1500,\n      \"doneness_cue\": \"Pot is hot and steam is trapped within.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 26,\n      \"instruction\": \"Carefully remove the lid and insert the handle of a spoon straight down into the center to check the base for water.\",\n      \"start\": \"18:22\",\n      \"end\": \"18:39\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Spoon handle comes out clean with oil, showing no watery gravy remains at the bottom.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 27,\n      \"instruction\": \"Cover the handi again, turn off the flame, and let the biryani rest undisturbed for 20 to 25 minutes before serving.\",\n      \"start\": \"18:40\",\n      \"end\": \"19:05\",\n      \"uses\": [],\n      \"timer_seconds\": 1500,\n      \"doneness_cue\": \"Steam settles and rice grains firm up to prevent breaking during serving.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    }\n  ],\n  \"tips\": [\n    \"Soak basmati rice for at least 1 hour (up to 1.5 hours) for maximum grain elongation.\",\n    \"Do not overcook the mixed vegetables before dum cooking; they finish cooking and absorb flavours during the dum process.\",\n    \"Wrapping the lid in a clean kitchen towel absorbs condensing steam and prevents water from falling back onto the rice.\",\n    \"Always let the cooked biryani rest for 20-25 minutes off the heat so grains settle and don't break when scooped.\",\n    \"When serving, scoop from bottom to top to preserve separate layers of spiced rice and white rice rather than mixing everything like pulao.\"\n  ],\n  \"uncertain\": [\n    \"Total time estimated from 60 min soaking + ~30 min prep/cooking + ~25 min dum + 20-25 min resting.\",\n    \"Green chilli: 3-4 chopped in masala, 1 slit in boiling water.\",\n    \"Salt: added to taste in gravy, adjusted later, and added in unspecified quantity to rice boiling water.\"\n  ]\n}",
+          "refusal": null,
+          "reasoning": "**Analyzing Recipe Extraction**\n\nI'm currently focused on extracting the recipe data from the video. I've identified the dish as Veg Dum Biryani, narrated in Hinglish by Chef Sanjyot Keer, and the servings mentioned at 2:40 as 4. Now, the main challenge is to figure out the best method to parse the spoken recipe for each ingredient.\n\n\n**Calculating Recipe Duration**\n\nI've determined the recipe serves 4-5 people, sourced from the audio. I've also found the soaking time is one hour. Dum cooking takes about 25 minutes (5-7m high heat, 15-20m low). Resting is 20-25 minutes. Although total time isn't explicitly stated, I'm working to consolidate the durations. Now, I'm trying to quantify each ingredient. I've logged Basmati Rice at 500g and the quantity of onions, ginger, garlic, chilies, tomatoes, and other ingredients.\n\n\n**Quantifying Ingredient Details**\n\nI've made headway on the ingredient list. I've quantified potatoes as two medium-sized, oil at 3-4 tbsp, spices like turmeric powder at 1/4 tsp, and red chilli powder at 1 tbsp and 1 tsp for Kashmiri and spicy respectively. I've logged coriander and biryani masala, hot water as required, and curd at 200g. I also have the salt, green peas at 1 cup, and lemon juice at 2 tsp. I've also noted whole spices for boiling rice, like cloves, cardamom, peppercorns, star anise, shahi jeera, cinnamon, and bay leaf. Now, I'm noting the required equipment.\n\n\n**Listing Equipment Requirements**\n\nI've got the equipment list in good shape, including strainers and a kitchen towel. A flat tawa and a mortar are necessary too. I'm now working to map each equipment to the steps in the recipe.\n\n\n**Detailing Recipe Steps**\n\nI've moved on to meticulously logging each step. I've noted the sequence, timing, and actions, such as sautéing minced aromatics, adding spices, and incorporating vegetables. I'm focusing on the cooking stages, including how long each ingredient cooks for, and noting any heat adjustments, and consistencies. I'm taking extreme care to extract precise instructions from the narration.\n\n\n**Extracting Recipe Instructions**\n\nI'm now extracting the precise cooking steps for the rice. I've noted the specifics of boiling it with whole spices and slit green chili for flavor. The timing is crucial, so I'm logging how long to boil, drain, and layer the rice, and what it should look like. I'm also capturing the final dum cooking instructions, ensuring everything is as accurate as possible.\n\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "**Analyzing Recipe Extraction**\n\nI'm currently focused on extracting the recipe data from the video. I've identified the dish as Veg Dum Biryani, narrated in Hinglish by Chef Sanjyot Keer, and the servings mentioned at 2:40 as 4. Now, the main challenge is to figure out the best method to parse the spoken recipe for each ingredient.\n\n\n**Calculating Recipe Duration**\n\nI've determined the recipe serves 4-5 people, sourced from the audio. I've also found the soaking time is one hour. Dum cooking takes about 25 minutes (5-7m high heat, 15-20m low). Resting is 20-25 minutes. Although total time isn't explicitly stated, I'm working to consolidate the durations. Now, I'm trying to quantify each ingredient. I've logged Basmati Rice at 500g and the quantity of onions, ginger, garlic, chilies, tomatoes, and other ingredients.\n\n\n**Quantifying Ingredient Details**\n\nI've made headway on the ingredient list. I've quantified potatoes as two medium-sized, oil at 3-4 tbsp, spices like turmeric powder at 1/4 tsp, and red chilli powder at 1 tbsp and 1 tsp for Kashmiri and spicy respectively. I've logged coriander and biryani masala, hot water as required, and curd at 200g. I also have the salt, green peas at 1 cup, and lemon juice at 2 tsp. I've also noted whole spices for boiling rice, like cloves, cardamom, peppercorns, star anise, shahi jeera, cinnamon, and bay leaf. Now, I'm noting the required equipment.\n\n\n**Listing Equipment Requirements**\n\nI've got the equipment list in good shape, including strainers and a kitchen towel. A flat tawa and a mortar are necessary too. I'm now working to map each equipment to the steps in the recipe.\n\n\n**Detailing Recipe Steps**\n\nI've moved on to meticulously logging each step. I've noted the sequence, timing, and actions, such as sautéing minced aromatics, adding spices, and incorporating vegetables. I'm focusing on the cooking stages, including how long each ingredient cooks for, and noting any heat adjustments, and consistencies. I'm taking extreme care to extract precise instructions from the narration.\n\n\n**Extracting Recipe Instructions**\n\nI'm now extracting the precise cooking steps for the rice. I've noted the specifics of boiling it with whole spices and slit green chili for flavor. The timing is crucial, so I'm logging how long to boil, drain, and layer the rice, and what it should look like. I'm also capturing the final dum cooking instructions, ensuring everything is as accurate as possible.\n\n\n",
+              "format": "google-gemini-v1",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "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.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLWFpLXN0dWRpbyJ9",
+              "format": "google-gemini-v1",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 125586,
+      "completion_tokens": 8657,
+      "total_tokens": 134243,
+      "cost": 0.12665325,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 123936
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.12665325,
+        "upstream_inference_prompt_cost": 0.0941895,
+        "upstream_inference_completions_cost": 0.03246375
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2100,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "is_recipe": true,
+  "dish": "Veg Dum Biryani",
+  "language": "Hinglish",
+  "has_narration": true,
+  "n_ingredients": 25,
+  "n_ingredients_missing_or_estimated": 0,
+  "n_duplicate_ingredients": 0,
+  "n_ingredients_without_evidence": 0,
+  "n_non_food_in_ingredients": 0,
+  "n_steps": 27,
+  "n_steps_with_timestamps": 27,
+  "n_step_uses_unmatched": 0,
+  "n_timers": 5,
+  "n_uncertain": 3,
+  "result_file": "2026-12-08T11-08-06_eKVFofyojmQ_google-gemini-3.8-flash_default_p627a2d3f.json"
+}

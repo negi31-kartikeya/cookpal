@@ -1,0 +1,603 @@
+{
+  "run_id": "2026-12-08T11-08-06",
+  "video_id": "Mtrg3To4VCg",
+  "input_url": "https://www.youtube.com/watch?v=Mtrg3To4VCg",
+  "video_url": "https://www.youtube.com/watch?v=Mtrg3To4VCg",
+  "model": "google/gemini-3.8-flash",
+  "processing": "default",
+  "prompt_version": "627a2d3f",
+  "status": "ok",
+  "error": null,
+  "latency_s": 60.9,
+  "http_status": 200,
+  "generation_id": "gen-1796728087-z5NFiQ6lrGffnVlRTtQ5",
+  "provider": "Google AI Studio",
+  "finish_reason": "stop",
+  "recipe": {
+    "is_recipe": true,
+    "rejection_reason": null,
+    "dish": "Dal Tadka",
+    "language": "Hindi",
+    "has_narration": true,
+    "servings": {
+      "value": 4,
+      "source": "ai_estimate"
+    },
+    "total_time_minutes": null,
+    "ingredients": [
+      {
+        "name": "toor dal",
+        "local_name": "arhar dal",
+        "quantity": 0.5,
+        "unit": "cup",
+        "source": "on_screen",
+        "first_seen": "00:24"
+      },
+      {
+        "name": "cooking oil",
+        "local_name": "tel",
+        "quantity": 2,
+        "unit": "tbsp",
+        "source": "on_screen",
+        "first_seen": "00:50"
+      },
+      {
+        "name": "cumin seeds",
+        "local_name": "jeera",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "00:54"
+      },
+      {
+        "name": "bay leaves",
+        "local_name": "tejpatta",
+        "quantity": 2,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "00:57"
+      },
+      {
+        "name": "green chilli",
+        "local_name": "hari mirch",
+        "quantity": 3,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "00:59"
+      },
+      {
+        "name": "asafoetida",
+        "local_name": "hing",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "01:01"
+      },
+      {
+        "name": "garlic",
+        "local_name": "lahsun",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "01:09"
+      },
+      {
+        "name": "ginger",
+        "local_name": "adrak",
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "01:09"
+      },
+      {
+        "name": "curry leaves",
+        "local_name": "kadi patta",
+        "quantity": 12,
+        "unit": "piece",
+        "source": "on_screen",
+        "first_seen": "01:09"
+      },
+      {
+        "name": "onion",
+        "local_name": "pyaz",
+        "quantity": 0.5,
+        "unit": "cup",
+        "source": "on_screen",
+        "first_seen": "01:09"
+      },
+      {
+        "name": "tomato",
+        "local_name": "tamatar",
+        "quantity": 2,
+        "unit": "piece",
+        "source": "audio",
+        "first_seen": "01:09"
+      },
+      {
+        "name": "turmeric powder",
+        "local_name": "haldi",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "02:02"
+      },
+      {
+        "name": "red chilli powder",
+        "local_name": "lal mirch powder",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "02:04"
+      },
+      {
+        "name": "coriander powder",
+        "local_name": "dhaniya powder",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "02:06"
+      },
+      {
+        "name": "garam masala",
+        "local_name": null,
+        "quantity": 0.5,
+        "unit": "tsp",
+        "source": "on_screen",
+        "first_seen": "02:08"
+      },
+      {
+        "name": "water",
+        "local_name": "pani",
+        "quantity": 2.5,
+        "unit": "cup",
+        "source": "on_screen",
+        "first_seen": "02:30"
+      },
+      {
+        "name": "salt",
+        "local_name": "namak",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "source": "audio",
+        "first_seen": "02:37"
+      },
+      {
+        "name": "ghee",
+        "local_name": null,
+        "quantity": null,
+        "unit": null,
+        "source": "on_screen",
+        "first_seen": "03:47"
+      },
+      {
+        "name": "coriander leaves",
+        "local_name": "dhaniya patta",
+        "quantity": 0.25,
+        "unit": "cup",
+        "source": "on_screen",
+        "first_seen": "04:39"
+      }
+    ],
+    "equipment": [
+      "bowl",
+      "pressure cooker",
+      "tadka pan",
+      "tongs",
+      "small metal katori",
+      "charcoal"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "instruction": "Soak toor dal in water in a bowl for 15 minutes, then drain and wash thoroughly with fresh water.",
+        "start": "00:23",
+        "end": "00:48",
+        "uses": [
+          {
+            "ingredient": "toor dal",
+            "quantity": 0.5,
+            "unit": "cup"
+          }
+        ],
+        "timer_seconds": 900,
+        "doneness_cue": "Dal grains swell up slightly.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 2,
+        "instruction": "Heat cooking oil in a pressure cooker.",
+        "start": "00:50",
+        "end": "00:53",
+        "uses": [
+          {
+            "ingredient": "cooking oil",
+            "quantity": 2,
+            "unit": "tbsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Oil is hot.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 3,
+        "instruction": "Add cumin seeds, bay leaves, green chillies, and asafoetida. Stir briefly in hot oil.",
+        "start": "00:54",
+        "end": "01:07",
+        "uses": [
+          {
+            "ingredient": "cumin seeds",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "bay leaves",
+            "quantity": 2,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "green chilli",
+            "quantity": 3,
+            "unit": "piece"
+          },
+          {
+            "ingredient": "asafoetida",
+            "quantity": 0.25,
+            "unit": "tsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Cumin seeds splutter.",
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 4,
+        "instruction": "Add finely chopped garlic, ginger, and curry leaves. Sauté briefly.",
+        "start": "01:19",
+        "end": "01:29",
+        "uses": [
+          {
+            "ingredient": "garlic",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "ginger",
+            "quantity": 1,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "curry leaves",
+            "quantity": 12,
+            "unit": "piece"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Raw smell dissipates.",
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 5,
+        "instruction": "Add finely chopped onions and fry on medium flame until golden brown.",
+        "start": "01:30",
+        "end": "01:49",
+        "uses": [
+          {
+            "ingredient": "onion",
+            "quantity": 0.5,
+            "unit": "cup"
+          }
+        ],
+        "timer_seconds": 240,
+        "doneness_cue": "Onions turn golden brown.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 6,
+        "instruction": "Add finely chopped tomatoes and sauté for 1 to 2 minutes until soft.",
+        "start": "01:50",
+        "end": "02:00",
+        "uses": [
+          {
+            "ingredient": "tomato",
+            "quantity": 2,
+            "unit": "piece"
+          }
+        ],
+        "timer_seconds": 120,
+        "doneness_cue": "Tomatoes turn soft and mushy.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 7,
+        "instruction": "Add turmeric powder, red chilli powder, coriander powder, and garam masala. Mix and sauté until spices are cooked.",
+        "start": "02:01",
+        "end": "02:14",
+        "uses": [
+          {
+            "ingredient": "turmeric powder",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "red chilli powder",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "coriander powder",
+            "quantity": 0.5,
+            "unit": "tsp"
+          },
+          {
+            "ingredient": "garam masala",
+            "quantity": 0.5,
+            "unit": "tsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Spices are fragrant and blended with masala.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 8,
+        "instruction": "Add the soaked and drained toor dal. Sauté on low flame with the masala.",
+        "start": "02:15",
+        "end": "02:29",
+        "uses": [
+          {
+            "ingredient": "toor dal",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Dal is well coated in masala.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 9,
+        "instruction": "Pour in water and add salt. Stir well to combine.",
+        "start": "02:30",
+        "end": "02:45",
+        "uses": [
+          {
+            "ingredient": "water",
+            "quantity": 2.5,
+            "unit": "cup"
+          },
+          {
+            "ingredient": "salt",
+            "quantity": 1.5,
+            "unit": "tsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 10,
+        "instruction": "Close the pressure cooker lid and cook on medium flame for 6 whistles.",
+        "start": "02:46",
+        "end": "02:55",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "6 whistles.",
+        "parallel_with": [],
+        "source": "on_screen"
+      },
+      {
+        "n": 11,
+        "instruction": "Turn off the heat and allow the cooker to cool down completely and release pressure naturally before opening.",
+        "start": "02:56",
+        "end": "03:18",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": "Pressure has dropped completely.",
+        "parallel_with": [
+          12
+        ],
+        "source": "audio"
+      },
+      {
+        "n": 12,
+        "instruction": "Heat ghee in a tadka pan, add julienned ginger and sliced garlic, and fry until golden brown. Turn off heat.",
+        "start": "03:46",
+        "end": "04:15",
+        "uses": [
+          {
+            "ingredient": "ghee",
+            "quantity": 2,
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "ginger",
+            "quantity": 1,
+            "unit": "tbsp"
+          },
+          {
+            "ingredient": "garlic",
+            "quantity": 1,
+            "unit": "tbsp"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Garlic and ginger are crisp and golden brown.",
+        "parallel_with": [
+          11,
+          13
+        ],
+        "source": "audio"
+      },
+      {
+        "n": 13,
+        "instruction": "Hold a piece of charcoal with tongs over the gas flame and heat for 1.5 to 2 minutes until glowing red.",
+        "start": "04:17",
+        "end": "04:55",
+        "uses": [],
+        "timer_seconds": 120,
+        "doneness_cue": "Charcoal turns red hot.",
+        "parallel_with": [
+          12
+        ],
+        "source": "audio"
+      },
+      {
+        "n": 14,
+        "instruction": "Pour the fried ginger-garlic tadka and chopped coriander leaves into the cooked dal in the cooker.",
+        "start": "04:24",
+        "end": "04:46",
+        "uses": [
+          {
+            "ingredient": "coriander leaves",
+            "quantity": 0.25,
+            "unit": "cup"
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "visual"
+      },
+      {
+        "n": 15,
+        "instruction": "Place a small metal katori in the center of the dal, transfer the hot charcoal into it, drizzle a spoonful of ghee over the charcoal, and immediately seal the cooker lid.",
+        "start": "04:59",
+        "end": "05:18",
+        "uses": [
+          {
+            "ingredient": "ghee",
+            "quantity": null,
+            "unit": null
+          }
+        ],
+        "timer_seconds": null,
+        "doneness_cue": "Dense smoke begins to form.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 16,
+        "instruction": "Keep the cooker covered for 2 minutes to infuse the dal with smoky flavor, then open the lid and carefully remove the charcoal bowl.",
+        "start": "05:19",
+        "end": "05:28",
+        "uses": [],
+        "timer_seconds": 120,
+        "doneness_cue": "Dal absorbs the smoky aroma.",
+        "parallel_with": [],
+        "source": "audio"
+      },
+      {
+        "n": 17,
+        "instruction": "Stir the dal thoroughly and serve hot.",
+        "start": "05:29",
+        "end": "05:43",
+        "uses": [],
+        "timer_seconds": null,
+        "doneness_cue": null,
+        "parallel_with": [],
+        "source": "visual"
+      }
+    ],
+    "tips": [
+      "Soak the toor dal for 15 minutes before cooking so it softens faster and saves cooking time and fuel.",
+      "If the dal thickens after cooling, adjust the consistency by stirring in some hot water.",
+      "For restaurant-style presentation, prepare an extra tadka with ghee, dried red chillies, garlic, and a pinch of red chilli powder to drizzle on top right before serving."
+    ],
+    "uncertain": [
+      "Servings estimated based on 1/2 cup dry toor dal yielding around 3-4 servings.",
+      "Garlic: 1 tsp chopped in gravy, 1 tbsp sliced in tadka.",
+      "Ginger: 1 tsp chopped in gravy, 1 tbsp julienned in tadka.",
+      "Ghee: 2 tbsp used in tadka, amount drizzled onto hot charcoal for dhungar smoking not specified."
+    ]
+  },
+  "prompt_tokens": 38156,
+  "completion_tokens": 6753,
+  "cost_usd": 0.05394075,
+  "cost_source": "usage",
+  "raw_response": {
+    "id": "gen-1796728087-z5NFiQ6lrGffnVlRTtQ5",
+    "object": "chat.completion",
+    "created": 1796728087,
+    "model": "google/gemini-3.8-flash",
+    "provider": "Google AI Studio",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "STOP",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"is_recipe\": true,\n  \"rejection_reason\": null,\n  \"dish\": \"Dal Tadka\",\n  \"language\": \"Hindi\",\n  \"has_narration\": true,\n  \"servings\": {\n    \"value\": 4,\n    \"source\": \"ai_estimate\"\n  },\n  \"total_time_minutes\": null,\n  \"ingredients\": [\n    {\n      \"name\": \"toor dal\",\n      \"local_name\": \"arhar dal\",\n      \"quantity\": 0.5,\n      \"unit\": \"cup\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:24\"\n    },\n    {\n      \"name\": \"cooking oil\",\n      \"local_name\": \"tel\",\n      \"quantity\": 2,\n      \"unit\": \"tbsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:50\"\n    },\n    {\n      \"name\": \"cumin seeds\",\n      \"local_name\": \"jeera\",\n      \"quantity\": 0.5,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:54\"\n    },\n    {\n      \"name\": \"bay leaves\",\n      \"local_name\": \"tejpatta\",\n      \"quantity\": 2,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:57\"\n    },\n    {\n      \"name\": \"green chilli\",\n      \"local_name\": \"hari mirch\",\n      \"quantity\": 3,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"00:59\"\n    },\n    {\n      \"name\": \"asafoetida\",\n      \"local_name\": \"hing\",\n      \"quantity\": 0.25,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:01\"\n    },\n    {\n      \"name\": \"garlic\",\n      \"local_name\": \"lahsun\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:09\"\n    },\n    {\n      \"name\": \"ginger\",\n      \"local_name\": \"adrak\",\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:09\"\n    },\n    {\n      \"name\": \"curry leaves\",\n      \"local_name\": \"kadi patta\",\n      \"quantity\": 12,\n      \"unit\": \"piece\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:09\"\n    },\n    {\n      \"name\": \"onion\",\n      \"local_name\": \"pyaz\",\n      \"quantity\": 0.5,\n      \"unit\": \"cup\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"01:09\"\n    },\n    {\n      \"name\": \"tomato\",\n      \"local_name\": \"tamatar\",\n      \"quantity\": 2,\n      \"unit\": \"piece\",\n      \"source\": \"audio\",\n      \"first_seen\": \"01:09\"\n    },\n    {\n      \"name\": \"turmeric powder\",\n      \"local_name\": \"haldi\",\n      \"quantity\": 0.5,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"02:02\"\n    },\n    {\n      \"name\": \"red chilli powder\",\n      \"local_name\": \"lal mirch powder\",\n      \"quantity\": 0.5,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"02:04\"\n    },\n    {\n      \"name\": \"coriander powder\",\n      \"local_name\": \"dhaniya powder\",\n      \"quantity\": 0.5,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"02:06\"\n    },\n    {\n      \"name\": \"garam masala\",\n      \"local_name\": null,\n      \"quantity\": 0.5,\n      \"unit\": \"tsp\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"02:08\"\n    },\n    {\n      \"name\": \"water\",\n      \"local_name\": \"pani\",\n      \"quantity\": 2.5,\n      \"unit\": \"cup\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"02:30\"\n    },\n    {\n      \"name\": \"salt\",\n      \"local_name\": \"namak\",\n      \"quantity\": 1.5,\n      \"unit\": \"tsp\",\n      \"source\": \"audio\",\n      \"first_seen\": \"02:37\"\n    },\n    {\n      \"name\": \"ghee\",\n      \"local_name\": null,\n      \"quantity\": null,\n      \"unit\": null,\n      \"source\": \"on_screen\",\n      \"first_seen\": \"03:47\"\n    },\n    {\n      \"name\": \"coriander leaves\",\n      \"local_name\": \"dhaniya patta\",\n      \"quantity\": 0.25,\n      \"unit\": \"cup\",\n      \"source\": \"on_screen\",\n      \"first_seen\": \"04:39\"\n    }\n  ],\n  \"equipment\": [\n    \"bowl\",\n    \"pressure cooker\",\n    \"tadka pan\",\n    \"tongs\",\n    \"small metal katori\",\n    \"charcoal\"\n  ],\n  \"steps\": [\n    {\n      \"n\": 1,\n      \"instruction\": \"Soak toor dal in water in a bowl for 15 minutes, then drain and wash thoroughly with fresh water.\",\n      \"start\": \"00:23\",\n      \"end\": \"00:48\",\n      \"uses\": [\n        { \"ingredient\": \"toor dal\", \"quantity\": 0.5, \"unit\": \"cup\" }\n      ],\n      \"timer_seconds\": 900,\n      \"doneness_cue\": \"Dal grains swell up slightly.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 2,\n      \"instruction\": \"Heat cooking oil in a pressure cooker.\",\n      \"start\": \"00:50\",\n      \"end\": \"00:53\",\n      \"uses\": [\n        { \"ingredient\": \"cooking oil\", \"quantity\": 2, \"unit\": \"tbsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Oil is hot.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 3,\n      \"instruction\": \"Add cumin seeds, bay leaves, green chillies, and asafoetida. Stir briefly in hot oil.\",\n      \"start\": \"00:54\",\n      \"end\": \"01:07\",\n      \"uses\": [\n        { \"ingredient\": \"cumin seeds\", \"quantity\": 0.5, \"unit\": \"tsp\" },\n        { \"ingredient\": \"bay leaves\", \"quantity\": 2, \"unit\": \"piece\" },\n        { \"ingredient\": \"green chilli\", \"quantity\": 3, \"unit\": \"piece\" },\n        { \"ingredient\": \"asafoetida\", \"quantity\": 0.25, \"unit\": \"tsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Cumin seeds splutter.\",\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 4,\n      \"instruction\": \"Add finely chopped garlic, ginger, and curry leaves. Sauté briefly.\",\n      \"start\": \"01:19\",\n      \"end\": \"01:29\",\n      \"uses\": [\n        { \"ingredient\": \"garlic\", \"quantity\": 1, \"unit\": \"tsp\" },\n        { \"ingredient\": \"ginger\", \"quantity\": 1, \"unit\": \"tsp\" },\n        { \"ingredient\": \"curry leaves\", \"quantity\": 12, \"unit\": \"piece\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Raw smell dissipates.\",\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 5,\n      \"instruction\": \"Add finely chopped onions and fry on medium flame until golden brown.\",\n      \"start\": \"01:30\",\n      \"end\": \"01:49\",\n      \"uses\": [\n        { \"ingredient\": \"onion\", \"quantity\": 0.5, \"unit\": \"cup\" }\n      ],\n      \"timer_seconds\": 240,\n      \"doneness_cue\": \"Onions turn golden brown.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 6,\n      \"instruction\": \"Add finely chopped tomatoes and sauté for 1 to 2 minutes until soft.\",\n      \"start\": \"01:50\",\n      \"end\": \"02:00\",\n      \"uses\": [\n        { \"ingredient\": \"tomato\", \"quantity\": 2, \"unit\": \"piece\" }\n      ],\n      \"timer_seconds\": 120,\n      \"doneness_cue\": \"Tomatoes turn soft and mushy.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 7,\n      \"instruction\": \"Add turmeric powder, red chilli powder, coriander powder, and garam masala. Mix and sauté until spices are cooked.\",\n      \"start\": \"02:01\",\n      \"end\": \"02:14\",\n      \"uses\": [\n        { \"ingredient\": \"turmeric powder\", \"quantity\": 0.5, \"unit\": \"tsp\" },\n        { \"ingredient\": \"red chilli powder\", \"quantity\": 0.5, \"unit\": \"tsp\" },\n        { \"ingredient\": \"coriander powder\", \"quantity\": 0.5, \"unit\": \"tsp\" },\n        { \"ingredient\": \"garam masala\", \"quantity\": 0.5, \"unit\": \"tsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Spices are fragrant and blended with masala.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 8,\n      \"instruction\": \"Add the soaked and drained toor dal. Sauté on low flame with the masala.\",\n      \"start\": \"02:15\",\n      \"end\": \"02:29\",\n      \"uses\": [\n        { \"ingredient\": \"toor dal\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Dal is well coated in masala.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 9,\n      \"instruction\": \"Pour in water and add salt. Stir well to combine.\",\n      \"start\": \"02:30\",\n      \"end\": \"02:45\",\n      \"uses\": [\n        { \"ingredient\": \"water\", \"quantity\": 2.5, \"unit\": \"cup\" },\n        { \"ingredient\": \"salt\", \"quantity\": 1.5, \"unit\": \"tsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 10,\n      \"instruction\": \"Close the pressure cooker lid and cook on medium flame for 6 whistles.\",\n      \"start\": \"02:46\",\n      \"end\": \"02:55\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"6 whistles.\",\n      \"parallel_with\": [],\n      \"source\": \"on_screen\"\n    },\n    {\n      \"n\": 11,\n      \"instruction\": \"Turn off the heat and allow the cooker to cool down completely and release pressure naturally before opening.\",\n      \"start\": \"02:56\",\n      \"end\": \"03:18\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Pressure has dropped completely.\",\n      \"parallel_with\": [12],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 12,\n      \"instruction\": \"Heat ghee in a tadka pan, add julienned ginger and sliced garlic, and fry until golden brown. Turn off heat.\",\n      \"start\": \"03:46\",\n      \"end\": \"04:15\",\n      \"uses\": [\n        { \"ingredient\": \"ghee\", \"quantity\": 2, \"unit\": \"tbsp\" },\n        { \"ingredient\": \"ginger\", \"quantity\": 1, \"unit\": \"tbsp\" },\n        { \"ingredient\": \"garlic\", \"quantity\": 1, \"unit\": \"tbsp\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Garlic and ginger are crisp and golden brown.\",\n      \"parallel_with\": [11, 13],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 13,\n      \"instruction\": \"Hold a piece of charcoal with tongs over the gas flame and heat for 1.5 to 2 minutes until glowing red.\",\n      \"start\": \"04:17\",\n      \"end\": \"04:55\",\n      \"uses\": [],\n      \"timer_seconds\": 120,\n      \"doneness_cue\": \"Charcoal turns red hot.\",\n      \"parallel_with\": [12],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 14,\n      \"instruction\": \"Pour the fried ginger-garlic tadka and chopped coriander leaves into the cooked dal in the cooker.\",\n      \"start\": \"04:24\",\n      \"end\": \"04:46\",\n      \"uses\": [\n        { \"ingredient\": \"coriander leaves\", \"quantity\": 0.25, \"unit\": \"cup\" }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    },\n    {\n      \"n\": 15,\n      \"instruction\": \"Place a small metal katori in the center of the dal, transfer the hot charcoal into it, drizzle a spoonful of ghee over the charcoal, and immediately seal the cooker lid.\",\n      \"start\": \"04:59\",\n      \"end\": \"05:18\",\n      \"uses\": [\n        { \"ingredient\": \"ghee\", \"quantity\": null, \"unit\": null }\n      ],\n      \"timer_seconds\": null,\n      \"doneness_cue\": \"Dense smoke begins to form.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 16,\n      \"instruction\": \"Keep the cooker covered for 2 minutes to infuse the dal with smoky flavor, then open the lid and carefully remove the charcoal bowl.\",\n      \"start\": \"05:19\",\n      \"end\": \"05:28\",\n      \"uses\": [],\n      \"timer_seconds\": 120,\n      \"doneness_cue\": \"Dal absorbs the smoky aroma.\",\n      \"parallel_with\": [],\n      \"source\": \"audio\"\n    },\n    {\n      \"n\": 17,\n      \"instruction\": \"Stir the dal thoroughly and serve hot.\",\n      \"start\": \"05:29\",\n      \"end\": \"05:43\",\n      \"uses\": [],\n      \"timer_seconds\": null,\n      \"doneness_cue\": null,\n      \"parallel_with\": [],\n      \"source\": \"visual\"\n    }\n  ],\n  \"tips\": [\n    \"Soak the toor dal for 15 minutes before cooking so it softens faster and saves cooking time and fuel.\",\n    \"If the dal thickens after cooling, adjust the consistency by stirring in some hot water.\",\n    \"For restaurant-style presentation, prepare an extra tadka with ghee, dried red chillies, garlic, and a pinch of red chilli powder to drizzle on top right before serving.\"\n  ],\n  \"uncertain\": [\n    \"Servings estimated based on 1/2 cup dry toor dal yielding around 3-4 servings.\",\n    \"Garlic: 1 tsp chopped in gravy, 1 tbsp sliced in tadka.\",\n    \"Ginger: 1 tsp chopped in gravy, 1 tbsp julienned in tadka.\",\n    \"Ghee: 2 tbsp used in tadka, amount drizzled onto hot charcoal for dhungar smoking not specified.\"\n  ]\n}",
+          "refusal": null,
+          "reasoning": "**Extracting Recipe Details**\n\nI'm currently focused on extracting the recipe details for Dal Tadka. I've noted the dish's name, language (Hindi), and the presence of narration. I've started the process by watching the video, and I've already captured the first ingredient and quantity: Toor dal, 1/2 cup at the 00:24 timestamp.\n\n\n**Adding Ingredient Details**\n\nI've moved on to capturing the ingredients and their quantities for the Dal Tadka recipe. I've noted that we soak Toor dal for 15 minutes, wash it, and I've now recorded Cooking oil (2 tbsp), Cumin seeds (1/2 tsp), Bay leaves (2), Green chilies (3), and Hing (1/4 tsp). I'm carefully transcribing the on-screen text and audio to ensure accuracy. I'm taking care to describe how each measurement is described in the video. Next, I'll record the ingredients for the tadka.\n\n\n**Recording Ingredient Details**\n\nI've just added several more ingredients and their measurements to my notes for the Dal Tadka recipe, including ginger (1 tbsp), garlic (1 tbsp), tomatoes (2 medium, chopped), onions (1/2 cup), curry leaves (12), turmeric powder (1/2 tsp), red chilli powder (1/2 tsp), coriander powder (1/2 tsp), garam masala (1/2 tsp), water (2.5 cups), and salt (to taste or 1.5 tsp). I've noted the cooking instructions too!\n\n\n**Finalizing Recipe Steps**\n\nI'm now detailing the final steps, focusing on cooling, opening the cooker, and preparing the tadka. I've recorded Ghee (2 tbsp), julienned ginger (1 tbsp), and julienned garlic (1 tbsp) for the tadka. I'm also capturing the details of the charcoal smoking process (\"dhungar\"), including the addition of fresh coriander leaves, and a final optional tadka with dried red chilies for serving guests.\n\n\n**Refining Ingredient Amounts**\n\nI'm now carefully verifying the ingredient quantities and considering how to represent multiple uses of the same ingredient. I'm focusing on consolidating amounts whenever possible and following the rules for handling different forms or uses of the same item. I'm noting the specific timestamps and audio to accurately capture each instance.\n\n\n**Clarifying Ingredient Usage**\n\nI'm now carefully differentiating the various preparations of ingredients for clarity. I'm noting specific usages like \"chopped\" versus \"julienned\" garlic, in line with Rule 3. I'm recording amounts for garlic and ginger with notes on their preparation and different usage locations in the recipe. I'm also capturing amounts for ghee in the tadka and for charcoal smoking, making sure to capture the approximate amounts for the charcoal process.\n\n\n**Analyzing Ingredient Counts**\n\nI'm now focusing on clarifying whether the ghee used for charcoal smoking should be included in the total ingredient count. I've realized, according to the rules, that since it's used for smoking but not consumed directly, it should not be listed with other ingredients! I'm now listing the ghee for the tadka and charcoal separately for clarity. Also, I'm noting the instructions for salt as \"swad ke anusar\" and 1.5 tsp.\n\n\n**Verifying Ingredient Details**\n\nI'm now carefully resolving discrepancies in ingredient quantities and units, especially for salt and onions, and I'm cross-referencing audio and on-screen text to confirm the correct representation for each. I'm prioritizing accuracy based on the on-screen text and audio. I've noted that the recipe provides both \"to taste\" and a specific amount. I'm verifying tomato quantities, and recording the various spice amounts. I'm clarifying the coriander and curry leaf measurements to ensure clarity. I'm noting \"dher sara\" for coriander leaves. I'm also capturing charcoal information.\n\n\n",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "**Extracting Recipe Details**\n\nI'm currently focused on extracting the recipe details for Dal Tadka. I've noted the dish's name, language (Hindi), and the presence of narration. I've started the process by watching the video, and I've already captured the first ingredient and quantity: Toor dal, 1/2 cup at the 00:24 timestamp.\n\n\n**Adding Ingredient Details**\n\nI've moved on to capturing the ingredients and their quantities for the Dal Tadka recipe. I've noted that we soak Toor dal for 15 minutes, wash it, and I've now recorded Cooking oil (2 tbsp), Cumin seeds (1/2 tsp), Bay leaves (2), Green chilies (3), and Hing (1/4 tsp). I'm carefully transcribing the on-screen text and audio to ensure accuracy. I'm taking care to describe how each measurement is described in the video. Next, I'll record the ingredients for the tadka.\n\n\n**Recording Ingredient Details**\n\nI've just added several more ingredients and their measurements to my notes for the Dal Tadka recipe, including ginger (1 tbsp), garlic (1 tbsp), tomatoes (2 medium, chopped), onions (1/2 cup), curry leaves (12), turmeric powder (1/2 tsp), red chilli powder (1/2 tsp), coriander powder (1/2 tsp), garam masala (1/2 tsp), water (2.5 cups), and salt (to taste or 1.5 tsp). I've noted the cooking instructions too!\n\n\n**Finalizing Recipe Steps**\n\nI'm now detailing the final steps, focusing on cooling, opening the cooker, and preparing the tadka. I've recorded Ghee (2 tbsp), julienned ginger (1 tbsp), and julienned garlic (1 tbsp) for the tadka. I'm also capturing the details of the charcoal smoking process (\"dhungar\"), including the addition of fresh coriander leaves, and a final optional tadka with dried red chilies for serving guests.\n\n\n**Refining Ingredient Amounts**\n\nI'm now carefully verifying the ingredient quantities and considering how to represent multiple uses of the same ingredient. I'm focusing on consolidating amounts whenever possible and following the rules for handling different forms or uses of the same item. I'm noting the specific timestamps and audio to accurately capture each instance.\n\n\n**Clarifying Ingredient Usage**\n\nI'm now carefully differentiating the various preparations of ingredients for clarity. I'm noting specific usages like \"chopped\" versus \"julienned\" garlic, in line with Rule 3. I'm recording amounts for garlic and ginger with notes on their preparation and different usage locations in the recipe. I'm also capturing amounts for ghee in the tadka and for charcoal smoking, making sure to capture the approximate amounts for the charcoal process.\n\n\n**Analyzing Ingredient Counts**\n\nI'm now focusing on clarifying whether the ghee used for charcoal smoking should be included in the total ingredient count. I've realized, according to the rules, that since it's used for smoking but not consumed directly, it should not be listed with other ingredients! I'm now listing the ghee for the tadka and charcoal separately for clarity. Also, I'm noting the instructions for salt as \"swad ke anusar\" and 1.5 tsp.\n\n\n**Verifying Ingredient Details**\n\nI'm now carefully resolving discrepancies in ingredient quantities and units, especially for salt and onions, and I'm cross-referencing audio and on-screen text to confirm the correct representation for each. I'm prioritizing accuracy based on the on-screen text and audio. I've noted that the recipe provides both \"to taste\" and a specific amount. I'm verifying tomato quantities, and recording the various spice amounts. I'm clarifying the coriander and curry leaf measurements to ensure clarity. I'm noting \"dher sara\" for coriander leaves. I'm also capturing charcoal information.\n\n\n",
+              "format": "google-gemini-v1",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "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.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjgtZmxhc2gtMjAyNjA5MDJ8Z29vZ2xlLWFpLXN0dWRpbyJ9",
+              "format": "google-gemini-v1",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 38156,
+      "completion_tokens": 6753,
+      "total_tokens": 44909,
+      "cost": 0.05394075,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 36506
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.05394075,
+        "upstream_inference_prompt_cost": 0.028617,
+        "upstream_inference_completions_cost": 0.02532375
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2636,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "is_recipe": true,
+  "dish": "Dal Tadka",
+  "language": "Hindi",
+  "has_narration": true,
+  "n_ingredients": 19,
+  "n_ingredients_missing_or_estimated": 0,
+  "n_duplicate_ingredients": 0,
+  "n_ingredients_without_evidence": 0,
+  "n_non_food_in_ingredients": 0,
+  "n_steps": 17,
+  "n_steps_with_timestamps": 17,
+  "n_step_uses_unmatched": 0,
+  "n_timers": 5,
+  "n_uncertain": 4,
+  "result_file": "2026-12-08T11-08-06_Mtrg3To4VCg_google-gemini-3.8-flash_default_p627a2d3f.json"
+}
