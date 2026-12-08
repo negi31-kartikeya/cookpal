@@ -4,6 +4,7 @@
 import { test, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
+import { PROMPT_VERSION } from "../src/prompts/extract.js";
 import { fakeKV, installFakeFetch, silenceLogs, youtubeItem, modelAnswer, jsonResponse } from "./helpers.js";
 
 const ID = "Mtrg3To4VCg";
@@ -89,7 +90,7 @@ test("fresh extraction: streams status → video → recipe, caches it and recor
   assert.equal(done.video.id, ID);
   assert.equal(done.extraction.cost_usd, 0.05);
 
-  assert.ok(env.KV.store.has(`recipe:v1:${ID}`), "recipe cached");
+  assert.ok(env.KV.store.has(`recipe:${PROMPT_VERSION}:${ID}`), "recipe cached");
   assert.equal(Number(env.KV.store.get(`spend:${TODAY}`)), 0.0502, "pre-check + extraction cost recorded");
   assert.equal(JSON.stringify(events).includes("test-"), false, "no keys in the stream");
 });
@@ -175,7 +176,7 @@ test("a failed extraction reports an error and still records what it cost", asyn
   const events = await postRecipe();
   assert.equal(last(events).error.code, "upstream_error");
   assert.equal(Number(env.KV.store.get(`spend:${TODAY}`)), 0.0702);
-  assert.equal(env.KV.store.has(`recipe:v1:${ID}`), false, "failures are not cached");
+  assert.equal(env.KV.store.has(`recipe:${PROMPT_VERSION}:${ID}`), false, "failures are not cached");
 });
 
 test("pre-check rejections come through the stream as error events", async () => {

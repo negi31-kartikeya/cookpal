@@ -2,7 +2,7 @@
 // Bump PROMPT_VERSION whenever the prompt or the recipe shape changes: it is part
 // of the KV cache key, so old cached recipes are not served for the new shape.
 
-export const PROMPT_VERSION = "v1";
+export const PROMPT_VERSION = "v2";
 
 const MAX_DESCRIPTION_CHARS = 4000;
 
@@ -93,9 +93,9 @@ Rules
 7. "To taste" or "as needed" is not missing: set quantity null, unit "to taste", and source to where it was said or shown.
 8. If you estimate anything (a quantity, servings, a time), set source to "ai_estimate" and add a line to uncertain saying what you estimated and why.
 9. One action per step, written as a short instruction in plain English, even if the video is in Hindi or Hinglish.
-10. timer_seconds only when a duration is said or shown ("cook for 5 minutes" = 300). Otherwise null. Pressure-cooker whistles are not a duration: put them in doneness_cue (e.g. "3 whistles").
+10. timer_seconds only when a duration is said or shown ("cook for 5 minutes" = 300). Otherwise null. If a range is given ("3 to 4 minutes"), use the lower bound (180) so the timer tells the cook when to start checking, and keep the range in the instruction text. Pressure-cooker whistles are not a duration: put them in doneness_cue (e.g. "3 whistles").
 11. doneness_cue is the sensory sign that the step is done: colour, smell, texture, oil separating, whistles. null if the video gives none.
-12. parallel_with lists step numbers that can be done at the same time as this one (e.g. chop tomatoes while onions fry). Empty array otherwise.
+12. parallel_with lists step numbers that can be done at the same time as this one (e.g. chop tomatoes while onions fry). If two steps overlap in time in the video (one starts before the other ends), list each in the other's parallel_with. Empty array otherwise.
 13. Timestamps must point to where the step actually happens in the video, not where it is mentioned in an intro or summary.
 14. If the video shows several dishes, extract only the main one and add a line to uncertain naming the dishes you skipped.
 15. Put anything you could not determine reliably in uncertain, one short line each.`;
