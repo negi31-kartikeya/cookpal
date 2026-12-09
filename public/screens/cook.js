@@ -11,6 +11,8 @@ import { keepScreenOn, releaseScreen } from "../lib/wakelock.js";
 import { servingsFactor, scaleQuantity, factorFor, formatAmount } from "../lib/scale.js";
 import * as timers from "../lib/timers.js";
 import { loadEntry } from "./recipe.js";
+import { stepText, useAmount } from "../lib/stepText.js";
+import { tidyText } from "../lib/text.js";
 import { currentRecipe, ensureAdaptation } from "../lib/adapt.js";
 
 const CLIP_LEAD_IN_S = 2; // start a little early; timestamps are approximate
@@ -57,14 +59,14 @@ export async function render(root, ctx, videoId, stepNumber) {
           ${step.adapted
             ? html`<p class="adapted-step"><span class="badge badge-adapted">Changed for you: ${step.adapted.request}</span> Not tested: taste as you go.</p>`
             : ""}
-          <h1 class="instruction ${step.instruction.length > 100 ? "is-long" : ""}">${step.instruction}</h1>
+          <h1 class="instruction ${stepText(step, recipe).length > 100 ? "is-long" : ""}">${stepText(step, recipe)}</h1>
 
           ${step.uses.length ? usesList(step, recipe, factor, target) : ""}
-          ${factor !== 1 && step.uses.length && AMOUNT_IN_TEXT.test(step.instruction)
+          ${factor !== 1 && step.uses.length && AMOUNT_IN_TEXT.test(stepText(step, recipe))
             ? html`<p class="numbers-note">Numbers in the sentence above are from the video (for ${base}). Use the amounts in the list, scaled for ${target}.</p>`
             : ""}
 
-          ${step.doneness_cue ? html`<p class="cue"><span class="cue-label">Done when:</span> ${step.doneness_cue}</p>` : ""}
+          ${step.doneness_cue ? html`<p class="cue"><span class="cue-label">Done when:</span> ${tidyText(step.doneness_cue)}</p>` : ""}
 
           <div id="timer-slot"></div>
 
@@ -145,9 +147,8 @@ function usesList(step, recipe, factor, target) {
       <p class="uses-label">${factor !== 1 ? `Add (for ${target})` : "Add"}</p>
       <ul>
         ${step.uses.map((use) => {
-          const amount =
-            formatAmount(scaleQuantity(use.quantity, factorFor(use.ingredient, factor)), use.unit, { round: factor !== 1 }) ??
-            null;
+          const { quantity, unit } = useAmount(use, recipe); // older cached recipes may lack the step's amount
+          const amount = formatAmount(scaleQuantity(quantity, factorFor(use.ingredient, factor)), unit, { round: factor !== 1 }) ?? null;
           const localName = local.get(use.ingredient);
           return html`<li>
             <span class="use-amount ${amount ? "" : "is-missing"}">${amount ?? "amount not stated"}</span>
@@ -200,7 +201,7 @@ function parallelHints(step, recipe, videoId) {
   return html`<div class="meanwhile">
     <p class="meanwhile-label">Meanwhile you can do</p>
     ${others.map(
-      (s) => html`<a href="#/r/${videoId}/cook/${s.n}">Step ${s.n}: ${s.instruction}</a>`,
+      (s) => html`<a href="#/r/${videoId}/cook/${s.n}">Step ${s.n}: ${stepText(s, recipe)}</a>`,
     )}
   </div>`;
 }

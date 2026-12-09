@@ -16,6 +16,8 @@ import { loadRecipeEntry } from "./cache.js";
 import { getCachedAdaptation } from "./adapt.js";
 import { checkBudget, recordSpend, claimChatSlot } from "./guard.js";
 import { servingsFactor, scaleQuantity, factorFor, formatAmount } from "../public/lib/scale.js";
+import { stepText } from "../public/lib/stepText.js";
+import { tidyText } from "../public/lib/text.js";
 
 const MAX_TURNS = 6; // recent messages sent to the model
 const MAX_MESSAGE_CHARS = 600;
@@ -94,10 +96,10 @@ export function buildContext(entry, step, servings) {
     equipment: recipe.equipment,
     steps: recipe.steps.map((s) => ({
       n: s.n,
-      instruction: s.instruction,
+      instruction: stepText(s, recipe), // repaired if an older cached recipe leaked "null" into it
       uses: s.uses.map((u) => ({ ingredient: u.ingredient, ...amounts(u.ingredient, local.get(u.ingredient), u.quantity, u.unit) })),
       timer_seconds: s.timer_seconds,
-      doneness_cue: s.doneness_cue,
+      doneness_cue: s.doneness_cue ? tidyText(s.doneness_cue) : null,
       at: clock(s.start_s),
     })),
     tips: recipe.tips,
@@ -109,7 +111,7 @@ export function buildContext(entry, step, servings) {
 // Keep only evidence that exists in the recipe; no evidence → general knowledge.
 export function checkReply(data, entry) {
   const { recipe, video } = entry;
-  const answer = typeof data?.answer === "string" ? data.answer.trim().slice(0, MAX_ANSWER_CHARS) : "";
+  const answer = typeof data?.answer === "string" ? tidyText(data.answer.trim()).slice(0, MAX_ANSWER_CHARS) : "";
   if (!answer) throw errors.upstream("answer that");
 
   const steps = [...new Set((Array.isArray(data.steps) ? data.steps : []).map(Number))]

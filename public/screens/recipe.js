@@ -10,6 +10,8 @@ import { getRecipe } from "../lib/api.js";
 import { session } from "../lib/store.js";
 import { servingsFactor, scaleQuantity, scalingTip, factorFor, formatAmount } from "../lib/scale.js";
 import { CHANGES, currentRecipe, ensureAdaptation, retryAdaptation, setShowOriginal } from "../lib/adapt.js";
+import { stepText } from "../lib/stepText.js";
+import { tidyText } from "../lib/text.js";
 
 const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 20;
@@ -102,7 +104,7 @@ export async function render(root, ctx, videoId) {
           ? html`<details class="unsure">
               <summary>Double-check before you cook (${recipe.uncertain.length})</summary>
               <p class="section-note">CookPal wasn't sure about these. ${fromCaption ? "The reel" : "The video"} is the final word.</p>
-              <ul>${recipe.uncertain.map((u) => html`<li>${u}</li>`)}</ul>
+              <ul>${recipe.uncertain.map((u) => html`<li>${tidyText(u)}</li>`)}</ul>
             </details>`
           : ""}
 
@@ -351,7 +353,7 @@ function ingredientList(groups, recipe, video, factor, checked) {
       ${groups.map(
         (group) => html`
           ${groups.length > 1 || group.step
-            ? html`<li class="group-head" aria-hidden="true">${group.step ? `Step ${group.step.n}: ${group.step.instruction}` : "Also listed"}</li>`
+            ? html`<li class="group-head" aria-hidden="true">${group.step ? `Step ${group.step.n}: ${stepText(group.step, recipe)}` : "Also listed"}</li>`
             : ""}
           ${group.items.map((ing) => ingredientRow(ing, recipe, video, factor, checked.has(ing.name)))}
         `,
@@ -452,9 +454,9 @@ function notesSection(recipe, video) {
     <section aria-labelledby="notes-h">
       <h2 id="notes-h">From the video</h2>
       <ul class="notes">
-        ${recipe.tips.map((t) => html`<li>${t}</li>`)}
+        ${recipe.tips.map((t) => html`<li>${tidyText(t)}</li>`)}
         ${recipe.video_notes.map(
-          (n) => html`<li>${n.note}${n.at_s != null
+          (n) => html`<li>${tidyText(n.note)}${n.at_s != null
             ? html` <a href="${watchUrl(video.id, n.at_s)}" target="_blank" rel="noopener">${formatClock(n.at_s)}</a>`
             : ""}</li>`,
         )}

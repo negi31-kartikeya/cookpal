@@ -5,8 +5,13 @@
 //   - timestamps past the end of the video are dropped
 //   - duplicate ingredients are merged; non-food items move to equipment
 //   - step "uses" must name a listed ingredient
+//   - placeholders leaked by the model ("null" as an amount, "Add null cups of water")
+//     never reach the cook: amounts become missing, sentences are repaired
 // Every correction adds a line to `uncertain`, so it stays visible.
 
+
+import { isPlaceholder, tidyText } from "../public/lib/text.js";
+import { stepText, useAmount } from "../public/lib/stepText.js";
 export const INGREDIENT_SOURCES = ["audio", "on_screen", "description", "caption", "visual", "ai_estimate", "missing"];
 const STEP_SOURCES = ["audio", "on_screen", "description", "caption", "visual", "ai_estimate"];
 const VIDEO_SOURCES = ["audio", "on_screen", "visual"]; // claims that must point to a moment
@@ -87,7 +92,7 @@ export function normalizeRecipe(raw, { durationSeconds = null, textOnly = false 
     const timer = Number(s.timer_seconds);
     return {
       n: i + 1,
-      instruction: str(s.instruction),
+      instruction: String(s.instruction).trim(), // repaired below, once all uses are known
       start_s: start,
       end_s: end,
       uses,
@@ -99,6 +104,14 @@ export function normalizeRecipe(raw, { durationSeconds = null, textOnly = false 
       source: textOnly ? "caption" : STEP_SOURCES.includes(s.source) ? s.source : "ai_estimate",
     };
   });
+
+  // A use without an amount, for an ingredient used in this step only, gets the
+  // ingredient's total. Then repair sentences like "Add null cups of water".
+  const draft = { ingredients, steps };
+  for (const step of steps) {
+    step.uses = step.uses.map((u) => ({ ...u, ...useAmount(u, draft) }));
+    step.instruction = stepText(step);
+  }
 
   // ---------- Notes ----------
   const videoNotes = (!textOnly && Array.isArray(raw?.video_notes) ? raw.video_notes : [])
@@ -154,6 +167,7 @@ export function parseTimestamp(value) {
 }
 
 function quantity(value) {
+  if (isPlaceholder(value)) return null;
   if (typeof value === "number" && Number.isFinite(value) && value > 0) return round(value);
   if (typeof value === "string" && value.trim()) {
     const n = Number(value.trim());
@@ -166,7 +180,7 @@ function describe(ing) {
   return ing.quantity != null ? `${ing.quantity}${ing.unit ? ` ${ing.unit}` : ""}` : "no amount";
 }
 
-const str = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+const str = (v) => (typeof v === "string" && !isPlaceholder(v) ? tidyText(v.trim()) || null : null);
 const strings = (v) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
 const positiveNumber = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null);
 const round = (n) => Math.round(n * 100) / 100;

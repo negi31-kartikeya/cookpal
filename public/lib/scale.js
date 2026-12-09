@@ -1,3 +1,5 @@
+import { isPlaceholder } from "./text.js";
+
 // Servings scaling and kitchen-friendly quantities. Pure functions: used by the
 // prep and cook screens, and unit-tested in Node (test/scale.test.js).
 
@@ -110,7 +112,8 @@ export function formatNumber(value) {
 // Full display text for a quantity + unit, e.g. "1½ tsp", "2–3", "to taste".
 // Returns null when there is no amount to show.
 export function formatAmount(quantity, unit, { round = false } = {}) {
-  const u = String(unit ?? "").trim();
+  if (isPlaceholder(quantity)) quantity = null; // "null" text from the model is no amount, not an amount
+  const u = isPlaceholder(unit) ? "" : String(unit).trim();
   if (quantity == null) return /^to taste$/i.test(u) ? "to taste" : null;
 
   const show = (n) => formatNumber(round ? roundForUnit(n, u) : n);

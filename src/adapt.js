@@ -18,6 +18,7 @@ import { chatJson } from "./openrouter.js";
 import { adaptMessages, ADAPT_PROMPT_VERSION } from "./prompts/adapt.js";
 import { loadRecipeEntry } from "./cache.js";
 import { checkBudget, recordSpend, claimChatSlot } from "./guard.js";
+import { isPlaceholder, tidyText } from "../public/lib/text.js";
 
 export const CHANGE_CHIPS = ["Less spicy", "No onion-garlic", "Jain"];
 const MAX_TIMER_SECONDS = 6 * 3600;
@@ -296,9 +297,10 @@ function defaultSummary(status) {
   }[status];
 }
 
-const text = (v) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 300) : null);
+const text = (v) => (typeof v === "string" && !isPlaceholder(v) ? tidyText(v.trim()).slice(0, 300) || null : null);
 const timer = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 && Number(v) <= MAX_TIMER_SECONDS ? Math.round(Number(v)) : null);
 function amount(v) {
+  if (isPlaceholder(v)) return null;
   if (typeof v === "number" && v > 0) return Math.round(v * 100) / 100;
   if (typeof v === "string" && v.trim()) {
     const n = Number(v);
