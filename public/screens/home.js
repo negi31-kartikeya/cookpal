@@ -12,7 +12,7 @@ const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 20;
 
 export function render(root, ctx) {
-  const draft = { servings: local.get("servings", 4), changes: [], note: "", ...ctx.draft };
+  const draft = { servings: local.get("servings", 4), changes: [], ...ctx.draft };
 
   mount(
     root,
@@ -80,8 +80,6 @@ export function render(root, ctx) {
                 (c) => html`<button type="button" class="chip" aria-pressed="${String(draft.changes.includes(c))}">${c}</button>`,
               )}
             </div>
-            <label class="visually-hidden" for="note">Anything else</label>
-            <textarea id="note" rows="2" maxlength="200" placeholder="Anything else, e.g. less oil, no cream">${draft.note}</textarea>
           </fieldset>
 
           <button type="submit" class="primary">Make my recipe</button>
@@ -158,7 +156,6 @@ export function render(root, ctx) {
     const prefs = {
       servings,
       changes: $$(".chip", root).filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.textContent),
-      note: $("#note", root).value.trim(),
     };
     local.set("servings", servings); // remember the household size for next time
     ctx.draft = { ...prefs, url, caption: captionText, captionMode: useCaption };

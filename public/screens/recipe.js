@@ -231,7 +231,7 @@ const STATUS_LABEL = { applied: "Changed", not_needed: "Already fits", impossibl
 
 function changesPanel(view, entry) {
   if (view.status === "none") {
-    return html`<p class="changes-open"><button type="button" class="text-button" data-edit-changes>Adjust this recipe: less spicy, Jain, no oven…</button></p>`;
+    return html`<p class="changes-open"><button type="button" class="text-button" data-edit-changes>Adjust this recipe: less spicy, no onion-garlic, Jain</button></p>`;
   }
   const asked = view.requests.join(", ");
   if (view.status === "loading") {
@@ -262,15 +262,20 @@ function changesPanel(view, entry) {
     </ul>
     ${removed.length ? html`<p class="removed">Removed: ${removed.join(", ")}</p>` : ""}
     ${warnings.length ? html`<ul class="change-warnings">${warnings.map((w) => html`<li>${w}</li>`)}</ul>` : ""}
-    <p class="changes-note">${view.showOriginal
-      ? "Showing the recipe as in the original."
-      : "Changed items are marked. They're CookPal's suggestions, not from the original."}</p>
+    ${view.showOriginal
+      ? html`<p class="changes-note">Showing the recipe as in the original.</p>`
+      : html`<p class="untested"><strong>Not tested: taste as you go.</strong> Changed items are marked; they're CookPal's suggestions, not from the original.</p>`}
+    ${view.requests.includes("Jain") ? jainNote() : ""}
     <div class="changes-actions">
       <button type="button" class="secondary button" data-toggle-original>${view.showOriginal ? "Show my adjusted recipe" : "Show the original"}</button>
       <button type="button" class="text-button" data-edit-changes>Edit changes</button>
     </div>
   </section>`;
 }
+
+// Shown whenever Jain is asked for, including when it can't be done.
+const jainNote = () =>
+  html`<p class="changes-note">Jain practices vary between families and communities. Check these changes against what you follow.</p>`;
 
 function changesEditor(prefs) {
   const chosen = new Set(prefs.changes ?? []);
@@ -279,8 +284,7 @@ function changesEditor(prefs) {
     <div class="chips">
       ${CHANGES.map((c) => html`<button type="button" class="chip" aria-pressed="${String(chosen.has(c))}">${c}</button>`)}
     </div>
-    <label class="visually-hidden" for="change-note">Anything else</label>
-    <textarea id="change-note" rows="2" maxlength="200" placeholder="Anything else, e.g. less oil, no cream">${prefs.note ?? ""}</textarea>
+    <p class="changes-note">For other questions (no oven, a pressure cooker, swaps), use Ask: answers say when they're general cooking knowledge.</p>
     <div class="changes-actions">
       <button type="submit" class="primary">Apply changes</button>
       <button type="button" class="text-button" data-cancel-changes>Cancel</button>
@@ -307,8 +311,7 @@ function wireChanges(root, ctx, videoId, here) {
   editor.addEventListener("submit", (event) => {
     event.preventDefault();
     const changes = $$(".chip", editor).filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.textContent);
-    const note = $("#change-note", editor).value.trim();
-    ctx.savePrefs(videoId, { ...ctx.prefsFor(videoId), changes, note });
+    ctx.savePrefs(videoId, { ...ctx.prefsFor(videoId), changes });
     setShowOriginal(videoId, false);
     rerender();
   });

@@ -54,7 +54,9 @@ export async function render(root, ctx, videoId, stepNumber) {
 
         <article class="step" aria-live="polite">
           ${step.source === "ai_estimate" ? html`<p class="badge badge-estimate">Estimated step</p>` : ""}
-          ${step.adapted ? html`<p class="badge badge-adapted">Changed for you: ${step.adapted.request}</p>` : ""}
+          ${step.adapted
+            ? html`<p class="adapted-step"><span class="badge badge-adapted">Changed for you: ${step.adapted.request}</span> Not tested: taste as you go.</p>`
+            : ""}
           <h1 class="instruction ${step.instruction.length > 100 ? "is-long" : ""}">${step.instruction}</h1>
 
           ${step.uses.length ? usesList(step, recipe, factor, target) : ""}

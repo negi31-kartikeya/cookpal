@@ -676,3 +676,6 @@ textarea { resize: vertical; margin-top: 0.75rem; font-size: var(--step--1); min
 .clip-note { margin: 0; font-size: var(--step--1); color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { .changes-loading::before { animation: none; } }
+.untested { margin-top: 0.6rem !important; padding: 0.5rem 0.75rem; border-radius: 8px; background: #fdf1c7; color: #4a3600; font-size: var(--step--1); }
+.adapted-step { margin: 0 0 0.6rem; font-size: var(--step--1); color: var(--muted); }
+.adapted-step .badge { margin-right: 0.4rem; }

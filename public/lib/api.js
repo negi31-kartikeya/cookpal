@@ -75,13 +75,13 @@ export async function extractCaption(caption, url) {
 }
 
 // Personalisation. Resolves to { requests, results, warnings, recipe }.
-export async function adaptRecipe({ id, changes, note }) {
+export async function adaptRecipe({ id, changes }) {
   let res;
   try {
     res = await fetch("/api/adapt", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, changes, note }),
+      body: JSON.stringify({ id, changes }),
     });
   } catch {
     throw NETWORK_ERROR;
@@ -92,13 +92,13 @@ export async function adaptRecipe({ id, changes, note }) {
 }
 
 // Ask / Recover chat. Resolves to { answer, source, steps, ingredients, at_s }.
-export async function askChat({ id, messages, step, servings, changes, note }) {
+export async function askChat({ id, messages, step, servings, changes }) {
   let res;
   try {
     res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, messages, step, servings, changes, note }),
+      body: JSON.stringify({ id, messages, step, servings, changes }),
     });
   } catch {
     throw NETWORK_ERROR;

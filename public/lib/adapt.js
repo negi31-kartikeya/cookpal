@@ -6,12 +6,14 @@
 import { session } from "./store.js";
 import { adaptRecipe } from "./api.js";
 
-export const CHANGES = ["Less spicy", "No onion-garlic", "Jain", "No oven", "Pressure cooker"];
+// Deliberately narrow: changes whose outcome is predictable. Method changes and
+// free text go to the chat instead, where answers are labelled as general knowledge.
+export const CHANGES = ["Less spicy", "No onion-garlic", "Jain"];
 
 const pending = new Map(); // recipe id → { key, promise }
 
 export function requestsOf(prefs) {
-  return [...(prefs?.changes ?? []), ...(prefs?.note ? [prefs.note] : [])];
+  return (prefs?.changes ?? []).filter((c) => CHANGES.includes(c)); // ignores anything from older versions
 }
 
 const keyOf = (prefs) => {
@@ -41,7 +43,7 @@ export function ensureAdaptation(ctx, id) {
   if (!key || session.get(`adapt:${id}`)?.key === key) return Promise.resolve();
   if (pending.get(id)?.key === key) return pending.get(id).promise;
 
-  const promise = adaptRecipe({ id, changes: prefs.changes ?? [], note: prefs.note ?? "" })
+  const promise = adaptRecipe({ id, changes: requestsOf(prefs) })
     .then((data) => session.set(`adapt:${id}`, { key, data }))
     .catch((error) => session.set(`adapt:${id}`, { key, error: { code: error.code, message: error.message } }))
     .finally(() => pending.delete(id));
@@ -62,6 +64,5 @@ export function setShowOriginal(id, value) {
 export function chatChanges(ctx, id, entry) {
   const view = currentRecipe(ctx, id, entry);
   if (view.status !== "ready" || view.showOriginal) return {};
-  const prefs = ctx.prefsFor(id) ?? {};
-  return { changes: prefs.changes ?? [], note: prefs.note ?? "" };
+  return { changes: view.requests };
 }
