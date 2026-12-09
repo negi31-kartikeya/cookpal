@@ -66,6 +66,8 @@ export async function render(root, ctx, videoId) {
             </p>`
           : ""}
 
+        <a class="ask-cta" href="#/r/${video.id}/ask">Have a question about this recipe? Ask</a>
+
         <section class="servings-panel" aria-labelledby="servings-h">
           <h2 id="servings-h" class="visually-hidden">Servings</h2>
           <div id="servings-info"></div>

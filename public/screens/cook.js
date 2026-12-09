@@ -44,6 +44,7 @@ export async function render(root, ctx, videoId, stepNumber) {
         <div class="cook-top">
           <a class="back" href="#/r/${videoId}">Ingredients</a>
           <span class="step-count">Step ${step.n} of ${total}</span>
+          <a class="ask-link" href="#/r/${videoId}/ask">Ask or fix</a>
         </div>
         <div class="progress" role="progressbar" aria-label="Recipe progress" aria-valuemin="1" aria-valuemax="${total}"
           aria-valuenow="${step.n}"><span style="width: ${(step.n / total) * 100}%"></span></div>

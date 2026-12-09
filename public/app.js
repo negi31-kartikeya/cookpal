@@ -3,6 +3,7 @@
 //   #/making      progress while the recipe is made (or an error)
 //   #/r/<videoId>          prep: ingredients, servings, checklist
 //   #/r/<videoId>/cook/<n> cook mode, step n
+//   #/r/<videoId>/ask      Ask / Recover chat
 //
 // Dev: /?fixture=dal-tadka opens a saved recipe without spending anything.
 
@@ -10,6 +11,7 @@ import * as home from "./screens/home.js";
 import * as making from "./screens/making.js";
 import * as recipe from "./screens/recipe.js";
 import * as cook from "./screens/cook.js";
+import * as ask from "./screens/ask.js";
 import { getFixture } from "./lib/api.js";
 import { session } from "./lib/store.js";
 
@@ -40,6 +42,7 @@ const routes = [
   [/^#\/making$/, () => making.render(root, ctx)],
   [new RegExp(`^#/r/(${RECIPE_ID})$`), (m) => recipe.render(root, ctx, m[1])],
   [new RegExp(`^#/r/(${RECIPE_ID})/cook/(\\d+)$`), (m) => cook.render(root, ctx, m[1], Number(m[2]))],
+  [new RegExp(`^#/r/(${RECIPE_ID})/ask$`), (m) => ask.render(root, ctx, m[1])],
 ];
 
 function route() {

@@ -593,3 +593,55 @@ textarea { resize: vertical; margin-top: 0.75rem; font-size: var(--step--1); min
   font-size: var(--step--1);
 }
 .no-steps { max-width: 32rem; margin: 0 auto; padding: 0.75rem var(--gap); background: var(--plate); border-radius: var(--radius); font-size: var(--step--1); }
+
+/* ---------- Ask / Recover ---------- */
+
+.cook-top { gap: var(--gap); }
+.cook-top .step-count { margin-left: auto; }
+.ask-link {
+  padding: 0.35rem 0.85rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--plate);
+  font-weight: 600;
+  font-size: var(--step--1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ask-cta { display: inline-block; margin: 0 0 var(--gap); font-weight: 600; font-size: var(--step--1); }
+
+.ask { padding-bottom: 8rem; }
+.ask-title { font-size: var(--step-2); margin-bottom: 0.25rem; }
+
+.thread { list-style: none; margin: var(--gap) 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.bubble { max-width: 88%; padding: 0.7rem 0.95rem; border-radius: var(--radius); }
+.bubble p { margin: 0; }
+.bubble-user { justify-self: end; background: var(--ink); color: var(--plate); border-bottom-right-radius: 4px; }
+.bubble-answer { justify-self: start; background: var(--plate); border-bottom-left-radius: 4px; }
+.bubble-answer.is-waiting { color: var(--muted); }
+.bubble-error { border-left: 6px solid var(--mirchi); }
+
+.answer-source { font-size: var(--step--1); font-weight: 600; margin-bottom: 0.25rem !important; }
+.answer-source.source-video { color: var(--patta); }
+.answer-source.source-mixed { color: var(--muted); }
+.answer-source.source-general { color: #6b4e00; }
+.answer-source.source-general::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 50%; background: var(--haldi); }
+.answer-refs { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin-top: 0.4rem !important; font-size: var(--step--1); }
+
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--gap); }
+.suggestions .uses-label { flex-basis: 100%; margin: 0; }
+.suggestions .chip { text-align: left; }
+
+.ask-form {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem var(--gap) calc(0.75rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--steel) 80%, transparent);
+}
+@media (min-width: 36rem) { .ask-form { padding-left: calc(50% - 16rem); padding-right: calc(50% - 16rem); } }
+.ask-form textarea { margin: 0; min-height: var(--tap); resize: none; font-size: var(--step-0); }
+.ask-form .primary { width: auto; flex: none; padding: 0 1.25rem; }

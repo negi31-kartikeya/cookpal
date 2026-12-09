@@ -74,6 +74,23 @@ export async function extractCaption(caption, url) {
   return body;
 }
 
+// Ask / Recover chat. Resolves to { answer, source, steps, ingredients, at_s }.
+export async function askChat({ id, messages, step, servings }) {
+  let res;
+  try {
+    res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, messages, step, servings }),
+    });
+  } catch {
+    throw NETWORK_ERROR;
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body?.ok) throw body?.error ?? NETWORK_ERROR;
+  return body;
+}
+
 // Cached recipe for page reloads; never triggers an extraction.
 // Returns { video, recipe, extraction } or throws an error object { code, message }.
 export async function getRecipe(videoId) {
