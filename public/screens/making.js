@@ -3,7 +3,7 @@
 // back to home doesn't cancel it (cancelling could waste a paid extraction).
 
 import { html, mount, $, formatClock } from "../lib/dom.js";
-import { streamRecipe } from "../lib/api.js";
+import { streamRecipe, extractCaption } from "../lib/api.js";
 import { keepScreenOn, releaseScreen } from "../lib/wakelock.js";
 
 const ERROR_TITLES = {
@@ -11,7 +11,9 @@ const ERROR_TITLES = {
   too_long: "That video is too long",
   video_unavailable: "We can't open that video",
   live_stream: "That's a live stream",
-  instagram_paste_caption: "Instagram reels need one more step",
+  instagram_paste_caption: "Instagram needs the caption",
+  caption_no_recipe: "No recipe in this caption",
+  caption_invalid: "Check the caption",
   budget_exhausted: "Today's limit is reached",
   visitor_limit: "You've reached today's limit",
   invalid_url: "That link doesn't work",
@@ -65,6 +67,33 @@ export function startJob(ctx, url, prefs) {
   ctx.go("#/making");
 }
 
+// Instagram: recipe from a pasted caption. One quick request, no streaming.
+export function startCaptionJob(ctx, { caption, url }, prefs) {
+  const job = { kind: "caption", caption, url, prefs, stage: "reading", video: null, error: null, done: false, title: "your recipe" };
+  ctx.job = job;
+
+  extractCaption(caption, url)
+    .then((entry) => {
+      if (ctx.job !== job) return;
+      job.done = true;
+      job.stage = "done";
+      job.video = entry.video;
+      ctx.recipes.set(entry.video.id, entry);
+      ctx.savePrefs(entry.video.id, prefs);
+      ctx.draft = null;
+      if (location.hash === "#/making") ctx.go(`#/r/${entry.video.id}`);
+    })
+    .catch((error) => {
+      if (ctx.job !== job) return;
+      job.done = true;
+      job.stage = "error";
+      job.error = error;
+      job.onChange?.();
+    });
+
+  ctx.go("#/making");
+}
+
 export function render(root, ctx) {
   const job = ctx.job;
   if (!job) return ctx.go("#/");
@@ -88,10 +117,13 @@ export function render(root, ctx) {
 }
 
 function progressView(job) {
-  const stages = [
-    ["checking", "Checking the link"],
-    ["watching", "Watching the video and writing your recipe"],
-  ];
+  const stages =
+    job.kind === "caption"
+      ? [["reading", "Reading the caption and writing your recipe"]]
+      : [
+          ["checking", "Checking the link"],
+          ["watching", "Watching the video and writing your recipe"],
+        ];
   const order = stages.map(([key]) => key);
   const current = order.indexOf(job.stage);
 
@@ -119,7 +151,9 @@ function progressView(job) {
           </p>`
         : ""}
 
-      <p class="keep-open">Keep this page open until your recipe appears. If you close it, the video has to be read again.</p>
+      ${job.kind === "caption"
+        ? html`<p class="keep-open">This usually takes a few seconds.</p>`
+        : html`<p class="keep-open">Keep this page open until your recipe appears. If you close it, the video has to be read again.</p>`}
     </main>
   `;
 }
@@ -141,7 +175,10 @@ function errorView(job) {
       </section>
       <div class="actions">
         ${retryable ? html`<button type="button" class="primary" data-action="retry">Try again</button>` : ""}
-        <button type="button" class="${retryable ? "secondary" : "primary"}" data-action="another">Try another link</button>
+        ${captionAction(err)
+          ? html`<button type="button" class="${retryable ? "secondary" : "primary"}" data-action="caption">${captionAction(err)}</button>`
+          : ""}
+        <button type="button" class="${retryable || captionAction(err) ? "secondary" : "primary"}" data-action="another">Try another link</button>
       </div>
     </main>
   `;
@@ -150,11 +187,13 @@ function errorView(job) {
 function errorBody(err) {
   // The title already says "not a recipe"; the model's reason is the useful part.
   if (err.code === "not_a_recipe" && err.details?.reason) return err.details.reason;
-  // TODO(step 8): replace with the paste-caption form.
-  if (err.code === "instagram_paste_caption") {
-    return "We can't open Instagram reels directly yet. Pasting the reel's caption instead arrives in the next update; for now, try a YouTube link.";
-  }
   return err.message ?? "Please try again.";
+}
+
+function captionAction(err) {
+  if (err.action === "paste_caption") return "Paste the caption";
+  if (err.action === "edit_caption") return "Edit the caption";
+  return null;
 }
 
 function videoCard(video, likelyDish) {
@@ -172,7 +211,16 @@ function videoCard(video, likelyDish) {
 }
 
 function wireActions(root, ctx, job) {
-  root.querySelector('[data-action="retry"]')?.addEventListener("click", () => startJob(ctx, job.url, job.prefs));
+  root.querySelector('[data-action="retry"]')?.addEventListener("click", () =>
+    job.kind === "caption"
+      ? startCaptionJob(ctx, { caption: job.caption, url: job.url }, job.prefs)
+      : startJob(ctx, job.url, job.prefs),
+  );
+  root.querySelector('[data-action="caption"]')?.addEventListener("click", () => {
+    ctx.draft = { ...job.prefs, url: job.url ?? "", caption: job.caption ?? "", captionMode: true, focusCaption: true };
+    ctx.job = null;
+    ctx.go("#/");
+  });
   root.querySelector('[data-action="another"]')?.addEventListener("click", () => {
     ctx.draft = { ...job.prefs, url: "" };
     ctx.job = null;

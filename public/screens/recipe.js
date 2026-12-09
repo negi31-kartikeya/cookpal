@@ -17,6 +17,7 @@ const SERVINGS_SOURCE = {
   on_screen: "shown in the video",
   visual: "judging by what's shown",
   description: "from the video's description",
+  caption: "from the caption",
   ai_estimate: "our estimate",
 };
 
@@ -28,6 +29,7 @@ export async function render(root, ctx, videoId) {
   const prefs = ctx.prefsFor(videoId) ?? {};
   let { base, target } = servingsFactor(recipe, prefs);
   const lastStep = session.get(`step:${videoId}`); // where cook mode was left, if anywhere
+  const fromCaption = video.platform === "instagram_caption";
   const checked = new Set(session.get(`checked:${videoId}`, []));
   const groups = groupByFirstUse(recipe);
 
@@ -40,15 +42,29 @@ export async function render(root, ctx, videoId) {
           <h1 class="dish">${recipe.dish}</h1>
           <p class="facts">
             ${recipe.total_time_minutes ? html`<span>About ${recipe.total_time_minutes} min</span>` : ""}
-            <span>${recipe.steps.length} steps</span>
-            ${languageNote(recipe) ? html`<span>${languageNote(recipe)}</span>` : ""}
+            ${recipe.steps.length ? html`<span>${recipe.steps.length} steps</span>` : ""}
+            ${languageNote(recipe, fromCaption) ? html`<span>${languageNote(recipe, fromCaption)}</span>` : ""}
           </p>
-          <a class="source-video" href="${watchUrl(video.id)}" target="_blank" rel="noopener">
-            ${video.thumbnail ? html`<img src="${video.thumbnail}" alt="" width="64" height="48" />` : ""}
-            <span><span class="source-channel">${video.channel || "Original video"}</span>
-            <span class="source-watch">Watch the original on YouTube</span></span>
-          </a>
+          ${fromCaption
+            ? video.source_url
+              ? html`<a class="source-video" href="${video.source_url}" target="_blank" rel="noopener">
+                  <span><span class="source-channel">From an Instagram caption</span>
+                  <span class="source-watch">Open the reel on Instagram</span></span>
+                </a>`
+              : html`<p class="source-channel">From an Instagram caption</p>`
+            : html`<a class="source-video" href="${watchUrl(video.id)}" target="_blank" rel="noopener">
+                ${video.thumbnail ? html`<img src="${video.thumbnail}" alt="" width="64" height="48" />` : ""}
+                <span><span class="source-channel">${video.channel || "Original video"}</span>
+                <span class="source-watch">Watch the original on YouTube</span></span>
+              </a>`}
         </header>
+
+        ${fromCaption
+          ? html`<p class="caption-banner">
+              <strong>From the caption, not the video.</strong> CookPal hasn't seen this reel, so there are no clips or
+              timestamps, and amounts are only what the caption says.
+            </p>`
+          : ""}
 
         <section class="servings-panel" aria-labelledby="servings-h">
           <h2 id="servings-h" class="visually-hidden">Servings</h2>
@@ -62,7 +78,7 @@ export async function render(root, ctx, videoId) {
             <h2 id="ingredients-h">Ingredients</h2>
             <span class="ready-count" id="ready-count" aria-live="polite"></span>
           </div>
-          <p class="section-note">In the order you'll use them. Tick each one as you set it out.</p>
+          <p class="section-note">${recipe.steps.length ? "In the order you'll use them. " : ""}Tick each one as you set it out.</p>
           <div id="ingredient-list"></div>
           <button type="button" class="text-button" id="clear-ticks">Clear ticks</button>
         </section>
@@ -77,7 +93,7 @@ export async function render(root, ctx, videoId) {
         ${recipe.uncertain.length
           ? html`<details class="unsure">
               <summary>Double-check before you cook (${recipe.uncertain.length})</summary>
-              <p class="section-note">CookPal wasn't sure about these. The video is the final word.</p>
+              <p class="section-note">CookPal wasn't sure about these. ${fromCaption ? "The reel" : "The video"} is the final word.</p>
               <ul>${recipe.uncertain.map((u) => html`<li>${u}</li>`)}</ul>
             </details>`
           : ""}
@@ -85,7 +101,9 @@ export async function render(root, ctx, videoId) {
         ${notesSection(recipe, video)}
 
         <div class="start-bar">
-          ${lastStep > 1 && lastStep <= recipe.steps.length
+          ${!recipe.steps.length
+            ? html`<p class="no-steps">The caption doesn't include the method, so there are no steps to cook from. The ingredients above are what it lists.</p>`
+            : lastStep > 1 && lastStep <= recipe.steps.length
             ? html`<a class="primary button" href="#/r/${video.id}/cook/${lastStep}">Continue cooking at step ${lastStep}</a>`
             : html`<a class="primary button" href="#/r/${video.id}/cook/1">Start cooking</a>`}
         </div>
@@ -95,7 +113,7 @@ export async function render(root, ctx, videoId) {
 
   const draw = () => {
     const factor = base && target ? target / base : 1;
-    mount($("#servings-info", root), servingsInfo(recipe, base, target, factor));
+    mount($("#servings-info", root), servingsInfo(recipe, base, target, factor, fromCaption ? "caption" : "video"));
     mount($("#ingredient-list", root), ingredientList(groups, recipe, video, factor, checked));
     updateCount();
     wireServings();
@@ -162,9 +180,9 @@ export async function loadEntry(root, ctx, videoId) {
 
 // ---------- Servings ----------
 
-function servingsInfo(recipe, base, target, factor) {
+function servingsInfo(recipe, base, target, factor, origin) {
   if (!base) {
-    return html`<p class="servings-text">The video doesn't say how many this serves, so amounts are exactly as in the video.</p>`;
+    return html`<p class="servings-text">The ${origin} doesn't say how many this serves, so amounts are exactly as in the ${origin}.</p>`;
   }
   const estimated = recipe.servings.source === "ai_estimate" || recipe.servings.source === "visual";
   return html`
@@ -177,8 +195,8 @@ function servingsInfo(recipe, base, target, factor) {
       </div>
     </div>
     <p class="servings-text">
-      The video makes ${estimated ? "about " : ""}${base} (${SERVINGS_SOURCE[recipe.servings.source] ?? "from the video"}).
-      ${factor !== 1 ? html`<strong>Amounts below are scaled for ${target}.</strong>` : "Amounts below are as in the video."}
+      ${origin === "caption" ? "The recipe" : "The video"} makes ${estimated ? "about " : ""}${base} (${SERVINGS_SOURCE[recipe.servings.source] ?? `from the ${origin}`}).
+      ${factor !== 1 ? html`<strong>Amounts below are scaled for ${target}.</strong>` : `Amounts below are as in the ${origin}.`}
     </p>
     ${factor >= 1.5
       ? html`<p class="servings-text muted">Cooking times and pressure-cooker whistles stay about the same. A bigger batch may need a bigger pot.</p>`
@@ -219,7 +237,9 @@ function ingredientList(groups, recipe, video, factor, checked) {
     <ul class="ingredient-items">
       ${groups.map(
         (group) => html`
-          <li class="group-head" aria-hidden="true">${group.step ? `Step ${group.step.n}: ${group.step.instruction}` : "Also listed"}</li>
+          ${groups.length > 1 || group.step
+            ? html`<li class="group-head" aria-hidden="true">${group.step ? `Step ${group.step.n}: ${group.step.instruction}` : "Also listed"}</li>`
+            : ""}
           ${group.items.map((ing) => ingredientRow(ing, recipe, video, factor, checked.has(ing.name)))}
         `,
       )}
@@ -245,7 +265,7 @@ function ingredientRow(ing, recipe, video, factor, isReady) {
           : ""}</span>
       </label>
       <p class="provenance">
-        ${provenance(ing, video)}${original ? html`<span class="was">${original} in the video</span>` : ""}
+        ${provenance(ing, video)}${original ? html`<span class="was">${original} in the ${video.platform === "instagram_caption" ? "caption" : "video"}</span>` : ""}
       </p>
       ${tip ? html`<p class="scaling-tip"><span class="tip-label">Scaling tip:</span> ${tip}</p>` : ""}
     </li>
@@ -283,11 +303,14 @@ function provenance(ing, video) {
       return link("Shown on screen");
     case "visual":
       return link("Seen");
+    case "caption":
+      return html`<span>From the caption</span>`;
     case "description":
       return html`<span>From the video's description</span>`;
     case "ai_estimate":
       return html`<span class="badge badge-estimate">Estimated</span>${at != null ? html` ${link("seen")}` : ""}`;
     case "missing":
+      if (video.platform === "instagram_caption") return html`<span>Named in the caption, without an amount</span>`;
       return at != null ? link("Seen") : html`<span>Not shown in the video</span>`;
     default:
       return "";
@@ -315,7 +338,8 @@ function notesSection(recipe, video) {
 
 // ---------- Helpers ----------
 
-function languageNote(recipe) {
+function languageNote(recipe, fromCaption) {
+  if (fromCaption) return recipe.language ? `${recipe.language} caption` : null;
   if (!recipe.has_narration || recipe.language === "none") return "No narration";
   return recipe.language ? `${recipe.language} narration` : null;
 }

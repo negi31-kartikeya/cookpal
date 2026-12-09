@@ -25,6 +25,7 @@ export async function render(root, ctx, videoId, stepNumber) {
   const total = recipe.steps.length;
 
   if (stepNumber < 1) return ctx.go(`#/r/${videoId}/cook/1`);
+  if (total === 0) return ctx.go(`#/r/${videoId}`); // e.g. a caption with ingredients only
   if (stepNumber > total) return finish(root, ctx, entry);
 
   const step = recipe.steps[stepNumber - 1];
@@ -198,6 +199,13 @@ function parallelHints(step, recipe, videoId) {
 }
 
 function clipBlock(step, next, video) {
+  // Recipes from an Instagram caption have no clips: CookPal never saw the video.
+  if (video.platform === "instagram_caption") {
+    return video.source_url
+      ? html`<div class="clip"><a class="clip-link" href="${video.source_url}" target="_blank" rel="noopener">Open the reel on Instagram</a></div>`
+      : "";
+  }
+
   const youtubeLink = html`<a class="clip-link" href="${watchUrl(video.id, step.start_s)}" target="_blank" rel="noopener">${step.start_s != null
     ? `Open in YouTube at ${formatClock(step.start_s)}`
     : "Open the video on YouTube"}</a>`;

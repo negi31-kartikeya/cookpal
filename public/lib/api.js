@@ -56,6 +56,24 @@ export async function streamRecipe(url, onEvent, signal) {
   if (!finished && !signal?.aborted) onEvent({ type: "error", error: NETWORK_ERROR });
 }
 
+// Instagram: a recipe from a pasted caption (nothing is fetched from Instagram).
+// Resolves to { video, recipe, extraction } or throws an error object { code, message, action }.
+export async function extractCaption(caption, url) {
+  let res;
+  try {
+    res = await fetch("/api/caption", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ caption, url }),
+    });
+  } catch {
+    throw NETWORK_ERROR;
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body?.ok) throw body?.error ?? NETWORK_ERROR;
+  return body;
+}
+
 // Cached recipe for page reloads; never triggers an extraction.
 // Returns { video, recipe, extraction } or throws an error object { code, message }.
 export async function getRecipe(videoId) {

@@ -32,11 +32,14 @@ export const ctx = {
   },
 };
 
+// A YouTube video id, or "cap-…" for a recipe made from a pasted Instagram caption.
+const RECIPE_ID = "[A-Za-z0-9_-]{11}|cap-[0-9a-f]{12}";
+
 const routes = [
   [/^#?\/?$/, () => home.render(root, ctx)],
   [/^#\/making$/, () => making.render(root, ctx)],
-  [/^#\/r\/([A-Za-z0-9_-]{11})$/, (m) => recipe.render(root, ctx, m[1])],
-  [/^#\/r\/([A-Za-z0-9_-]{11})\/cook\/(\d+)$/, (m) => cook.render(root, ctx, m[1], Number(m[2]))],
+  [new RegExp(`^#/r/(${RECIPE_ID})$`), (m) => recipe.render(root, ctx, m[1])],
+  [new RegExp(`^#/r/(${RECIPE_ID})/cook/(\\d+)$`), (m) => cook.render(root, ctx, m[1], Number(m[2]))],
 ];
 
 function route() {

@@ -4,7 +4,7 @@
 
 import { html, mount, $, $$ } from "../lib/dom.js";
 import { local } from "../lib/store.js";
-import { startJob } from "./making.js";
+import { startJob, startCaptionJob } from "./making.js";
 
 export const CHANGES = ["Less spicy", "No onion-garlic", "Jain", "No oven", "Pressure cooker"];
 const MIN_SERVINGS = 1;
@@ -42,6 +42,26 @@ export function render(root, ctx) {
               : ""}
           </div>
           <p class="field-error" id="link-error" role="alert" hidden></p>
+
+          <div class="caption-panel" id="caption-panel" ${isInstagram(draft.url) || draft.captionMode ? "" : "hidden"}>
+            <p class="caption-why">
+              Instagram doesn't allow apps to read reels automatically, so CookPal won't open this link. Paste the
+              reel's caption instead and we'll make the recipe from what it says.
+            </p>
+            <details class="caption-how">
+              <summary>How to copy a caption</summary>
+              <ol>
+                <li>In Instagram, tap Share on the reel, then Copy link.</li>
+                <li>Open that link in Chrome or Safari, tap "more" under the reel, then press and hold to select the caption and copy it.</li>
+              </ol>
+              <p>Or take a screenshot of the caption and copy the text with Google Lens or Live Text.</p>
+            </details>
+            <label class="field-label" for="caption">Reel caption</label>
+            <textarea id="caption" rows="6" maxlength="5000" placeholder="Paste the whole caption here"
+              aria-describedby="caption-error caption-note">${draft.caption ?? ""}</textarea>
+            <p class="field-error" id="caption-error" role="alert" hidden></p>
+            <p class="caption-note" id="caption-note">Only what the caption says is used: no video clips, and nothing guessed.</p>
+          </div>
 
           <div class="servings">
             <span class="field-label" id="servings-label">Cooking for how many?</span>
@@ -91,17 +111,41 @@ export function render(root, ctx) {
     try {
       link.value = (await navigator.clipboard.readText()).trim();
       hideError();
+      syncCaptionPanel();
     } catch {
       link.focus(); // permission denied: let them paste by hand
     }
   });
 
-  link.addEventListener("input", hideError);
+  const captionPanel = $("#caption-panel", root);
+  const caption = $("#caption", root);
+  const captionError = $("#caption-error", root);
+  const syncCaptionPanel = () => {
+    captionPanel.hidden = !(isInstagram(link.value) || (draft.captionMode && !link.value.trim()));
+  };
+
+  link.addEventListener("input", () => {
+    hideError();
+    syncCaptionPanel();
+  });
+  caption.addEventListener("input", () => {
+    captionError.hidden = true;
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const url = link.value.trim();
-    const problem = checkLink(url);
+    const captionText = caption.value.trim();
+    const useCaption = !captionPanel.hidden;
+    const problem = useCaption ? null : checkLink(url);
+    if (useCaption && captionText.length < 20) {
+      captionError.textContent = captionText
+        ? "That's too short to hold a recipe. Paste the whole caption, including the part under \"more\"."
+        : "Paste the reel's caption first.";
+      captionError.hidden = false;
+      caption.focus();
+      return;
+    }
     if (problem) {
       linkError.textContent = problem;
       linkError.hidden = false;
@@ -116,8 +160,9 @@ export function render(root, ctx) {
       note: $("#note", root).value.trim(),
     };
     local.set("servings", servings); // remember the household size for next time
-    ctx.draft = { ...prefs, url };
-    startJob(ctx, url, prefs);
+    ctx.draft = { ...prefs, url, caption: captionText, captionMode: useCaption };
+    if (useCaption) startCaptionJob(ctx, { caption: captionText, url }, prefs);
+    else startJob(ctx, url, prefs);
   });
 
   function hideError() {
@@ -125,7 +170,16 @@ export function render(root, ctx) {
     link.removeAttribute("aria-invalid");
   }
 
-  if (!draft.url) link.focus({ preventScroll: true });
+  if (draft.captionMode && draft.focusCaption) caption.focus();
+  else if (!draft.url) link.focus({ preventScroll: true });
+}
+
+function isInstagram(url) {
+  try {
+    return /(^|\.)instagram\.com$/i.test(new URL(String(url ?? "").trim()).hostname);
+  } catch {
+    return false;
+  }
 }
 
 // Quick check before sending; the server has the final say.
