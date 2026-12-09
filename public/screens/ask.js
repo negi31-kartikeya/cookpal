@@ -7,13 +7,15 @@ import { session } from "../lib/store.js";
 import { askChat } from "../lib/api.js";
 import { servingsFactor } from "../lib/scale.js";
 import { loadEntry } from "./recipe.js";
+import { currentRecipe, chatChanges } from "../lib/adapt.js";
 
 const MAX_SENT = 6;
 
 export async function render(root, ctx, videoId) {
   const entry = await loadEntry(root, ctx, videoId);
   if (!entry) return;
-  const { recipe, video } = entry;
+  const { video } = entry;
+  const { recipe } = currentRecipe(ctx, videoId, entry);
   const fromCaption = video.platform === "instagram_caption";
   const origin = fromCaption ? "caption" : "video";
 
@@ -67,7 +69,13 @@ export async function render(root, ctx, videoId) {
 
     try {
       const messages = thread.filter((m) => !m.error).slice(-MAX_SENT).map((m) => ({ role: m.role, content: m.content }));
-      const reply = await askChat({ id: videoId, messages, step: step ?? undefined, servings: target ?? undefined });
+      const reply = await askChat({
+        id: videoId,
+        messages,
+        step: step ?? undefined,
+        servings: target ?? undefined,
+        ...chatChanges(ctx, videoId, entry), // talk about the adjusted recipe if that's what the cook sees
+      });
       thread.push({ role: "assistant", content: reply.answer, source: reply.source, steps: reply.steps, at_s: reply.at_s });
     } catch (err) {
       thread.push({ role: "assistant", error: true, content: err.message ?? "Something went wrong.", retry: question });

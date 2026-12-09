@@ -3,11 +3,13 @@
 //   - every amount says where it came from, and links to the moment in the video
 //   - a tick-off checklist (kept for this browser session)
 //   - things the AI wasn't sure about, shown rather than hidden
+//   - the cook's changes (Jain, less oil...): what changed, what couldn't, and a toggle back to the original
 
 import { html, mount, $, $$, formatClock } from "../lib/dom.js";
 import { getRecipe } from "../lib/api.js";
 import { session } from "../lib/store.js";
 import { servingsFactor, scaleQuantity, scalingTip, factorFor, formatAmount } from "../lib/scale.js";
+import { CHANGES, currentRecipe, ensureAdaptation, retryAdaptation, setShowOriginal } from "../lib/adapt.js";
 
 const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 20;
@@ -24,7 +26,10 @@ const SERVINGS_SOURCE = {
 export async function render(root, ctx, videoId) {
   const entry = await loadEntry(root, ctx, videoId);
   if (!entry) return;
-  const { recipe, video } = entry;
+  const { video } = entry;
+  const view = currentRecipe(ctx, videoId, entry); // as in the video, or adjusted for the cook's changes
+  const { recipe } = view;
+  const here = location.hash;
 
   const prefs = ctx.prefsFor(videoId) ?? {};
   let { base, target } = servingsFactor(recipe, prefs);
@@ -73,7 +78,8 @@ export async function render(root, ctx, videoId) {
           <div id="servings-info"></div>
         </section>
 
-        ${pendingChanges(prefs)}
+        ${changesPanel(view, entry)}
+        ${changesEditor(prefs)}
 
         <section class="ingredients" aria-labelledby="ingredients-h">
           <div class="section-head">
@@ -115,7 +121,8 @@ export async function render(root, ctx, videoId) {
 
   const draw = () => {
     const factor = base && target ? target / base : 1;
-    mount($("#servings-info", root), servingsInfo(recipe, base, target, factor, fromCaption ? "caption" : "video"));
+    const adjusted = view.status === "ready" && !view.showOriginal;
+    mount($("#servings-info", root), servingsInfo(recipe, base, target, factor, fromCaption ? "caption" : "video", adjusted));
     mount($("#ingredient-list", root), ingredientList(groups, recipe, video, factor, checked));
     updateCount();
     wireServings();
@@ -131,7 +138,7 @@ export async function render(root, ctx, videoId) {
     $$("#servings-info [data-step]", root).forEach((button) =>
       button.addEventListener("click", () => {
         target = Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, target + Number(button.dataset.step)));
-        ctx.savePrefs(videoId, { ...prefs, servings: target });
+        ctx.savePrefs(videoId, { ...ctx.prefsFor(videoId), servings: target });
         draw();
         $(`#servings-info [data-step="${button.dataset.step}"]`, root)?.focus(); // keep keyboard place
       }),
@@ -155,7 +162,15 @@ export async function render(root, ctx, videoId) {
     draw();
   });
 
+  wireChanges(root, ctx, videoId, here);
   draw();
+
+  // Changes asked for but not applied yet: fetch, then redraw if we're still here.
+  if (view.status === "loading") {
+    ensureAdaptation(ctx, videoId).then(() => {
+      if (location.hash === here) render(root, ctx, videoId);
+    });
+  }
 }
 
 // ---------- Loading ----------
@@ -182,7 +197,7 @@ export async function loadEntry(root, ctx, videoId) {
 
 // ---------- Servings ----------
 
-function servingsInfo(recipe, base, target, factor, origin) {
+function servingsInfo(recipe, base, target, factor, origin, adjusted = false) {
   if (!base) {
     return html`<p class="servings-text">The ${origin} doesn't say how many this serves, so amounts are exactly as in the ${origin}.</p>`;
   }
@@ -198,7 +213,9 @@ function servingsInfo(recipe, base, target, factor, origin) {
     </div>
     <p class="servings-text">
       ${origin === "caption" ? "The recipe" : "The video"} makes ${estimated ? "about " : ""}${base} (${SERVINGS_SOURCE[recipe.servings.source] ?? `from the ${origin}`}).
-      ${factor !== 1 ? html`<strong>Amounts below are scaled for ${target}.</strong>` : `Amounts below are as in the ${origin}.`}
+      ${factor !== 1
+        ? html`<strong>Amounts below are scaled for ${target}.</strong>`
+        : `Amounts below are as in the ${origin}${adjusted ? ", except where your changes are marked" : ""}.`}
     </p>
     ${factor >= 1.5
       ? html`<p class="servings-text muted">Cooking times and pressure-cooker whistles stay about the same. A bigger batch may need a bigger pot.</p>`
@@ -208,11 +225,102 @@ function servingsInfo(recipe, base, target, factor, origin) {
   `;
 }
 
-// TODO(step 7): replace with the adapted recipe and a "what changed" list.
-function pendingChanges(prefs) {
-  const asked = [...(prefs.changes ?? []), prefs.note].filter(Boolean);
-  if (!asked.length) return "";
-  return html`<p class="pending-changes">You asked for: ${asked.join(", ")}. Adjusting the recipe for these arrives in the next update; for now the recipe is as in the video.</p>`;
+// ---------- The cook's changes ----------
+
+const STATUS_LABEL = { applied: "Changed", not_needed: "Already fits", impossible: "Can't do", failed: "Couldn't do" };
+
+function changesPanel(view, entry) {
+  if (view.status === "none") {
+    return html`<p class="changes-open"><button type="button" class="text-button" data-edit-changes>Adjust this recipe: less spicy, Jain, no oven…</button></p>`;
+  }
+  const asked = view.requests.join(", ");
+  if (view.status === "loading") {
+    return html`<section class="changes-panel" aria-live="polite"><p class="changes-loading">Adjusting for ${asked}…</p></section>`;
+  }
+  if (view.status === "error") {
+    return html`<section class="changes-panel" role="alert">
+      <p>Couldn't adjust for ${asked}: ${view.error?.message ?? "something went wrong"} Showing the recipe as it is.</p>
+      <div class="changes-actions">
+        <button type="button" class="secondary button" data-retry-adapt>Try again</button>
+        <button type="button" class="text-button" data-edit-changes>Edit changes</button>
+      </div>
+    </section>`;
+  }
+
+  const { results, warnings } = view.adaptation;
+  const adaptedNames = new Set(view.adaptation.recipe.ingredients.flatMap((i) => [i.name, i.original?.name]));
+  const removed = entry.recipe.ingredients.map((i) => i.name).filter((n) => !adaptedNames.has(n));
+  return html`<section class="changes-panel" aria-labelledby="changes-h">
+    <h2 id="changes-h">Your changes</h2>
+    <ul class="change-results">
+      ${results.map(
+        (r) => html`<li class="result result-${r.status}">
+          <p><strong>${r.request}</strong> <span class="result-status">${STATUS_LABEL[r.status] ?? r.status}</span></p>
+          <p class="result-summary">${r.summary}</p>
+        </li>`,
+      )}
+    </ul>
+    ${removed.length ? html`<p class="removed">Removed: ${removed.join(", ")}</p>` : ""}
+    ${warnings.length ? html`<ul class="change-warnings">${warnings.map((w) => html`<li>${w}</li>`)}</ul>` : ""}
+    <p class="changes-note">${view.showOriginal
+      ? "Showing the recipe as in the original."
+      : "Changed items are marked. They're CookPal's suggestions, not from the original."}</p>
+    <div class="changes-actions">
+      <button type="button" class="secondary button" data-toggle-original>${view.showOriginal ? "Show my adjusted recipe" : "Show the original"}</button>
+      <button type="button" class="text-button" data-edit-changes>Edit changes</button>
+    </div>
+  </section>`;
+}
+
+function changesEditor(prefs) {
+  const chosen = new Set(prefs.changes ?? []);
+  return html`<form class="changes-editor" id="changes-editor" hidden>
+    <p class="field-label">Adjust this recipe</p>
+    <div class="chips">
+      ${CHANGES.map((c) => html`<button type="button" class="chip" aria-pressed="${String(chosen.has(c))}">${c}</button>`)}
+    </div>
+    <label class="visually-hidden" for="change-note">Anything else</label>
+    <textarea id="change-note" rows="2" maxlength="200" placeholder="Anything else, e.g. less oil, no cream">${prefs.note ?? ""}</textarea>
+    <div class="changes-actions">
+      <button type="submit" class="primary">Apply changes</button>
+      <button type="button" class="text-button" data-cancel-changes>Cancel</button>
+    </div>
+  </form>`;
+}
+
+function wireChanges(root, ctx, videoId, here) {
+  const editor = $("#changes-editor", root);
+  const rerender = () => {
+    if (location.hash === here) render(root, ctx, videoId);
+  };
+
+  $$("[data-edit-changes]", root).forEach((b) =>
+    b.addEventListener("click", () => {
+      editor.hidden = false;
+      editor.querySelector(".chip")?.focus();
+    }),
+  );
+  $("[data-cancel-changes]", root)?.addEventListener("click", () => (editor.hidden = true));
+  $$(".chip", editor).forEach((chip) =>
+    chip.addEventListener("click", () => chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"))),
+  );
+  editor.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const changes = $$(".chip", editor).filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.textContent);
+    const note = $("#change-note", editor).value.trim();
+    ctx.savePrefs(videoId, { ...ctx.prefsFor(videoId), changes, note });
+    setShowOriginal(videoId, false);
+    rerender();
+  });
+
+  $("[data-toggle-original]", root)?.addEventListener("click", () => {
+    setShowOriginal(videoId, !currentRecipe(ctx, videoId, ctx.recipes.get(videoId)).showOriginal);
+    rerender();
+  });
+  $("[data-retry-adapt]", root)?.addEventListener("click", () => {
+    retryAdaptation(ctx, videoId);
+    rerender();
+  });
 }
 
 // ---------- Ingredients ----------
@@ -253,7 +361,7 @@ function ingredientRow(ing, recipe, video, factor, isReady) {
   const id = `ing-${slug(ing.name)}`;
   const fullName = `${ing.name} ${ing.local_name ?? ""}`;
   const amount = amountText(ing, recipe, factorFor(fullName, factor));
-  const asInVideo = formatAmount(ing.quantity, ing.unit);
+  const asInVideo = ing.source === "adapted" ? null : formatAmount(ing.quantity, ing.unit);
   const original = factor !== 1 && asInVideo && asInVideo !== amount.text ? asInVideo : null; // only if it changed
   const tip = scalingTip(fullName, factor);
 
@@ -311,12 +419,26 @@ function provenance(ing, video) {
       return html`<span>From the video's description</span>`;
     case "ai_estimate":
       return html`<span class="badge badge-estimate">Estimated</span>${at != null ? html` ${link("seen")}` : ""}`;
+    case "adapted":
+      return adaptedNote(ing, video);
     case "missing":
       if (video.platform === "instagram_caption") return html`<span>Named in the caption, without an amount</span>`;
       return at != null ? link("Seen") : html`<span>Not shown in the video</span>`;
     default:
       return "";
   }
+}
+
+// Changed for the cook's requests: say why, and what it was.
+function adaptedNote(ing, video) {
+  const why = ing.adapted?.request;
+  const origin = video.platform === "instagram_caption" ? "caption" : "video";
+  if (ing.adapted?.kind === "added") return html`<span class="badge badge-adapted">Added for you</span> <span>${why}</span>`;
+  if (ing.adapted?.kind === "replaced") {
+    return html`<span class="badge badge-adapted">Swapped for you</span> <span>instead of ${ing.original?.name} (${why})</span>`;
+  }
+  const was = formatAmount(ing.original?.quantity, ing.original?.unit);
+  return html`<span class="badge badge-adapted">Changed for you</span> <span>${why}${was ? `; ${was} in the ${origin}` : ""}</span>`;
 }
 
 // ---------- Notes ----------

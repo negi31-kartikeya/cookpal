@@ -74,14 +74,31 @@ export async function extractCaption(caption, url) {
   return body;
 }
 
+// Personalisation. Resolves to { requests, results, warnings, recipe }.
+export async function adaptRecipe({ id, changes, note }) {
+  let res;
+  try {
+    res = await fetch("/api/adapt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, changes, note }),
+    });
+  } catch {
+    throw NETWORK_ERROR;
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body?.ok) throw body?.error ?? NETWORK_ERROR;
+  return body;
+}
+
 // Ask / Recover chat. Resolves to { answer, source, steps, ingredients, at_s }.
-export async function askChat({ id, messages, step, servings }) {
+export async function askChat({ id, messages, step, servings, changes, note }) {
   let res;
   try {
     res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, messages, step, servings }),
+      body: JSON.stringify({ id, messages, step, servings, changes, note }),
     });
   } catch {
     throw NETWORK_ERROR;

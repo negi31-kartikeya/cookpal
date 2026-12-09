@@ -11,6 +11,7 @@ import { keepScreenOn, releaseScreen } from "../lib/wakelock.js";
 import { servingsFactor, scaleQuantity, factorFor, formatAmount } from "../lib/scale.js";
 import * as timers from "../lib/timers.js";
 import { loadEntry } from "./recipe.js";
+import { currentRecipe, ensureAdaptation } from "../lib/adapt.js";
 
 const CLIP_LEAD_IN_S = 2; // start a little early; timestamps are approximate
 
@@ -21,7 +22,9 @@ const AMOUNT_IN_TEXT = /\d+(\.\d+)?\s*(cups?|tsp|tbsp|teaspoons?|tablespoons?|g|
 export async function render(root, ctx, videoId, stepNumber) {
   const entry = await loadEntry(root, ctx, videoId);
   if (!entry) return;
-  const { recipe, video } = entry;
+  await ensureAdaptation(ctx, videoId); // instant when the prep screen already fetched it
+  const { video } = entry;
+  const { recipe } = currentRecipe(ctx, videoId, entry);
   const total = recipe.steps.length;
 
   if (stepNumber < 1) return ctx.go(`#/r/${videoId}/cook/1`);
@@ -51,6 +54,7 @@ export async function render(root, ctx, videoId, stepNumber) {
 
         <article class="step" aria-live="polite">
           ${step.source === "ai_estimate" ? html`<p class="badge badge-estimate">Estimated step</p>` : ""}
+          ${step.adapted ? html`<p class="badge badge-adapted">Changed for you: ${step.adapted.request}</p>` : ""}
           <h1 class="instruction ${step.instruction.length > 100 ? "is-long" : ""}">${step.instruction}</h1>
 
           ${step.uses.length ? usesList(step, recipe, factor, target) : ""}
@@ -212,11 +216,17 @@ function clipBlock(step, next, video) {
     : "Open the video on YouTube"}</a>`;
 
   // No timestamp, or the owner doesn't allow embedding: a link is all we can offer.
+  // Changed or added for the cook's requests: the clip (if any) shows the original method.
+  const changedNote = step.adapted
+    ? html`<p class="clip-note">${step.start_s != null ? "This step was changed for you; the clip shows the original method." : "This step was added for you, so there's no clip."}</p>`
+    : "";
+  if (step.start_s == null && step.adapted) return html`<div class="clip">${changedNote}</div>`;
   if (step.start_s == null || video.embeddable === false) {
     return html`<div class="clip">${youtubeLink}</div>`;
   }
   const end = clipEnd(step, next);
   return html`<div class="clip" id="clip">
+    ${changedNote}
     <div class="clip-frame"></div>
     <button type="button" class="secondary button" data-clip>
       Watch this step (${formatClock(step.start_s)}${end ? `–${formatClock(end)}` : ""})

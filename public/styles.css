@@ -645,3 +645,34 @@ textarea { resize: vertical; margin-top: 0.75rem; font-size: var(--step--1); min
 @media (min-width: 36rem) { .ask-form { padding-left: calc(50% - 16rem); padding-right: calc(50% - 16rem); } }
 .ask-form textarea { margin: 0; min-height: var(--tap); resize: none; font-size: var(--step-0); }
 .ask-form .primary { width: auto; flex: none; padding: 0 1.25rem; }
+
+/* ---------- The cook's changes ---------- */
+
+.changes-open { margin: 0 0 var(--gap); }
+.changes-open .text-button { margin: 0; text-align: left; }
+
+.changes-panel { margin-bottom: var(--gap); padding: var(--gap); background: var(--plate); border-radius: var(--radius); border-left: 6px solid var(--ink); }
+.changes-panel h2 { font-size: var(--step-1); margin-bottom: 0.5rem; }
+.changes-panel p { margin: 0; }
+.changes-loading::before { content: ""; display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.5rem; vertical-align: -0.1rem; border: 3px solid var(--haldi-deep); border-top-color: transparent; border-radius: 50%; animation: spin 0.9s linear infinite; }
+
+.change-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.result-status { display: inline-block; margin-left: 0.35rem; padding: 0 0.5rem; border-radius: 6px; font-size: var(--step--1); font-weight: 600; background: var(--steel); }
+.result-applied .result-status { background: #dcefe3; color: var(--patta); }
+.result-impossible .result-status, .result-failed .result-status { background: #fdf1c7; color: #6b4e00; }
+.result-summary { font-size: var(--step--1); }
+.removed { margin-top: 0.6rem !important; font-size: var(--step--1); }
+.change-warnings { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: var(--step--1); color: var(--mirchi); }
+.changes-note { margin-top: 0.6rem !important; font-size: var(--step--1); color: var(--muted); }
+.changes-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+.changes-actions .secondary, .changes-actions .primary { width: auto; font-size: var(--step-0); min-height: 2.75rem; padding: 0.3rem 1rem; }
+.changes-actions .text-button { margin: 0; }
+
+.changes-editor { margin-bottom: var(--gap); padding: var(--gap); background: var(--plate); border-radius: var(--radius); }
+.changes-editor[hidden] { display: none; }
+.changes-editor .field-label { margin: 0 0 0.5rem; }
+
+.badge-adapted { background: var(--ink); color: var(--plate); }
+.clip-note { margin: 0; font-size: var(--step--1); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { .changes-loading::before { animation: none; } }

@@ -4,9 +4,10 @@
 
 import { html, mount, $, $$ } from "../lib/dom.js";
 import { local } from "../lib/store.js";
+import { CHANGES } from "../lib/adapt.js";
 import { startJob, startCaptionJob } from "./making.js";
 
-export const CHANGES = ["Less spicy", "No onion-garlic", "Jain", "No oven", "Pressure cooker"];
+
 const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 20;
 
