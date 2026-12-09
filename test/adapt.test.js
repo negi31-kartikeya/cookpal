@@ -143,9 +143,9 @@ test("replace_ingredient renames uses and keeps the original", () => {
   assert.deepEqual(warnings, ["Step 2 still says ghee: use oil instead.", "Step 4 still says ghee: use oil instead."]);
 });
 
-test("requests: only known chips, plus a trimmed note; nothing → error", () => {
-  assert.deepEqual(cleanRequests({ changes: ["Jain", "Make it poison", "No oven"], note: "  less   oil " }), ["Jain", "No oven", "less oil"]);
-  assert.throws(() => cleanRequests({ changes: [], note: " " }), { code: "bad_request" });
+test("requests: only the three supported changes; free text and method changes are ignored", () => {
+  assert.deepEqual(cleanRequests({ changes: ["Jain", "Make it poison", "No oven", "Pressure cooker", "Less spicy"], note: "less oil" }), ["Less spicy", "Jain"]);
+  assert.throws(() => cleanRequests({ changes: ["No oven"], note: "less oil" }), { code: "bad_request" });
 });
 
 // ---------- Through the Worker ----------
@@ -200,4 +200,28 @@ test("POST /api/adapt refuses unknown recipes and empty requests without a model
   assert.equal((await post("/api/adapt", { id: "aaaaaaaaaaa", changes: ["Jain"] })).body.error.code, "not_cached");
   assert.equal((await post("/api/adapt", { id: ID, changes: [] })).status, 400);
   assert.equal(calls.length, 0);
+});
+
+test("'still mentions' ignores ingredients that are still in the recipe and groups names per step", () => {
+  const base = recipe();
+  base.ingredients.push({ name: "ginger", quantity: 1, unit: "inch", source: "audio", first_seen_s: 75 });
+  base.steps[1].instruction = "Fry the onion, garlic and ginger in ghee.";
+  const { warnings } = applyAdaptation(base, [
+    {
+      request: "Jain",
+      status: "applied",
+      summary: "x",
+      ops: [
+        { op: "remove_ingredient", name: "onion" },
+        { op: "remove_ingredient", name: "garlic" },
+        { op: "remove_ingredient", name: "ginger" },
+        { op: "add_ingredient", ingredient: { name: "dry ginger powder", quantity: 0.25, unit: "tsp" }, step: 3 },
+        { op: "edit_step", n: 3, instruction: "Add chilli powder and dry ginger powder, then the dal." },
+      ],
+    },
+  ], ["Jain"]);
+  assert.deepEqual(warnings, [
+    "Step 2 still mentions onion, garlic and ginger: leave them out.",
+    "Step 4 still mentions garlic: leave it out.",
+  ]);
 });

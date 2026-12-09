@@ -1,4 +1,9 @@
-// POST /api/adapt {"id": "<recipe id>", "changes": ["Jain", ...], "note": "less oil"}
+// POST /api/adapt {"id": "<recipe id>", "changes": ["Less spicy" | "No onion-garlic" | "Jain", ...]}
+//
+// Deliberately narrow: only changes whose outcome is predictable (amounts, leaving
+// ingredients out). Method changes (no oven, pressure cooker) and free text were
+// removed: CookPal can't vouch that an untested method works, so those questions
+// go to the chat, where answers are labelled as general knowledge.
 //
 // Personalisation on top of the faithful recipe. The model returns, per request,
 // a status (applied / not_needed / impossible), a one-line summary and a list of
@@ -14,8 +19,7 @@ import { adaptMessages, ADAPT_PROMPT_VERSION } from "./prompts/adapt.js";
 import { loadRecipeEntry } from "./cache.js";
 import { checkBudget, recordSpend, claimChatSlot } from "./guard.js";
 
-export const CHANGE_CHIPS = ["Less spicy", "No onion-garlic", "Jain", "No oven", "Pressure cooker"];
-const MAX_NOTE_CHARS = 200;
+export const CHANGE_CHIPS = ["Less spicy", "No onion-garlic", "Jain"];
 const MAX_TIMER_SECONDS = 6 * 3600;
 
 export async function handleAdapt(request, env, body) {
@@ -75,10 +79,8 @@ export async function getCachedAdaptation(env, entry, body) {
 const publicAdaptation = (a) => ({ requests: a.requests, results: a.results, warnings: a.warnings, recipe: a.recipe });
 
 export function cleanRequests(body) {
-  const chips = Array.isArray(body?.changes) ? CHANGE_CHIPS.filter((c) => body.changes.includes(c)) : [];
-  const note = typeof body?.note === "string" ? body.note.replace(/\s+/g, " ").trim().slice(0, MAX_NOTE_CHARS) : "";
-  const requests = note ? [...chips, note] : chips;
-  if (!requests.length) throw errors.badRequest("Choose a change or write one.");
+  const requests = Array.isArray(body?.changes) ? CHANGE_CHIPS.filter((c) => body.changes.includes(c)) : [];
+  if (!requests.length) throw errors.badRequest("Choose a change.");
   return requests;
 }
 
@@ -261,16 +263,26 @@ function finishSteps(recipe) {
 }
 
 function stillMentioned(recipe, removed) {
+  const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const currentNames = recipe.ingredients.map((i) => i.name);
   const warnings = [];
-  for (const { name, replacedBy } of removed) {
-    const word = new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-    for (const s of recipe.steps) {
-      if (!word.test(s.instruction)) continue;
-      warnings.push(
-        replacedBy
-          ? `Step ${s.n} still says ${name}: use ${replacedBy} instead.`
-          : `Step ${s.n} still mentions ${name}: leave it out.`,
-      );
+  for (const s of recipe.steps) {
+    const left = []; // removed ingredients this step still mentions
+    for (const { name, replacedBy } of removed) {
+      // Ignore mentions that are part of an ingredient still in the recipe ("dry ginger powder" isn't "ginger").
+      let instruction = s.instruction;
+      for (const current of currentNames) {
+        if (current.toLowerCase() !== name.toLowerCase() && current.toLowerCase().includes(name.toLowerCase())) {
+          instruction = instruction.replace(new RegExp(escape(current), "gi"), "");
+        }
+      }
+      if (!new RegExp(`\\b${escape(name)}\\b`, "i").test(instruction)) continue;
+      if (replacedBy) warnings.push(`Step ${s.n} still says ${name}: use ${replacedBy} instead.`);
+      else left.push(name);
+    }
+    if (left.length) {
+      const names = left.length === 1 ? left[0] : `${left.slice(0, -1).join(", ")} and ${left.at(-1)}`;
+      warnings.push(`Step ${s.n} still mentions ${names}: leave ${left.length === 1 ? "it" : "them"} out.`);
     }
   }
   return warnings;
