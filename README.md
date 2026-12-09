@@ -57,6 +57,7 @@ The spend cap and visitor limit are read from KV first, so they can be changed l
 ```sh
 npx wrangler kv key put --binding=KV --remote "config:daily_spend_cap_usd" "5"
 npx wrangler kv key put --binding=KV --remote "config:visitor_daily_limit" "20"
+npx wrangler kv key put --binding=KV --remote "config:visitor_daily_chats" "80"
 npx wrangler kv key get --binding=KV --remote "spend:$(date -u +%F)"   # today's spend so far
 ```
 
@@ -69,6 +70,7 @@ Delete a `config:` key to fall back to the value in `wrangler.jsonc`. Changes ca
 | `GET /api/health` | Up check; shows which secrets are set (never their values) |
 | `POST /api/recipe` `{"url": "..."}` | Main flow. Streams newline-delimited JSON events: `status`, `video` (after the pre-check), `heartbeat` (every 5 s), then `recipe` or `error`. Cached videos return immediately and cost nothing. |
 | `POST /api/caption` `{"caption": "...", "url": "<optional reel link>"}` | Instagram: a text-only recipe from the reel's pasted caption. Returns the recipe, or `caption_no_recipe` when the caption doesn't contain one. |
+| `POST /api/chat` `{"id", "messages", "step", "servings"}` | Ask / Recover: a short answer about the cached recipe, with `source` = `video`, `mixed` or `general` and the steps/timestamp it used. |
 | `GET /api/recipe/<videoId>` | The cached recipe, for page reloads. Never triggers an extraction. |
 | `POST /api/precheck` `{"url": "..."}` | Free/cheap checks before extraction: link type, private/deleted, live, length, and a text-only "is this a recipe?" check on the title and description. Rejects only clear non-recipes. Instagram links return `instagram_paste_caption`. |
 
@@ -107,6 +109,15 @@ Instagram's terms don't allow automated access, and Meta's APIs are the only per
 - The screen stays on in cook mode and while a recipe is being made.
 - If the recipe is scaled and the instruction itself mentions an amount ("2.5 cups of water"), a note says to use the scaled list instead.
 
+## Ask / Recover chat
+
+"Ask or fix" in cook mode (and a link on the prep screen) opens a chat for questions and mistakes: "how much salt for 4?", "I added too much salt", "what can I use instead of ghee?".
+
+- The server loads the cached recipe itself; the browser can't swap in a different one. The model sees the ingredients, steps, tips, video notes and uncertain items, the step you're on and how many you're cooking for, with amounts already scaled in code so it quotes numbers instead of doing arithmetic.
+- Every answer is labelled **From the video** (or caption), **Partly from the video**, or **General cooking knowledge, not from the video**. The label is checked in code: an answer can only claim the video if it points to a real step, ingredient or timestamp in the recipe; otherwise it's shown as general knowledge. Answers that cite a step or moment link to it.
+- Mistakes: video notes and tips are checked first, then one practical fix. Food-safety questions get the cautious answer.
+- Cheap text model, 2–3 sentence answers in the language you type in. Daily per-visitor limit `visitor_daily_chats` (default 40), changeable live in KV like the other limits.
+
 ## Known limits (POC)
 
 - **Closing the tab during extraction may still cost money.** Extraction takes about 40–70 seconds. If the page is closed mid-way, the server may stop the work, but the AI call may already be paid for and the result isn't saved. Reopening the link starts over.
@@ -123,6 +134,7 @@ Instagram's terms don't allow automated access, and Meta's APIs are the only per
 src/index.js        API router
 src/recipeStream.js POST /api/recipe: cache → budget → pre-check → visitor limit → extraction
 src/extract.js      Gemini extraction + KV cache
+src/chat.js         POST /api/chat: grounded answers with a checked source label
 src/caption.js      POST /api/caption: Instagram caption → text-only recipe (never fetches Instagram)
 src/recipe.js       cleans and checks the model's recipe JSON
 src/guard.js        daily spend cap, visitor limit, live settings
