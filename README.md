@@ -138,7 +138,7 @@ Three changes, chosen on home or with "Adjust this recipe" on the prep screen: *
 - The spend cap and visitor limit are approximate: KV is eventually consistent, so two requests at the same moment can both pass. Days are UTC (they reset at 5:30 am IST).
 - Timer sound needs a tap first (browser rule; starting a timer counts). On iPhone the silent switch can mute it; the vibration (Android) and on-screen notice still work. If the phone locks or the tab is in the background, the alarm sounds when you come back to the page.
 - If two people submit the same new video at the same moment, both extractions run and are paid for; the second result overwrites the first in the cache.
-- The model's output is checked in code where possible (see `src/recipe.js`): an ingredient said to come from the video without a timestamp is shown as an estimate, duplicates are merged, and non-food items move to equipment. Each correction is listed under "uncertain".
+- The model's output is checked in code where possible (see `src/recipe.js`): an ingredient said to come from the video without a timestamp is shown as an estimate, duplicates are merged, non-food items move to equipment, and placeholders the model sometimes leaks ("null" as an amount, "Add null cups of water") are repaired with the step's real amount or "(amount not stated)". The screens apply the same repair, so recipes cached before a fix are covered too. Each correction is listed under "uncertain".
 - Output can vary slightly between runs of the same video. The first result is cached, so a given link gives a stable recipe.
 
 ## Project layout
