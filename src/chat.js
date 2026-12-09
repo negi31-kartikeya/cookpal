@@ -1,4 +1,5 @@
-// POST /api/chat {"id": "<recipe id>", "messages": [{role, content}...], "step": 5, "servings": 4}
+// POST /api/chat {"id": "<recipe id>", "messages": [{role, content}...], "step": 5, "servings": 4,
+//                 "changes": [...], "note": "..."}   (changes/note: use the adapted recipe if one exists)
 //
 // Ask / Recover while cooking. The recipe comes from our cache, never from the
 // browser, so answers are grounded in what was actually extracted. Each answer
@@ -11,8 +12,8 @@ import { errors } from "./errors.js";
 import { chatJson } from "./openrouter.js";
 import { chatMessages } from "./prompts/chat.js";
 import { parseTimestamp } from "./recipe.js";
-import { getCachedEntry } from "./extract.js";
-import { isCaptionId, getCachedCaptionEntry } from "./caption.js";
+import { loadRecipeEntry } from "./cache.js";
+import { getCachedAdaptation } from "./adapt.js";
 import { checkBudget, recordSpend, claimChatSlot } from "./guard.js";
 import { servingsFactor, scaleQuantity, factorFor, formatAmount } from "../public/lib/scale.js";
 
@@ -22,7 +23,10 @@ const MAX_ANSWER_CHARS = 800;
 const TIMESTAMP_TOLERANCE_S = 3;
 
 export async function handleChat(request, env, body) {
-  const entry = await loadRecipe(env, body?.id);
+  const original = await loadRecipeEntry(env, body?.id);
+  // If the cook asked for changes (Jain, less oil...) and they've been applied, talk about that version.
+  const adaptation = await getCachedAdaptation(env, original, body);
+  const entry = adaptation ? { ...original, recipe: adaptation.recipe } : original;
   const history = cleanHistory(body?.messages);
   const { recipe } = entry;
   const step = Number.isInteger(body?.step) && body.step >= 1 && body.step <= recipe.steps.length ? body.step : null;
@@ -50,15 +54,6 @@ export async function handleChat(request, env, body) {
     JSON.stringify({ event: "chat", id: entry.video.id, source: reply.source, cost_usd: res.costUsd, latency_ms: res.latencyMs }),
   );
   return { ok: true, ...reply };
-}
-
-async function loadRecipe(env, id) {
-  if (typeof id !== "string") throw errors.badRequest("Missing recipe id.");
-  const caption = isCaptionId(id);
-  if (!caption && !/^[A-Za-z0-9_-]{11}$/.test(id)) throw errors.badRequest("Unknown recipe id.");
-  const entry = caption ? await getCachedCaptionEntry(env, id) : await getCachedEntry(env, id);
-  if (!entry || entry.recipe?.is_recipe === false) throw errors.notCached();
-  return entry;
 }
 
 function cleanHistory(messages) {
