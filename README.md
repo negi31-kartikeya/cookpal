@@ -70,7 +70,8 @@ Delete a `config:` key to fall back to the value in `wrangler.jsonc`. Changes ca
 | `GET /api/health` | Up check; shows which secrets are set (never their values) |
 | `POST /api/recipe` `{"url": "..."}` | Main flow. Streams newline-delimited JSON events: `status`, `video` (after the pre-check), `heartbeat` (every 5 s), then `recipe` or `error`. Cached videos return immediately and cost nothing. |
 | `POST /api/caption` `{"caption": "...", "url": "<optional reel link>"}` | Instagram: a text-only recipe from the reel's pasted caption. Returns the recipe, or `caption_no_recipe` when the caption doesn't contain one. |
-| `POST /api/chat` `{"id", "messages", "step", "servings"}` | Ask / Recover: a short answer about the cached recipe, with `source` = `video`, `mixed` or `general` and the steps/timestamp it used. |
+| `POST /api/adapt` `{"id", "changes": [...], "note"}` | Personalisation: the cook's changes as checked edits to the cached recipe, with a status per request (`applied`, `not_needed`, `impossible`, `failed`) and warnings. |
+| `POST /api/chat` `{"id", "messages", "step", "servings", "changes", "note"}` | Ask / Recover: a short answer about the cached recipe, with `source` = `video`, `mixed` or `general` and the steps/timestamp it used. |
 | `GET /api/recipe/<videoId>` | The cached recipe, for page reloads. Never triggers an extraction. |
 | `POST /api/precheck` `{"url": "..."}` | Free/cheap checks before extraction: link type, private/deleted, live, length, and a text-only "is this a recipe?" check on the title and description. Rejects only clear non-recipes. Instagram links return `instagram_paste_caption`. |
 
@@ -109,6 +110,16 @@ Instagram's terms don't allow automated access, and Meta's APIs are the only per
 - The screen stays on in cook mode and while a recipe is being made.
 - If the recipe is scaled and the instruction itself mentions an amount ("2.5 cups of water"), a note says to use the scaled list instead.
 
+## Personalisation (changes)
+
+The chips on home (Less spicy, No onion-garlic, Jain, No oven, Pressure cooker) and the free-text box, or "Adjust this recipe" on the prep screen, adapt the recipe after extraction. The extraction itself always stays faithful to the video.
+
+- The model doesn't rewrite the recipe. It returns a short list of edits (remove/replace/add an ingredient, change an amount, edit/add/remove a step) and, per request, a status and a one-line summary. `src/adapt.js` applies the edits to a copy of the recipe and checks them: edits that name an ingredient or step that doesn't exist are dropped; a request whose edits all fail is shown as "Couldn't do", not as changed.
+- Each request is reported honestly: **Changed**, **Already fits** ("this recipe doesn't use an oven"), **Can't do**, or **Couldn't do**. A change that would remove the dish's main ingredient (Jain aloo paratha) is "Can't do", with the usual alternative named, instead of quietly becoming another dish.
+- Every changed item is labelled "Changed / Swapped / Added for you" with the request that caused it and the original amount; nothing changed is shown as coming from the video. Steps that still mention a removed ingredient are flagged. Changed steps keep their clip, with a note that it shows the original method.
+- "Show the original" switches back at any time. Prep, cook mode and the chat all use the same version.
+- Same recipe + same changes → cached result, no cost. Servings scaling still runs in the browser, on top of the adjusted recipe. Requests count against the daily question allowance.
+
 ## Ask / Recover chat
 
 "Ask or fix" in cook mode (and a link on the prep screen) opens a chat for questions and mistakes: "how much salt for 4?", "I added too much salt", "what can I use instead of ghee?".
@@ -134,6 +145,8 @@ Instagram's terms don't allow automated access, and Meta's APIs are the only per
 src/index.js        API router
 src/recipeStream.js POST /api/recipe: cache → budget → pre-check → visitor limit → extraction
 src/extract.js      Gemini extraction + KV cache
+src/adapt.js        POST /api/adapt: personalisation as checked edits
+src/cache.js        loads a cached recipe (video or caption) by id
 src/chat.js         POST /api/chat: grounded answers with a checked source label
 src/caption.js      POST /api/caption: Instagram caption → text-only recipe (never fetches Instagram)
 src/recipe.js       cleans and checks the model's recipe JSON
@@ -146,6 +159,7 @@ src/prompts/        prompts as JS modules
 test/               unit tests (node --test)
 public/app.js       hash router: #/ home, #/making progress, #/r/<videoId> recipe
 public/screens/     one module per screen
+public/lib/adapt.js which version of the recipe to show (original or adjusted)
 public/lib/         API client (reads the NDJSON stream), servings scaling, safe storage, wake lock, HTML escaping
 public/fixtures/    saved recipes for working on the UI offline
 spike/              throwaway feasibility tests (spike 1: YouTube → Gemini)
