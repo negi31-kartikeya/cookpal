@@ -7,6 +7,7 @@ import { precheck, publicPrecheck } from "./precheck.js";
 import { handleRecipeRequest, getCachedRecipe } from "./recipeStream.js";
 import { checkBudget, recordSpend } from "./guard.js";
 import { handleCaption } from "./caption.js";
+import { handleChat } from "./chat.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -33,6 +34,11 @@ export default {
       // Instagram: a recipe from a pasted caption. Nothing is fetched from Instagram.
       if (pathname === "/api/caption" && method === "POST") {
         return json(await handleCaption(request, env, await readJsonBody(request)));
+      }
+
+      // Ask / Recover chat about a cached recipe.
+      if (pathname === "/api/chat" && method === "POST") {
+        return json(await handleChat(request, env, await readJsonBody(request)));
       }
 
       // Cached recipe only, for page reloads. Never spends money.

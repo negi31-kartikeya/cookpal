@@ -6,11 +6,12 @@
 // Settings are read from KV first, so they can be changed without a deploy:
 //   npx wrangler kv key put --binding=KV --remote "config:daily_spend_cap_usd" "5"
 //   npx wrangler kv key put --binding=KV --remote "config:visitor_daily_limit" "20"
+//   npx wrangler kv key put --binding=KV --remote "config:visitor_daily_chats" "80"
 // If no KV value is set, the wrangler.jsonc var is used, then the default below.
 
 import { errors } from "./errors.js";
 
-const DEFAULTS = { daily_spend_cap_usd: 2, visitor_daily_limit: 10 };
+const DEFAULTS = { daily_spend_cap_usd: 2, visitor_daily_limit: 10, visitor_daily_chats: 40 };
 const TWO_DAYS = 2 * 24 * 3600;
 const ONE_WEEK = 7 * 24 * 3600;
 
@@ -63,4 +64,14 @@ async function visitorId(request) {
   const bytes = new TextEncoder().encode(`${today()}|${ip}`);
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return [...hash.slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Same idea for chat questions, with their own (higher) daily allowance.
+export async function claimChatSlot(env, request) {
+  const limit = await getSetting(env, "visitor_daily_chats");
+  const key = `chat:${today()}:${await visitorId(request)}`;
+  const used = Number((await env.KV.get(key)) ?? 0) || 0;
+  if (used >= limit) throw errors.chatLimit(limit);
+  await env.KV.put(key, String(used + 1), { expirationTtl: TWO_DAYS });
+  return { used: used + 1, limit };
 }

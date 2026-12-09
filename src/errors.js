@@ -84,6 +84,12 @@ export const errors = {
 
   captionInvalid: (message) => new AppError("caption_invalid", message, { status: 400, action: "edit_caption" }),
 
+  chatLimit: (limit) =>
+    new AppError("chat_limit", `You've asked ${limit} questions today, which is the daily limit for this preview. The recipe and cook mode still work.`, {
+      status: 429,
+      details: { limit },
+    }),
+
   notCached: () =>
     new AppError("not_cached", "We don't have this recipe yet. Paste the video link to create it.", { status: 404 }),
 };
