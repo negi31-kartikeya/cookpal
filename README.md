@@ -68,6 +68,7 @@ Delete a `config:` key to fall back to the value in `wrangler.jsonc`. Changes ca
 |---|---|
 | `GET /api/health` | Up check; shows which secrets are set (never their values) |
 | `POST /api/recipe` `{"url": "..."}` | Main flow. Streams newline-delimited JSON events: `status`, `video` (after the pre-check), `heartbeat` (every 5 s), then `recipe` or `error`. Cached videos return immediately and cost nothing. |
+| `POST /api/caption` `{"caption": "...", "url": "<optional reel link>"}` | Instagram: a text-only recipe from the reel's pasted caption. Returns the recipe, or `caption_no_recipe` when the caption doesn't contain one. |
 | `GET /api/recipe/<videoId>` | The cached recipe, for page reloads. Never triggers an extraction. |
 | `POST /api/precheck` `{"url": "..."}` | Free/cheap checks before extraction: link type, private/deleted, live, length, and a text-only "is this a recipe?" check on the title and description. Rejects only clear non-recipes. Instagram links return `instagram_paste_caption`. |
 
@@ -88,6 +89,16 @@ Scaling runs in the browser (`public/lib/scale.js`): it's arithmetic, so it's in
 - Whole spices (bay leaf, cloves, cardamom, cinnamon) stay at the video's amount.
 - If the video doesn't say how many it serves, amounts stay exactly as in the video.
 
+## Instagram: paste the caption
+
+Instagram's terms don't allow automated access, and Meta's APIs are the only permitted programmatic route. So **CookPal never fetches anything from Instagram**: no page, no video, no caption.
+
+- Paste an Instagram link and the home screen explains why it can't be opened and asks for the reel's caption instead, with short steps for copying it (the Instagram app has no copy button for captions).
+- The caption is turned into a recipe with a cheap text-only model. Everything is labelled **"from the caption"**: no clips, no timestamps, nothing estimated, and nothing added because the dish "usually" has it.
+- If the caption has ingredients but no method, you get the prep list and a note that there's nothing to cook step by step.
+- If the caption has no recipe ("comment RECIPE and I'll DM you", "recipe in bio"), CookPal says so instead of guessing.
+- The reel link is optional and only used to link back to the reel. Same caption → same recipe from the cache, at no cost.
+
 ## Cook mode
 
 - One step per screen: the instruction, what goes in (scaled), "Done when", and a timer if the video gives a duration. Arrow keys work on a laptop.
@@ -99,7 +110,7 @@ Scaling runs in the browser (`public/lib/scale.js`): it's arithmetic, so it's in
 ## Known limits (POC)
 
 - **Closing the tab during extraction may still cost money.** Extraction takes about 40–70 seconds. If the page is closed mid-way, the server may stop the work, but the AI call may already be paid for and the result isn't saved. Reopening the link starts over.
-- Instagram links are not fetched yet: you paste the reel's caption instead.
+- Instagram recipes are only as good as the caption: many reels keep the recipe in the video or in DMs.
 - The spend cap and visitor limit are approximate: KV is eventually consistent, so two requests at the same moment can both pass. Days are UTC (they reset at 5:30 am IST).
 - Timer sound needs a tap first (browser rule; starting a timer counts). On iPhone the silent switch can mute it; the vibration (Android) and on-screen notice still work. If the phone locks or the tab is in the background, the alarm sounds when you come back to the page.
 - If two people submit the same new video at the same moment, both extractions run and are paid for; the second result overwrites the first in the cache.
@@ -112,6 +123,7 @@ Scaling runs in the browser (`public/lib/scale.js`): it's arithmetic, so it's in
 src/index.js        API router
 src/recipeStream.js POST /api/recipe: cache → budget → pre-check → visitor limit → extraction
 src/extract.js      Gemini extraction + KV cache
+src/caption.js      POST /api/caption: Instagram caption → text-only recipe (never fetches Instagram)
 src/recipe.js       cleans and checks the model's recipe JSON
 src/guard.js        daily spend cap, visitor limit, live settings
 src/precheck.js     checks before extraction
