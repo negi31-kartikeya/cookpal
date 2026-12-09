@@ -6,6 +6,7 @@ import { errors } from "./errors.js";
 import { precheck, publicPrecheck } from "./precheck.js";
 import { handleRecipeRequest, getCachedRecipe } from "./recipeStream.js";
 import { checkBudget, recordSpend } from "./guard.js";
+import { handleCaption } from "./caption.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -27,6 +28,11 @@ export default {
       // Main flow: streams progress, then the recipe (cached or freshly extracted).
       if (pathname === "/api/recipe" && method === "POST") {
         return handleRecipeRequest(request, env, ctx);
+      }
+
+      // Instagram: a recipe from a pasted caption. Nothing is fetched from Instagram.
+      if (pathname === "/api/caption" && method === "POST") {
+        return json(await handleCaption(request, env, await readJsonBody(request)));
       }
 
       // Cached recipe only, for page reloads. Never spends money.

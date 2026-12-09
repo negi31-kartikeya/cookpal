@@ -7,17 +7,19 @@
 //   - step "uses" must name a listed ingredient
 // Every correction adds a line to `uncertain`, so it stays visible.
 
-export const INGREDIENT_SOURCES = ["audio", "on_screen", "description", "visual", "ai_estimate", "missing"];
-const STEP_SOURCES = ["audio", "on_screen", "description", "visual", "ai_estimate"];
+export const INGREDIENT_SOURCES = ["audio", "on_screen", "description", "caption", "visual", "ai_estimate", "missing"];
+const STEP_SOURCES = ["audio", "on_screen", "description", "caption", "visual", "ai_estimate"];
 const VIDEO_SOURCES = ["audio", "on_screen", "visual"]; // claims that must point to a moment
 // Most → least reliable; a merged line takes the least reliable of its parts.
-const RELIABILITY = { audio: 0, on_screen: 0, description: 1, visual: 2, ai_estimate: 3, missing: 4 };
+const RELIABILITY = { audio: 0, on_screen: 0, description: 1, caption: 1, visual: 2, ai_estimate: 3, missing: 4 };
 
 const NON_FOOD = /\b(charcoal|coal|foil|skewers?|toothpicks?|parchment|butter paper|cling ?film|muslin|cheesecloth|twine)\b/i;
 const MAX_TIMER_SECONDS = 6 * 3600;
 const MAX_NOTES = 15;
 
-export function normalizeRecipe(raw, { durationSeconds = null } = {}) {
+// textOnly: the recipe came from pasted text (an Instagram caption), not a video,
+// so there are no timestamps, clips or video notes, whatever the model returned.
+export function normalizeRecipe(raw, { durationSeconds = null, textOnly = false } = {}) {
   const uncertain = strings(raw?.uncertain);
 
   if (raw?.is_recipe === false) {
@@ -25,6 +27,7 @@ export function normalizeRecipe(raw, { durationSeconds = null } = {}) {
   }
 
   const toSeconds = (value) => {
+    if (textOnly) return null;
     const s = parseTimestamp(value);
     return s != null && durationSeconds != null && s > durationSeconds + 2 ? null : s;
   };
@@ -43,6 +46,7 @@ export function normalizeRecipe(raw, { durationSeconds = null } = {}) {
     }
 
     let source = INGREDIENT_SOURCES.includes(item.source) ? item.source : "ai_estimate";
+    if (textOnly && VIDEO_SOURCES.includes(source)) source = "caption"; // no video was seen: it can only be the text
     const firstSeen = toSeconds(item.first_seen);
     if (VIDEO_SOURCES.includes(source) && firstSeen == null) {
       source = "ai_estimate";
@@ -92,12 +96,12 @@ export function normalizeRecipe(raw, { durationSeconds = null } = {}) {
       parallel_with: (Array.isArray(s.parallel_with) ? s.parallel_with : [])
         .map((n) => newNumber.get(n))
         .filter((n) => n != null && n !== i + 1),
-      source: STEP_SOURCES.includes(s.source) ? s.source : "ai_estimate",
+      source: textOnly ? "caption" : STEP_SOURCES.includes(s.source) ? s.source : "ai_estimate",
     };
   });
 
   // ---------- Notes ----------
-  const videoNotes = (Array.isArray(raw?.video_notes) ? raw.video_notes : [])
+  const videoNotes = (!textOnly && Array.isArray(raw?.video_notes) ? raw.video_notes : [])
     .map((v) => ({ at_s: toSeconds(v?.at), note: str(v?.note) }))
     .filter((v) => v.note)
     .slice(0, MAX_NOTES);
@@ -118,6 +122,7 @@ export function normalizeRecipe(raw, { durationSeconds = null } = {}) {
     steps,
     tips: strings(raw?.tips).slice(0, 10),
     video_notes: videoNotes,
+    ...(textOnly ? { caption_status: ["full", "ingredients_only"].includes(raw?.caption_status) ? raw.caption_status : "full" } : {}),
     uncertain: [...new Set(uncertain)],
   };
 }

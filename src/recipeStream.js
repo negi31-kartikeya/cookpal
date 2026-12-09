@@ -15,6 +15,7 @@ import { precheck, publicPrecheck } from "./precheck.js";
 import { getCachedEntry, extractAndCache, assertIsRecipe } from "./extract.js";
 import { checkBudget, recordSpend, claimVisitorSlot } from "./guard.js";
 import { errors } from "./errors.js";
+import { isCaptionId, getCachedCaptionEntry } from "./caption.js";
 
 const HEARTBEAT_MS = 5000;
 
@@ -95,9 +96,11 @@ async function run(request, env, send) {
 }
 
 // GET /api/recipe/<videoId> → the cached entry (for page reloads), never triggers extraction.
+// Ids are YouTube video ids, or "cap-…" for recipes made from a pasted Instagram caption.
 export async function getCachedRecipe(env, videoId) {
-  if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) throw errors.invalidUrl();
-  const entry = await getCachedEntry(env, videoId);
+  const caption = isCaptionId(videoId);
+  if (!caption && !/^[A-Za-z0-9_-]{11}$/.test(videoId)) throw errors.invalidUrl();
+  const entry = caption ? await getCachedCaptionEntry(env, videoId) : await getCachedEntry(env, videoId);
   if (!entry) throw errors.notCached();
   assertIsRecipe(entry);
   return { ok: true, video: entry.video, recipe: entry.recipe, extraction: publicExtraction(entry) };

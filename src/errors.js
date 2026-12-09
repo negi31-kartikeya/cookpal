@@ -27,7 +27,7 @@ export const errors = {
   instagramPasteCaption: () =>
     new AppError(
       "instagram_paste_caption",
-      "We can't open Instagram reels directly yet. Paste the reel's caption and we'll build the recipe from it.",
+      "Instagram doesn't allow apps to read reels automatically, so CookPal can't open this link. Copy the reel's caption and paste it instead; we'll build the recipe from that.",
       { status: 422, action: "paste_caption" },
     ),
 
@@ -74,6 +74,15 @@ export const errors = {
       status: 429,
       details: { limit },
     }),
+
+  captionNoRecipe: (reason) =>
+    new AppError(
+      "caption_no_recipe",
+      `This caption doesn't include the recipe${reason ? `: ${reason.replace(/\.$/, "")}` : ""}. CookPal only uses what's written in the caption, so it won't guess one. Paste a caption that lists the ingredients, or try a YouTube version of the dish.`,
+      { status: 422, action: "edit_caption", details: { reason } },
+    ),
+
+  captionInvalid: (message) => new AppError("caption_invalid", message, { status: 400, action: "edit_caption" }),
 
   notCached: () =>
     new AppError("not_cached", "We don't have this recipe yet. Paste the video link to create it.", { status: 404 }),
